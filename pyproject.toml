@@ -1,0 +1,32 @@
+[tool.uv.workspace]
+members = ["apps/api", "apps/ingest", "packages/schema", "eval"]
+
+[tool.uv.sources]
+policy-schema = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.14",
+    "mypy>=1.13",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = [".venv", "node_modules"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+namespace_packages = true
+explicit_package_bases = true
+mypy_path = ["apps/api/src", "apps/ingest/src", "packages/schema/src", "eval/src"]
+exclude = ['\.venv', 'node_modules']
+
+[tool.pytest.ini_options]
+addopts = "--import-mode=importlib"
+testpaths = ["apps", "packages", "eval"]

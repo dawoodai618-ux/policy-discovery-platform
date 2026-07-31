@@ -1,0 +1,15 @@
+node_modules
+dist
+.venv
+pnpm-lock.yaml
+uv.lock
+
+# Markdown prose is authored by hand, not Prettier-managed.
+*.md
+
+# Planning record, skills, memory, and agent config are not code we format.
+plan/
+docs/
+.claude/
+memory/
+policy-db-skills/

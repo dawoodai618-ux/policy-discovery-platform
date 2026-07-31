@@ -1,0 +1,21 @@
+# Runs lint/format on staged files. Install once with:  uv run pre-commit install
+# (add `pre-commit` to the dev group first, or `uvx pre-commit install`).
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.14.0
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
+  - repo: local
+    hooks:
+      - id: prettier
+        name: prettier
+        entry: pnpm exec prettier --write
+        language: system
+        types_or: [ts, tsx, javascript, json, yaml, markdown]
+      - id: eslint
+        name: eslint
+        entry: pnpm exec eslint --fix
+        language: system
+        files: \.tsx?$

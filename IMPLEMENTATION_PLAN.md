@@ -1,0 +1,515 @@
+# Implementation Plan — Build Backlog
+
+> **Status:** Draft for milestone-order approval. Generated 2026-07-31 from
+> [`ARCHITECTURE_PLAN.md`](ARCHITECTURE_PLAN.md) and [`plan/decisions/ADR.md`](plan/decisions/ADR.md),
+> which remain the **source of truth**. This file sequences *how* we build; it never
+> re-decides *what* or *why* — where this plan and an ADR disagree, the ADR wins and this
+> file is wrong.
+> **No implementation code exists yet.** This is the ordered backlog only.
+
+---
+
+## How to read this plan
+
+**Milestones (M#) are a build backlog, not the delivery phases.** The architecture's
+delivery phases **B0–B5** (ARCHITECTURE_PLAN §11) describe *capability maturity*; the
+milestones below describe *build order*, and they deliberately differ in two ways the
+skill brief mandates:
+
+- **M0 is the repo skeleton only** — structure, deps, test runner, lint/format, CI, one
+  trivial passing test. Nothing else.
+- **M1 is a thin end-to-end vertical slice at trivial scale** — a *walking skeleton* that
+  proves the whole chain (ingest one paper → embed → store → retrieve → grounded cited
+  answer) with **real components**, before any layer is hardened. It is a risk-reduction
+  spike, cutting a one-document-deep path through what B1/B2/B3 will later build at scale.
+
+After M1, milestones return to the architecture's dependency order (foundation →
+ingestion → retrieval → reader → grounded AI → SaaS → trigger-promoted scale), each
+hardening a layer the slice only stubbed.
+
+**The four release gates** (ARCHITECTURE_PLAN §9) are the spine. They are *seeded* as
+their subject matter lands and become *non-bypassable* in M3:
+
+| Gate | Asserts | First seeded | Enforced from |
+|---|---|---|---|
+| **G1 Cross-tenant isolation** | No query/retrieval/cache read returns a foreign tenant's rows | M2 | M3 |
+| **G2 Entitlement correctness** | `(identity × plan) ∩ rights` is right, per predicate profile | M2 | M3 |
+| **G3 Retrieval + generation evals** | No embedding/fusion/reranker/prompt/model change ships without beating baseline | M3/M5 | M5 (Tier-1), M7 (Tier-2) |
+| **G4 Accessibility + assurance** | WCAG 2.2 AA checks pass, ACR current, audit evidence intact | M3 (scaffold) | M6 |
+
+### Two standing constraints that bind every milestone
+
+1. **The M1 walking skeleton is a non-production spike.** It runs single-tenant, on
+   **open/shared sample content only** — never tenant-private or licensed content — and is
+   **never exposed to an external user**. This keeps it consistent with Chain A (access
+   correctness) and Chain E (content residency) even though the isolation foundation does
+   not exist until M2. *"Nothing user-facing ships until the gates exist"* (ADR-034) holds:
+   M1 ships to nobody.
+2. **Every component that touches passage text, a derivative of it, or a prompt must appear
+   in the Chain E residency table (ARCHITECTURE_PLAN §4.5) with a named ADR before it ships.**
+   A blank cell is a release blocker.
+
+### Open-question dependencies (do not guess — ARCHITECTURE_PLAN §14)
+
+The one critical-path technical question (#10, the labelled eval set) is **resolved**
+(ADR-040) but needs **people**: 2–3 practising policy researchers + a librarian, ~6 hours
+each. **Recruiting that panel is the single thing to start this week** — it runs in
+parallel with M0–M4 and gates the wave-1 bake-off in **M5**. Milestones carry an
+explicit ⚠️ where they depend on an unresolved *business* fact; none of those blocks
+*architecture*, only *values*:
+
+| Ref | Open question | Working assumption | Blocks |
+|---|---|---|---|
+| #10 | Eval-set curation (people, not decision) | Domain panel recruited now | **M5** Tier-1 gate, **M7** Tier-2 gate |
+| #1 | WIT identity / discipline focus | Peer institution; taxonomy local layer empty | M4 (local tags), M5 (query mix) — cheap, late-binding |
+| #2/#8 | Residency regimes / hard-residency tenant | None at MVP; self-host + cell shape-only | M9 (self-host tier, cell) |
+| #3 | Existing licensed content | Channel modelled, unpopulated | M4 (licensed adapter), M8 |
+| #7/#13 | Plan tiers / price points | Structure fixed, prices unset | M8 (price sheet only — machinery is price-agnostic) |
+| #14 | Identity-provider choice | WorkOS-class, behind ADR-021 abstraction | M2 (final vendor pick) |
+| #15 | Which tenant needs a dedicated cell | None at launch | M9 (cell provisioning) |
+
+---
+
+## Milestone order (summary)
+
+```
+M0  Repo skeleton & CI                         (slice of B0 delivery)
+M1  Thin end-to-end vertical slice — spike     (walking skeleton; B1→B3 one doc deep)
+M2  Access-correctness foundation              (B0 core · Chain A · seeds G1,G2)
+M3  Gate harness + observability + eval scaffold (B0 spine · gates non-bypassable · G4 scaffold)
+M4  Production ingestion pipeline              (B1 · Chains C,E)
+M5  Retrieval & ranking + filtered-recall      (B2 retrieval · Chain B · G3 Tier-1)   ⚠️ needs eval panel
+M6  Reader & search UI + accessibility         (B2 read · Chain B terminal · G4 enforced)
+M7  Grounded single-doc AI = MVP               (B3 · full Chain B · G3 Tier-2)         ⚠️ needs eval panel
+M8  SaaS hardening & first external tenants     (B4 · Chain D)                          ⚠️ pricing/residency
+M9  Synthesis & scale — trigger-promoted        (B5 · POST-MVP, each on a named trigger)
+```
+
+Rationale for the order: **risk is retired earliest.** M1 proves the riskiest thing (the
+whole grounding chain works at all) before investment. M2–M3 build the two properties that
+are *"the product"* and cost 10× if retrofitted — isolation and the gates. Only then does
+the corpus (M4) → retrieval quality (M5) → the reader (M6) → the graded AI (M7) stack up,
+each on a substrate that already enforces correctness. Revenue-facing SaaS (M8) waits for
+internal quality; speculative scale (M9) waits for triggers.
+
+---
+
+## M0 — Repo skeleton & CI  ✅ **Done (2026-08-01)**
+
+> **Status:** Complete. uv workspace (`apps/api`, `apps/ingest`, `packages/schema`, `eval`)
+> + pnpm workspace (`apps/web`) scaffolded; one trivial passing test per stack; `ruff`,
+> `mypy`, `pytest`, `eslint`, `prettier`, `tsc`, `vitest` all green locally; CI wired in
+> `.github/workflows/ci.yml`; `git init` done. Toolchain choice **uv** (not Poetry) recorded
+> in CLAUDE.md; Python floor set to **3.12** (`requires-python = ">=3.12"`, runs on the local
+> 3.13). CI green-on-PR remains to be observed once a GitHub remote exists.
+
+**Goal:** an empty but fully wired monorepo a team can commit into on day one. No product
+code, no architecture — just the substrate that makes every later milestone verifiable.
+
+**Tasks**
+- Monorepo layout (see [CLAUDE.md](CLAUDE.md) "Directory layout"): `apps/api` (Python),
+  `apps/web` (TypeScript), `apps/ingest` (Python), `packages/` (shared schema/types),
+  `eval/`, `infra/`, `docs/`, plus the existing `plan/` and top-level plan docs.
+- **Dependency management:** Python 3.12 with **uv** (workspace, locked); TypeScript with
+  **pnpm** workspaces. Pin versions; commit lockfiles. *(uv vs. Poetry is the only genuine
+  M0 tooling choice — decide and record it in CLAUDE.md.)*
+- **Test runners:** `pytest` (Python), `vitest` (TypeScript). One trivial passing test each.
+- **Lint/format/typecheck:** `ruff` (lint + format) + `mypy` (Python); `eslint` + `prettier`
+  + `tsc --noEmit` (TypeScript).
+- **Pre-commit** hooks running the above on staged files.
+- **CI (GitHub Actions):** on every PR — install (cached), lint, format-check, typecheck,
+  unit tests, for both stacks. Branch protection requires green CI.
+- Root `CLAUDE.md`, `README.md`, `.gitignore` (incl. `*.local.*`), `.env.example`.
+
+**Done when**
+- `git init` done; CI is green on the trivial tests.
+- `uv run pytest`, `pnpm test`, `ruff check`, `mypy`, `tsc`, `eslint` all runnable locally
+  and in CI, and all pass.
+- CLAUDE.md commands are real (calibrate them against the actual scripts — see `/calibrate`).
+
+**Tests that must pass:** the one trivial unit test per stack; the CI pipeline itself
+(lint + format + typecheck + test) green on a PR.
+
+**Realises:** ADR-029 (stack), ADR-031 (IaC/CI shape — gate *wiring* deferred to M3).
+**Depends on:** nothing. **Flags:** none.
+
+---
+
+## M1 — Thin end-to-end vertical slice (walking skeleton, spike)
+
+**Goal:** prove the single most important thing before spending on any layer — that
+**ingest → embed → store → retrieve → grounded, cited, verified answer** closes end-to-end
+with **real components** at trivial scale. Use the `/vertical-slice` skill.
+
+> **This is a spike, not a foundation.** It is single-tenant, open-content-only, not
+> externally exposed, and its code is expected to be **hardened or replaced** by M2+. It
+> deliberately omits: multi-tenancy, RLS, entitlements, rights, L2/L3 verification, the eval
+> gate, contextual augmentation, dedup, OCR/VLM, reranker quality, dedicated stores, and
+> scale. It exists to de-risk the chain, not to ship.
+
+**Tasks** (one document deep, real infra via docker-compose: Postgres+pgvector, S3-compatible, Redis)
+- **Ingest** one open-access policy PDF: local parser (Docling-class) → hierarchical
+  parent/child chunking with immutable anchors at a single `parse_version` (ADR-010) →
+  store Passages + anchors in Postgres, blobs/parse artifacts in object store.
+- **Embed** each child chunk via **one** hosted embedding model behind a version-stamped
+  retrieval interface (ADR-011); store vectors in pgvector.
+- **Retrieve:** filtered hybrid (Postgres FTS BM25 + pgvector) → RRF fusion (ADR-013) →
+  parent expansion → compute the **supplied-context closure** (ADR-035). Reranker may be a
+  pass-through stub this milestone.
+- **Generate:** structured claims bound to anchors via the ADR-015 tool schema, on
+  **Claude Opus 4.8** (`claude-opus-4-8`) → **L1** deterministic anchor-validity against the
+  closure → **emit or abstain** ("insufficient evidence in the available sources").
+- **Surface:** a minimal reader or API response where the citation resolves to the exact
+  source passage (anchor → highlight/offset).
+
+**Done when**
+- One command ingests the sample PDF end-to-end.
+- A question returns a **grounded, cited answer** whose citation resolves to the correct
+  passage in the source.
+- A query with no supporting evidence **abstains** rather than fabricating.
+
+**Tests that must pass**
+- End-to-end: ingest sample PDF → ask a known-answerable question → assert a cited answer
+  whose anchor resolves to the expected passage span.
+- **L1 rejects a fabricated / out-of-closure anchor** (the gate's atomic guarantee).
+- Abstention path fires on a deliberately unanswerable query.
+
+**Realises:** ADR-006/009/010/011/013/015/035 (thin cut). **Depends on:** M0.
+**Flags:** none — L1 is deterministic, so M1 is **not** blocked on the eval panel.
+
+---
+
+## M2 — Access-correctness foundation (schema · tenancy · RLS · entitlements · identity)
+
+**Goal:** build the load-bearing substrate the spike skipped — the one place access is
+computed and the two independent layers that enforce it. This is Chain A end-to-end, and it
+must exist before any real (multi-tenant, rights-bearing) content or user.
+
+**Tasks**
+- **Four-level canonical schema** Work→Document→Manifestation→Passage (ADR-006) with the
+  rights descriptor `{tenant_scope, license_id, visibility, may_generate_ai_derivative,
+  redistribution_allowed}` on Document, and the **controlling fields denormalised** onto
+  every Passage/vector/lexical record (ADR-012). Anchor tuple extended with
+  `(parse_version, table_id, row, col)` shape (ADR-036/045) even where null.
+- **Postgres RLS** as the DB backstop, with server-set session context
+  (`SET LOCAL app.tenant_id / app.entitlements`) driven from the authenticated token, never
+  client input (ADR-020). Tenant-private data physically **partitioned** (shape).
+- **Entitlements service** — the single authority: `(identity × plan) ∩ rights` →
+  **per-path predicate profiles** `search | read | ai_generate | extract` + feature grants
+  + quotas; cached with explicit invalidation; stamped into a short-lived request token
+  (ADR-022/038). `billing_tenant_id` (acting tenant) carried distinctly from `tenant_scope`
+  (ADR-038).
+- **Identity** integration behind the ADR-021 abstraction (WorkOS-class managed authN;
+  Keycloak/Ory fallback shape); tenant-scoped RBAC roles (reader/researcher/librarian/
+  tenant-admin/platform-admin), ReBAC-ready.
+
+**Done when**
+- A cross-tenant query, retrieval, and DB read all return **nothing** for a foreign tenant.
+- The entitlement intersection is correct **per profile** — notably `ai_generate` refuses a
+  passage that is *readable* but has `may_generate_ai_derivative = false`.
+- Session context is provably set server-side; a client cannot claim another tenant.
+
+**Tests that must pass**
+- **G1 cross-tenant isolation suite** (seed): every cross-tenant query/retrieval/read empty.
+- **G2 entitlement-correctness suite** (seed): per-profile intersection cases, incl. the
+  readable-but-non-derivable `ai_generate` refusal (ADR-038).
+- RLS backstop holds with the app-layer predicate deliberately removed.
+
+**Realises:** ADR-006/012/020/021/022/038. **Depends on:** M0.
+**Flags:** ⚠️ #14 (final identity-provider vendor — abstraction lets it be a config swap);
+#7/#13 (plan/quota *values* — build the machinery, leave prices unset).
+
+---
+
+## M3 — Gate harness + observability + eval scaffold
+
+**Goal:** turn the separately-declared gates into one **non-bypassable pipeline**, and stand
+up the eval + AI-observability scaffolding everything downstream is measured by. This is the
+operational spine; per ADR-034 nothing user-facing ships until it exists.
+
+**Tasks**
+- **Wire the four gates into CI as hard, non-overridable checks** (ADR-031): G1 isolation +
+  G2 entitlement (from M2) block merge; G3 (retrieval/generation eval) and G4
+  (accessibility/assurance) enter as **scaffolds** that become enforcing in M5/M7/M6.
+- **Eval harness** (ADR-019/040): Tier-1 (retrieval: nDCG@k/MRR/recall@k) and Tier-2
+  (generation: citation validity, faithfulness, abstention correctness) runners; golden
+  files versioned in-repo; the eval store references **ADR-010 anchors + parse_version,
+  never passage text** (ADR-040). Labels arrive with the domain panel (M5/M7).
+- **Blue/green cutover** mechanism for index/model versions, eval-gated (ADR-011/031).
+- **AI/RAG observability** (Langfuse/Phoenix-class): trace retrieval set → reranked passages
+  → structured claims → L1/L2 outcome → abstention → tokens/cost, feeding both the eval
+  harness and cost telemetry; OpenTelemetry for infra (ADR-033). **Governed per Chain E:
+  traces store anchors/hashes, not passage text (I7 discipline).**
+- **Compliance track opens** (ADR-049 B0 part): map existing controls (M2 isolation, ADR-026
+  audit, ADR-031 gates) to SOC 2 TSC; stand up the subprocessor register, DPA template,
+  retention/deletion policy, and the no-training-on-customer-data commitment.
+
+**Done when**
+- An injected isolation or eval failure **blocks the pipeline** with no manual override.
+- A slice query emits a complete end-to-end trace.
+- The eval harness runs its golden-file mechanism (even against a tiny placeholder set).
+- The compliance artifacts exist and the control-to-TSC mapping is started.
+
+**Tests that must pass**
+- Meta-test: pipeline **blocks** on a seeded G1/G2 failure.
+- Eval-harness smoke test runs Tier-1 + Tier-2 runners green on placeholder goldens.
+- Observability trace-shape assertions; a test asserting traces carry **no** passage text.
+
+**Realises:** ADR-011/019/031/033/040/049(B0). **Depends on:** M2.
+**Flags:** ⚠️ **#10 — recruit the eval domain panel now**; the harness is real but its
+labels (and thus the *enforcing* G3 gate) land in M5/M7.
+
+---
+
+## M4 — Production ingestion pipeline (B1)
+
+**Goal:** replace the M1 one-document spike with the durable, idempotent, rights-first
+pipeline at corpus scale — Chains C (evolvability) and E (residency) made real.
+
+**Tasks** (Temporal durable staged pipeline; every stage a content-hash-keyed artifact, ADR-009)
+- **Acquire** via self-built adapters for open sources (ADR-044, curated-deep); licensed
+  channel modelled but **unpopulated** (#3); tenant-private channel wired (GA deferred to M8).
+- **Validate & rights-tag before any full text or derivative is exposed** (ADR-009/012).
+- **Sandboxed parse** — AV scan, network-isolated worker, strip active content (ADR-026) —
+  then **tiered parse**: local open parser default (Docling-class → Marker fallback),
+  confidence-triggered cloud escalation, capped VLM residual under a page-% budget; **private
+  / residency-bound content never escalates off the local tier** (ADR-041).
+- **Normalize → dedup** MinHash→LSH→Union-Find into Works, with a HITL ambiguous-cluster
+  queue (ADR-009).
+- **Hierarchical anchored chunking**, incl. **table Passages** (atomic, never split, headers
+  preserved, cell anchors) with a `numeric_density` escalation signal (ADR-010/045).
+- **Contextual augmentation** as a staged artifact between chunk and embed — situate each
+  child chunk; embed **and** lexically index the augmented text; **never citable** (ADR-051).
+- **Embed → persist vectors as durable artifacts** (`(passage_id, model, version, dim,
+  index_version)`), then index lexical + vector (ADR-011/037).
+- **Generational anchors:** a re-parse creates a new `parse_version`, retains the old, and
+  writes an old→new mapping (ADR-036).
+
+**Done when**
+- The pipeline ingests a batch of open sources idempotently (identical input never
+  reprocessed; re-chunk without re-parse; re-embed without re-chunk).
+- Tables are chunked atomically with headers; a single cell is citable.
+- Rights are attached before exposure; private content stays on the local parse tier.
+
+**Tests that must pass**
+- Idempotency + selective re-run (content-hash artifact reuse).
+- Dedup clusters a known set of near-duplicates into one Work.
+- Table not split mid-grid; headers repeated into row groups; cell anchor resolves.
+- Re-parse produces a new generation with a correct old→new mapping (ADR-036).
+- **No anchor ever resolves into contextual/generated text** (ADR-051 discipline).
+- Rights-tag-before-exposure ordering test.
+
+**Realises:** ADR-009/010/011/026/036/037/041/044/045/051. **Depends on:** M2 (schema/rights),
+M3 (Temporal plane, observability, artifact discipline).
+**Flags:** ⚠️ #3 (licensed channel unpopulated); #1 (taxonomy spine adopted per ADR-042; local
+layer empty until #1 lands).
+
+---
+
+## M5 — Retrieval & ranking + filtered-recall measurement (B2 retrieval)
+
+**Goal:** the full four-stage retrieval stack, chosen by eval and measured **under
+entitlement filters** — the true ceiling on the whole product. Enforcing G3 Tier-1 begins here.
+
+**Tasks**
+- **Four-stage ranking:** filtered hybrid (predicates applied **before** fusion) → RRF (k≈60)
+  → **cross-encoder rerank** (per-path: on for AI, skippable for facet browse) → parent
+  expansion (ADR-013).
+- **Embedding + reranker bake-off** decided on the labelled policy query set, not asserted;
+  Voyage-4-large-class + Cohere-Rerank-3.5-class as lead candidates, BGE-M3 + BGE-reranker as
+  the residency arm (ADR-014). **Contextual retrieval** enters as a bake-off arm, read out on
+  the entity/acronym slice (ADR-051).
+- **Filtered recall made structural and measured** (ADR-050): pgvector **≥ 0.8 iterative
+  index scans** with tuned `max_scan_tuples`; partial indexes / partitioning on `tenant_scope`
+  + `visibility` so predicates select an index rather than post-filter; a mandatory Tier-1
+  slice measuring **recall@k under each predicate profile** at realistic selectivity incl. a
+  ~1–2% case; a **filtered-recall-below-baseline** Qdrant migration trigger, independent of
+  vector count.
+
+**Done when**
+- Retrieval **beats baseline** on the Tier-1 eval gate (nDCG/MRR/recall@k) — no change ships
+  otherwise.
+- Filtered recall@k is measured and holds under every predicate profile, incl. the harsh
+  selectivity case.
+- Predicates provably apply before fusion; content the user can't see is never ranked.
+
+**Tests that must pass**
+- **G3 Tier-1 retrieval gate** (now enforcing).
+- **Filtered-recall slice** per predicate profile, incl. ~1–2% selectivity (ADR-050).
+- Predicates-before-fusion property test.
+
+**Realises:** ADR-013/014/050/051(retrieval read-out). **Depends on:** M4 (indexed corpus),
+M3 (eval harness). **Flags:** ⚠️ **#10 — BLOCKED on eval-set wave 1** (50 queries from the
+domain panel). Without the labelled set the bake-off cannot run and the Tier-1 gate has no
+baseline. This is the milestone the panel recruitment gates.
+
+---
+
+## M6 — Reader & search UI + accessibility (B2 read)
+
+**Goal:** the surface where the grounding chain becomes **visible and checkable** — and the
+two conformant reading paths that make it buyable. Enforcing G4 begins here.
+
+**Tasks**
+- **Reader-centric web app** (Next.js): PDF.js coordinate-overlay **anchor-highlight**
+  reader; click a citation → scroll-to-highlight the exact passage/cell (ADR-025/045).
+- **Accessible text mode** shipped *with* the reader — reflowed, semantically structured,
+  ADR-010 anchors exposed as programmatically navigable ARIA landmarks; both paths resolve
+  the same anchors, neither is a degraded fallback (ADR-049).
+- **Faceted search** over the taxonomy spine (two levels, ADR-042) + structural facets;
+  **provenance & rights always visible** (F6).
+- **Publish a VPAT/ACR against WCAG 2.2 AA**; automated a11y checks in CI (G4).
+
+**Done when**
+- A citation click scroll-highlights the exact passage/cell in **both** reading paths.
+- Facets filter correctly; provenance/rights render on every document and result.
+- Automated WCAG 2.2 AA checks pass in CI; the ACR is published against the shipped reader.
+
+**Tests that must pass**
+- **G4 accessibility gate** (now enforcing): automated WCAG 2.2 AA checks.
+- Anchor→highlight resolution (visual overlay + accessible mode resolve the same anchor).
+- Facet + rights-visibility UI tests.
+
+**Realises:** ADR-025/042/045/049(B2). **Depends on:** M5 (retrieval to read against), M2
+(rights to display). **Flags:** none blocking (taxonomy local layer still empty per #1).
+
+---
+
+## M7 — Grounded single-doc AI = MVP (B3)
+
+**Goal:** the MVP boundary — cited summary + Q&A + numeric extraction under the **full**
+grounding gate, streamed honestly, internal-tenant first. Enforcing G3 Tier-2 begins here.
+
+**Tasks**
+- **Grounded generation** under **L1 + L2** (ADR-015/035): structured claims → L1 anchor
+  validity against the closure → **L2 entailment** on the **Haiku tier** default with
+  borderline-band Opus escalation (ADR-043). Single-doc summary via hierarchical map-reduce
+  with structural citation propagation (ADR-017/035). Query routing single-pass (ADR-016).
+- **L3 numeric reconciliation + quantitative extraction (F14, ADR-046):** schema-directed
+  (infer shape → confirm → extract); every value a cited datum `{value, unit, period, basis,
+  anchor, confidence}`; L3 re-reads digits/unit/period from source and matches **exactly**;
+  no silent unit coercion (flag conflicting/unstated basis); CSV/XLSX async export with a
+  provenance column per row (ADR-024 jobs).
+- **Claim-by-claim streaming after verification** over SSE (ADR-047): source set first
+  (<1s), each verified claim as it clears L1+L2/L3 (first verified claim <3s), never shown
+  then retracted; abstention is a rendered state.
+- **Rights at the boundary** (ADR-039): SoR re-check of controlling fields immediately before
+  context enters a prompt; revocation priority lane; entitlement revalidation for async
+  jobs/streams that outlive the request token.
+- **Answer cache** (ADR-048): keyed on `hash(query, billing_tenant_id, predicate_profile,
+  index_version, parse_version, generation_model_version)`; anchor-tracked for revocation; no
+  cross-tenant semantic matching.
+- **Abstention** conservative at internal launch, two-sided SLI (ADR-043). **Internal
+  WIT/LUMS first.**
+
+**Done when**
+- Cited answers pass the Tier-2 gate (citation validity, faithfulness, abstention
+  correctness, never-retract) and numeric answers pass the exact-match numeric slice.
+- Streaming discloses sources first and never renders an unverified claim.
+- A rights revocation drops the passage at the generation boundary **and** invalidates any
+  cached answer derived from it.
+
+**Tests that must pass**
+- **G3 Tier-2 generation gate** (now enforcing): citation-accuracy, faithfulness,
+  citation-validity pass-rate, abstention correctness, **claim-never-rendered-before-pass**
+  and **never-retract** (ADR-047).
+- **L3 numeric exact-match slice** on value + unit + period (ADR-040/046).
+- **Cache** cases: key-collision, cache-poisoning, revocation-invalidates-cache (ADR-048),
+  wired into G1.
+- SoR re-check drops a revoked passage and abstains if that empties the evidence set (ADR-039).
+
+**Realises:** ADR-015/016/017/035/038(extract profile)/039/043/046/047/048.
+**Depends on:** M5, M6, M3. **Flags:** ⚠️ **#10 — needs eval-set wave 2 (150 queries) + 60
+golden answers incl. ~15 no-answer cases**; without the goldens the Tier-2 gate has no
+ground truth. #12 abstention posture is resolved (ADR-043).
+
+---
+
+## M8 — SaaS hardening & first external tenants (B4)
+
+**Goal:** make the correct product *buyable and operable* — billing, SSO/SCIM at scale, full
+security posture, and the assurance evidence that clears procurement. Chain D closes here.
+
+**Tasks**
+- **Billing metering + quotas** live (ADR-023): idempotent usage events keyed on
+  `billing_tenant_id` (ADR-038); per-tenant cost dashboards reconciling spend to the meter
+  (ADR-032/033); quotas double as abuse/DoS control at the gateway.
+- **SSO/SCIM at scale** + tenant-admin surfaces (ADR-021); **tenant-private upload GA** (F8)
+  behind the M2 isolation guarantees; **saved searches / alerts** (F7).
+- **Full security posture** (ADR-026) + **first external penetration test**; OWASP-LLM/ASVS
+  cadence.
+- **Assurance (ADR-049 B4):** SOC 2 Type II observation window complete; EU AI Act Art. 50
+  disclosures live (users told they interact with AI; generated artifacts marked).
+
+**Done when**
+- Metered price provably reconciles **above** routed per-answer cost with margin; a heavy-AI
+  tenant is visible on its own dashboard, not subsidised.
+- External tenant onboarded via SSO/SCIM; private upload GA passes isolation gates.
+- Pen-test findings resolved; SOC 2 Type II window complete; Art. 50 disclosures live.
+
+**Tests that must pass**
+- Metering idempotency + **attribution-correctness** (acting-tenant, not `tenant_scope`).
+- **Upload isolation**: private partition + cross-tenant leak suite over tenant uploads.
+- Quota/rate-limit enforcement; alert-firing tests.
+
+**Realises:** ADR-021/023/026/032/033/038/049(B4). **Depends on:** M7.
+**Flags:** ⚠️ **#7/#13** (billing machinery is price-agnostic and buildable; the **price
+sheet** is blocked on the user — the cost model gives the floor: ~$0.04–0.08/answer on Opus,
+~$0.01 Haiku/cache, 2–3× markup as bundled credits); ⚠️ **#2/#8** (assumes no hard-residency
+tenant — self-host tier and cell stay shape-only, deferred to M9); ⚠️ #3 (licensed content).
+
+---
+
+## M9 — Synthesis & scale — trigger-promoted (B5, POST-MVP)
+
+**Goal:** the deliberately-deferred, higher-risk or higher-scale capabilities. **Nothing here
+is built speculatively — each item is promoted only when its named trigger fires** (ADR-034).
+
+**Items, each behind its trigger**
+- **Cross-document synthesis + source-conflict UI** (F9, ADR-016/017) and **cross-document
+  extraction matrices** (F14 cross-doc, ADR-046) on the agentic path — *trigger:* internal
+  single-doc quality bars met. Carries the strictest eval bar; same L1+L2/L3 gate.
+- **Full auto-tagging** (F11, ADR-018); **citation/impact graph** (F10); **self-serve billing
+  UI**; **ReBAC fine-grained sharing** (F12, ADR-021) — *trigger:* demand + quality bars.
+- **Vectors → Qdrant** (ADR-008) — *trigger:* ~50–100M vectors **or** a filtered-recall miss
+  (ADR-050), whichever fires first. A bulk load of persisted artifacts, not a re-embed (ADR-037).
+- **Lexical → OpenSearch** (ADR-007) — *trigger:* facet load.
+- **Monolith → services extraction** (ADR-030) — *trigger:* a measured scaling/ownership/
+  blast-radius signal; ingestion and AI workers first; entitlements stays in-process.
+- **Self-hosted embed/rerank + identity residency tier; dedicated cell provisioning**
+  (ADR-014/020/021/027/028) — *trigger:* a regulated/large or hard-residency tenant.
+
+**Done when:** each promoted item ships behind its own eval/isolation/accessibility gates,
+with its trigger recorded; un-promoted items stay explicitly deferred, not half-built.
+
+**Tests that must pass:** per promoted item — its relevant gate (G1–G4) plus a
+migration-equivalence test where a store moves (e.g. Qdrant recall parity vs. pgvector
+baseline).
+
+**Realises:** ADR-007/008/016/017/018/020/027/028/030/037/046(cross-doc).
+**Depends on:** M8. **Flags:** ⚠️ **#2/#8/#15** (residency tier + dedicated cell gated on a
+real tenant); every item gated on its named trigger — do not pull forward without one.
+
+---
+
+## Cross-milestone dependency graph
+
+```
+M0 ── M1 (spike, parallel de-risk)
+  └── M2 ── M3 ── M4 ── M5 ── M6 ── M7 ── M8 ── M9
+                    │      │             │
+  (eval panel ──────┼──────┴─────────────┘  gates M5 Tier-1 & M7 Tier-2)
+   recruited        │
+   during M0–M4)    └── M4 needs M2 (schema/rights) + M3 (Temporal/obs)
+```
+
+- **M1** runs in parallel off M0 as a spike; it does not block M2.
+- **The eval domain panel** (ADR-040, #10) is the one human dependency on the critical path:
+  start recruiting in M0, deliver wave 1 before M5, wave 2 + goldens before M7.
+- **G3 needs the eval set; G4 needs the reader** — which is why M5 and M6/M7 are where those
+  gates turn from scaffold to enforcing.
+
+---
+
+*Generated 2026-07-31 from ARCHITECTURE_PLAN.md (implementation-ready, 51 ADRs) and
+plan/decisions/ADR.md. Milestone order is proposed for approval — see the walk-through.*
