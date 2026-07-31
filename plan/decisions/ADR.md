@@ -2499,3 +2499,53 @@ Copy the template below for each decision. Keep entries tight but complete.
   artifact, so removal is cheap); context-generation cost exceeding its share of the B1 budget (shorten the
   context or restrict it to low-self-sufficiency chunks); a future embedding model making chunk context
   redundant (re-measure).
+
+### ADR-052 — M1 walking-skeleton scope: real named stack (Postgres+pgvector, Claude Opus 4.8), single-tenant, with hardening layers explicitly deferred
+
+- **Status:** Accepted
+- **Phase:** Implementation (M1)
+- **Date:** 2026-08-01
+- **Decision:** The M1 vertical slice is built on the plan's **real named stack, not substitutes**:
+  metadata + vectors in **PostgreSQL with the pgvector extension** (ADR-006/007/008) run locally via
+  `infra/docker-compose.yml`, generation via a **real Claude Opus 4.8 call** (ADR-015/019), and a **real
+  local embedding model** — `fastembed`'s BGE-small-class model, which is **ADR-014's self-hosted
+  residency arm** — behind the ADR-011 version-stamped `EmbeddingModel` interface, chosen over hosted
+  Voyage only to avoid a second API credential for the spike; it is a config/blue-green swap, not a
+  re-architecture. Every store and model sits behind a version-stamped Protocol so none of these picks
+  leaks into callers. The slice is **single-tenant** and deliberately omits, per IMPLEMENTATION_PLAN M1:
+  RLS/entitlements/rights (M2), the durable Temporal pipeline (M4), RRF/BM25 fusion and cross-encoder
+  reranking (M5 — retrieval is vector-only top-k this milestone, the ADR-013 fusion/rerank stages are
+  pass-through), L2/L3 verification (M7 — only **L1** deterministic anchor-validity runs), contextual
+  augmentation (ADR-051), dedup, and OCR/VLM parsing. It ships to **nobody** (IMPLEMENTATION_PLAN standing
+  constraint 1) and runs on **open sample content only**.
+- **Context:** The `/vertical-slice` brief mandates real components at trivial scale to prove every
+  architectural seam connects before any layer is hardened. The build environment had **no Docker and no
+  API keys** at start; the user elected to install Docker (for the real Postgres+pgvector stack) and supply
+  `ANTHROPIC_API_KEY` (for the real Opus call). The one genuine gap left was the embedding credential.
+- **Options considered:**
+  1. **In-process substitutes** (SQLite + Qdrant-local + local BGE, no Docker/keys). Pros: zero external
+     setup; runnable in any CI. Cons: metadata/vector store diverges from the plan's named Postgres+pgvector
+     SoR, so the slice would not exercise the real filtered-join seam M2/M5 depend on. Rejected by the user
+     in favour of the real stack.
+  2. **Full named hosted stack** (Postgres+pgvector + hosted Voyage embeddings + Opus). Pros: maximal
+     fidelity. Cons: requires a second paid credential (Voyage) for a throwaway spike with no quality gain
+     at n=1 document. Rejected on cost/friction only.
+  3. **Real named stack with the residency-arm embedder (chosen)** — Postgres+pgvector + local BGE
+     (ADR-014's sanctioned self-host model) + real Opus. Pros: exercises the real SoR + vector seam and the
+     real generation+L1 gate; needs exactly one credential; the embedder is a first-class plan option, not a
+     stub, and is swappable to Voyage via the version-stamped interface. Cons: BGE-small is English-only, so
+     the multilingual requirement (ADR-014) is unproven at M1 — acceptable for a single English sample doc.
+- **Why this won:** It proves the two seams that actually carry the product risk — the filtered
+  Postgres+pgvector retrieval join and the structured-claim → L1 → cited-or-abstain generation gate — using
+  real components, while spending only the credentials strictly necessary. The deferrals are exactly those
+  IMPLEMENTATION_PLAN M1 names, so nothing here contradicts the plan; it is the plan's thin cut.
+- **Consequences / trade-offs accepted:** Live pgvector-round-trip and real-Claude tests require Docker up
+  and the key set, so they are **skip-guarded** and do not run in a bare CI; multilingual embedding is
+  unvalidated until M5's bake-off; the spike's slice code (`policy_api.slice`) is expected to be
+  **replaced**, not extended, by the M2/M4 foundations. None of the four non-negotiables is weakened: L1 is
+  never skipped, the slice is single-tenant and unexposed, and no substitute lowers the correctness floor.
+- **Depends on / affects:** Thin cut of ADR-006/009/010/011/013/015/035; defers ADR-012/020/022/038 (M2),
+  ADR-009 durable pipeline / ADR-026/036/041/045/051 (M4), ADR-013 fusion+rerank / ADR-014 hosted+bake-off
+  / ADR-050 (M5), ADR-046/047 / L2-L3 (M7). Superseded in practice as each named milestone lands.
+- **Revisit trigger:** M2 begins (replace the single-tenant slice stores with the RLS/entitlements
+  foundation); a decision to validate multilingual retrieval earlier (swap BGE-small → BGE-M3 or Voyage).

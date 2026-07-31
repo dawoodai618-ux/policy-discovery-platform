@@ -9,6 +9,7 @@ dev = [
     "pytest>=8.3",
     "ruff>=0.14",
     "mypy>=1.13",
+    "fpdf2>=2.8",
 ]
 
 [tool.ruff]
@@ -26,6 +27,11 @@ namespace_packages = true
 explicit_package_bases = true
 mypy_path = ["apps/api/src", "apps/ingest/src", "packages/schema/src", "eval/src"]
 exclude = ['\.venv', 'node_modules']
+
+# Third-party libs without bundled type stubs (M1 slice): trust them at the boundary.
+[[tool.mypy.overrides]]
+module = ["fastembed.*", "psycopg.*", "pgvector.*", "anthropic.*", "pypdf.*", "fpdf.*"]
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 addopts = "--import-mode=importlib"

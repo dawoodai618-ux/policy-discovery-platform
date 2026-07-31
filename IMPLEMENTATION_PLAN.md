@@ -135,7 +135,22 @@ code, no architecture — just the substrate that makes every later milestone ve
 
 ---
 
-## M1 — Thin end-to-end vertical slice (walking skeleton, spike)
+## M1 — Thin end-to-end vertical slice (walking skeleton, spike)  ✅ **Landed (2026-08-01)**
+
+> **Status:** Built. The slice lives in `apps/api/src/policy_api/slice/` (spike; M2/M4 replace
+> it) with canonical types + version-stamped interfaces in `packages/schema`. Real named stack
+> per **ADR-052**: Postgres+pgvector (metadata + vectors, `infra/docker-compose.yml`), local BGE
+> embeddings via `fastembed` (ADR-014 residency arm), real Claude Opus 4.8 generation with
+> structured claims via a strict tool schema, deterministic **L1** anchor-validity, and
+> regenerate-once-or-abstain. One command: `uv run policy-slice ingest <pdf>` / `ask "<q>"`.
+> **Deferred to later milestones (per this section's "omits"):** RRF/BM25 fusion + reranker (M5,
+> pass-through now), L2/L3 verification (M7), contextual augmentation/dedup/OCR (M4), multi-tenancy
+> (M2). **Verified locally:** 9 deterministic tests green (chunking anchors resolve to source
+> spans; **L1 rejects fabricated/partial/uncited anchors**; abstention fires), `ruff` + `mypy`
+> clean. The live pgvector-round-trip + real-Claude tests are skip-guarded and run once
+> `docker compose -f infra/docker-compose.yml up -d` and `ANTHROPIC_API_KEY` are set — they were
+> **not** executed in the build environment (no Docker/key there), which is called out honestly
+> rather than asserted.
 
 **Goal:** prove the single most important thing before spending on any layer — that
 **ingest → embed → store → retrieve → grounded, cited, verified answer** closes end-to-end

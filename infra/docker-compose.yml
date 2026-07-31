@@ -1,0 +1,43 @@
+# infra/docker-compose.yml — local real infra for the M1 walking skeleton (ADR-052).
+#
+# Brings up the plan's named system-of-record + vector store (Postgres + pgvector,
+# ADR-006/007/008) and Redis (ADR reserved for entitlement/answer cache, unused at M1).
+# Single-tenant spike: no RLS, no partitioning — those land in M2.
+#
+#   docker compose -f infra/docker-compose.yml up -d
+#   # then, from the repo root, with ANTHROPIC_API_KEY set:
+#   uv run policy-slice ingest apps/api/tests/data/sample_policy_brief.pdf
+#   uv run policy-slice ask "What is the recommended emissions reduction target?"
+#
+# Matches the .env.example defaults (DATABASE_URL / REDIS_URL).
+
+services:
+  postgres:
+    # pgvector/pgvector bundles the vector extension on the official postgres image.
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: policy
+      POSTGRES_PASSWORD: policy
+      POSTGRES_DB: policy
+    ports:
+      - "5432:5432"
+    volumes:
+      - policy_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U policy -d policy"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  policy_pgdata:
