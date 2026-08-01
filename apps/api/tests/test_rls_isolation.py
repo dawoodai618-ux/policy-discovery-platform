@@ -24,17 +24,18 @@ from policy_api.access.entitlements import AI_PLAN, BASELINE_PLAN, EntitlementsS
 from policy_api.access.identity import Identity
 from policy_schema.models import SHARED, Anchor, Document, Passage
 
+pytestmark = pytest.mark.g1  # cross-tenant isolation gate (ADR-020/031)
+
 TENANT_A = "tenant-a"
 TENANT_B = "tenant-b"
 
 
-def _database_url() -> str | None:
+def _database_url() -> str:
     from policy_api.slice.config import get_settings
 
-    url = get_settings().database_url
-    # The M1 default points at a local docker Postgres; treat "not obviously provided" as
-    # absent so a bare CI skips rather than hanging on a refused connection.
-    return url
+    # Always a str (Settings.database_url has a local-docker default); the fixture below
+    # skips cleanly when nothing is actually listening, so a bare CI never hangs.
+    return get_settings().database_url
 
 
 def _identity(tenant: str) -> Identity:

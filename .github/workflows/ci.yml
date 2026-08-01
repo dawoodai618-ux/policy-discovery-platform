@@ -27,6 +27,25 @@ jobs:
       - name: Test
         run: uv run pytest
 
+  gates:
+    name: Release gates (G1·G2·G3·G4 — non-bypassable)
+    runs-on: ubuntu-latest
+    # ADR-031: the four gates are hard, non-overridable checks. A red gate blocks the
+    # deploy. G1 RLS needs a live Postgres and skips cleanly here; the deterministic
+    # G2/G3/G4 checks and the gate-harness meta-test (blocks on a seeded G1/G2 failure)
+    # run unconditionally. Mark this job required in branch protection.
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: "0.12.0"
+          enable-cache: true
+      - name: Sync (locked)
+        run: uv sync --frozen
+      - name: Run release gates
+        run: uv run pytest -m "g1 or g2 or g3 or g4"
+
   web:
     name: Web (lint · format · typecheck · test)
     runs-on: ubuntu-latest

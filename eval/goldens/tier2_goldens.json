@@ -1,0 +1,17 @@
+[
+  {
+    "query_id": "q-fiscal-deficit-2023",
+    "expected_anchor_ids": ["man-sample01:v1:p2:0-96", "man-sample01:v1:p2:97-210"],
+    "should_abstain": false
+  },
+  {
+    "query_id": "q-energy-subsidy-reform",
+    "expected_anchor_ids": ["man-sample01:v1:p4:0-140", "man-sample01:v1:p4:141-300"],
+    "should_abstain": false
+  },
+  {
+    "query_id": "q-currency-of-mars-2023",
+    "expected_anchor_ids": [],
+    "should_abstain": true
+  }
+]

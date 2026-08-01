@@ -8,6 +8,7 @@ case ADR-038 names is here — the ``ai_generate`` path must refuse a passage th
 
 from __future__ import annotations
 
+import pytest
 from policy_api.access.entitlements import (
     AI_PLAN,
     BASELINE_PLAN,
@@ -17,6 +18,8 @@ from policy_api.access.entitlements import (
 from policy_api.access.identity import Identity
 from policy_api.access.plans import Plan
 from policy_schema.models import SHARED
+
+pytestmark = pytest.mark.g2  # entitlement-correctness gate (ADR-022/031)
 
 TENANT_A = "tenant-a"
 TENANT_B = "tenant-b"

@@ -7,8 +7,11 @@ how the Entitlements service assembles a profile.
 
 from __future__ import annotations
 
+import pytest
 from policy_api.access.entitlements import ControlFields, PredicateProfile
 from policy_schema.models import SHARED, Anchor, Passage
+
+pytestmark = pytest.mark.g2  # entitlement-correctness gate (ADR-022/031)
 
 ALLOWED = frozenset({SHARED, "tenant-a"})
 

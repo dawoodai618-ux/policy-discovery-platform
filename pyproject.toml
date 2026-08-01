@@ -36,3 +36,11 @@ ignore_missing_imports = true
 [tool.pytest.ini_options]
 addopts = "--import-mode=importlib"
 testpaths = ["apps", "packages", "eval"]
+# Release-gate markers (ADR-031). The CI `gates` job selects these; a red gate blocks the
+# deploy with no manual override. G1/G2 seeded in M2, G3/G4 scaffolded in M3.
+markers = [
+    "g1: cross-tenant isolation gate (ADR-020/031)",
+    "g2: entitlement-correctness gate (ADR-022/031)",
+    "g3: retrieval/generation eval gate (ADR-019/031)",
+    "g4: accessibility/assurance gate scaffold (ADR-049/031)",
+]

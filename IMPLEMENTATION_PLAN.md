@@ -263,7 +263,39 @@ must exist before any real (multi-tenant, rights-bearing) content or user.
 
 ---
 
-## M3 — Gate harness + observability + eval scaffold
+## M3 — Gate harness + observability + eval scaffold  ✅ **Landed (2026-08-01)**
+
+> **Status:** Built. The operational spine stands up across three places. **(1) Eval harness**
+> (`eval/src/policy_eval/`): Tier-1 retrieval metrics (`metrics.py` — nDCG@k/MRR/recall@k) +
+> runner (`tier1.py`), Tier-2 generation runner (`tier2.py` — citation-validity,
+> abstention-correctness, faithfulness via a `Judge` protocol with a deterministic
+> `AnchorOverlapJudge` stub; the real ADR-015 L2 judge is M7), and anchor-only golden loaders
+> (`goldens.py`) whose `assert_no_passage_text` makes the **ADR-040 anchors-never-text**
+> discipline a *checked* property. A tiny placeholder golden set lives in `eval/goldens/`
+> (incl. a deliberate no-answer case); real labels are the M5/M7 domain-panel deliverable.
+> **(2) Gate harness** (`gate.py`): `enforce()` raises `GateBlocked` on any block with **no
+> override argument** (ADR-031), plus `isolation_gate` (G1), `entitlement_gate` (G2), and
+> `eval_gate`/`should_cutover` (G3 = the ADR-011 blue/green eval-gated cutover). **(3)
+> AI/RAG observability** (`apps/api/.../observability/trace.py`): a `Tracer` threaded
+> (optionally) through `answer_query` emits one `AiRequestTrace` per request — retrieval/rerank
+> anchor ids, per-claim L1 outcome, abstention, model+tokens/cost — and **hashes query/claim
+> text on capture so no passage text ever reaches the trace** (Chain E / I7, ADR-033/040).
+> **CI:** a non-bypassable `gates` job runs `pytest -m "g1 or g2 or g3 or g4"`; the M2 G1/G2
+> suites and the new G3/G4 tests are marker-tagged. **Compliance track opened** (`docs/compliance/`,
+> ADR-049 B0): SOC 2 control→TSC mapping *started*, subprocessor register, DPA template,
+> retention/deletion policy, and no-training commitment. **Verified locally (2026-08-01):** the
+> full suite is green (**81 passed**; gates selection **46 passed**), `ruff` + `ruff format` +
+> `mypy` clean — including the meta-test that **`enforce` blocks on a seeded G1 leak and a
+> seeded G2 over-grant** (against the real access primitives, no override), a **complete
+> end-to-end slice trace**, the **no-passage-text-in-traces** assertion, and Tier-1/Tier-2
+> runners green on the placeholder goldens. **Design choices recorded (no new ADR — scaffolding
+> within ADR-011/019/031/033/040/049):** the gate harness lives in `policy_eval` generic over
+> `policy_schema` (so eval stays CI-light and the G1/G2 binding to real profiles happens in the
+> `apps/api` meta-test); trace redaction = hash-not-text. **Deferred per plan:** G3 stays a
+> *scaffold* until M5 (Tier-1) / M7 (Tier-2) when real labels land; G4 enforcing at M6; Temporal
+> blue/green plumbing and OTel infra wiring are M4; the compliance owner is a staffing decision.
+> A latent M2 over-broad annotation in `test_rls_isolation.py` (`_database_url`) was narrowed to
+> `-> str` to keep `mypy` clean.
 
 **Goal:** turn the separately-declared gates into one **non-bypassable pipeline**, and stand
 up the eval + AI-observability scaffolding everything downstream is measured by. This is the
