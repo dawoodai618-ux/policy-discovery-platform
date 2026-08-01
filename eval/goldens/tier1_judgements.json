@@ -1,9 +1,44 @@
 [
-  {"query_id": "q-fiscal-deficit-2023", "anchor_id": "man-sample01:v1:p2:0-96", "parse_version": 1, "grade": 3},
-  {"query_id": "q-fiscal-deficit-2023", "anchor_id": "man-sample01:v1:p2:97-210", "parse_version": 1, "grade": 2},
-  {"query_id": "q-fiscal-deficit-2023", "anchor_id": "man-sample01:v1:p1:0-80", "parse_version": 1, "grade": 1},
-  {"query_id": "q-fiscal-deficit-2023", "anchor_id": "man-sample01:v1:p5:0-88", "parse_version": 1, "grade": 0},
-  {"query_id": "q-energy-subsidy-reform", "anchor_id": "man-sample01:v1:p4:0-140", "parse_version": 1, "grade": 3},
-  {"query_id": "q-energy-subsidy-reform", "anchor_id": "man-sample01:v1:p4:141-300", "parse_version": 1, "grade": 2},
-  {"query_id": "q-energy-subsidy-reform", "anchor_id": "man-sample01:v1:p1:0-80", "parse_version": 1, "grade": 0}
+  {
+    "query_id": "q-fiscal-deficit-2023",
+    "anchor_id": "man-sample01:v1:p2:0-96",
+    "parse_version": 1,
+    "grade": 3
+  },
+  {
+    "query_id": "q-fiscal-deficit-2023",
+    "anchor_id": "man-sample01:v1:p2:97-210",
+    "parse_version": 1,
+    "grade": 2
+  },
+  {
+    "query_id": "q-fiscal-deficit-2023",
+    "anchor_id": "man-sample01:v1:p1:0-80",
+    "parse_version": 1,
+    "grade": 1
+  },
+  {
+    "query_id": "q-fiscal-deficit-2023",
+    "anchor_id": "man-sample01:v1:p5:0-88",
+    "parse_version": 1,
+    "grade": 0
+  },
+  {
+    "query_id": "q-energy-subsidy-reform",
+    "anchor_id": "man-sample01:v1:p4:0-140",
+    "parse_version": 1,
+    "grade": 3
+  },
+  {
+    "query_id": "q-energy-subsidy-reform",
+    "anchor_id": "man-sample01:v1:p4:141-300",
+    "parse_version": 1,
+    "grade": 2
+  },
+  {
+    "query_id": "q-energy-subsidy-reform",
+    "anchor_id": "man-sample01:v1:p1:0-80",
+    "parse_version": 1,
+    "grade": 0
+  }
 ]

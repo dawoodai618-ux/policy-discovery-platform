@@ -8,7 +8,7 @@
 | Document | Authority on |
 |---|---|
 | [`ARCHITECTURE_PLAN.md`](ARCHITECTURE_PLAN.md) | **What** we build and **how it fits** — the consolidated, coherency-reviewed plan |
-| [`plan/decisions/ADR.md`](plan/decisions/ADR.md) | **Why** — all 55 Accepted ADRs, full argumentation. None superseded. |
+| [`plan/decisions/ADR.md`](plan/decisions/ADR.md) | **Why** — all 56 Accepted ADRs, full argumentation. None superseded. |
 | [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md) | **Build order** — dependency-ordered milestones M0–M9 with done criteria + required tests |
 | [`GAP_ANALYSIS.md`](GAP_ANALYSIS.md) | External 2025–26 benchmark; the Important/Nice-to-have backlog (deliberately open) |
 
@@ -17,7 +17,7 @@ an ADR disagree, the ADR is right and the code is a bug. Do not re-litigate a de
 has an ADR — cite it. If a change needs a *new* decision, add an ADR (append, never
 overwrite; supersede with a new number).
 
-> **Status: M5 machinery landed** (2026-08-02). M0 (skeleton/CI) → M1 (walking-skeleton vertical
+> **Status: M6 landed** (2026-08-02). M0 (skeleton/CI) → M1 (walking-skeleton vertical
 > slice: ingest→embed→store→retrieve→grounded cited answer, real components) → M2
 > (access-correctness foundation: schema, tenancy, RLS, entitlements, identity) → M3
 > (gate harness + observability + eval scaffold) → M4 (durable, rights-first ingestion
@@ -28,8 +28,12 @@ overwrite; supersede with a new number).
 > ADR-014/019 bake-off + G3 Tier-1 gate binding) are all done. **M5's enforcing G3 Tier-1
 > *baseline* and the bake-off winner are deferred to eval-panel wave-1 (open #10, ADR-055)** —
 > the gate mechanism is enforcing, its ground truth is synthetic until the 50 labelled queries
-> land. The four release gates are seeded and non-bypassable from M3. **M6 (reader & search UI +
-> accessibility) is next.** Commands and layout below are **live and verified**. Re-run
+> land. → M6 (reader & search UI + accessibility, in `apps/web`: the two-path anchor-highlight
+> reader + accessible text mode resolving one anchor, faceted search with always-visible
+> provenance/rights, the claim/abstention answer panel — **G4 now enforcing** via an axe-core
+> WCAG 2.2 AA CI gate, ACR published; PDF.js canvas + Next.js server are seams, ADR-056) is done.
+> The four release gates are seeded and non-bypassable from M3. **M7 (grounded single-doc AI =
+> MVP; enforcing G3 Tier-2) is next.** Commands and layout below are **live and verified**. Re-run
 > `/calibrate` as code evolves.
 
 ## The four non-negotiables (everything else follows from these)

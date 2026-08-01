@@ -2796,3 +2796,67 @@ Copy the template below for each decision. Keep entries tight but complete.
   measured selectivity fires the ADR-050 Qdrant migration trigger independently of vector count; the hosted
   embedder/reranker is provisioned (swap the CI defaults via the version-stamped interfaces and re-run the
   bake-off, incl. the multilingual and contextual-augmentation arms).
+
+### ADR-056 — M6 reader realization: the two-path reader ships as a tested React component library in `apps/web`, with axe-core WCAG 2.2 AA as the enforcing G4 web gate; the PDF.js coordinate canvas and the Next.js server are seams
+
+- **Status:** Accepted
+- **Phase:** 8 (implementation realization — continues ADR-052/053/054/055)
+- **Date:** 2026-08-02
+- **Decision:** Build M6 (reader & search UI + accessibility) as a **real, tested React component
+  library** in `apps/web` — `Reader` (hosting the `AnchorHighlightReader` coordinate-overlay path and
+  the `AccessibleTextMode` reflowed path), `AnswerPanel`, `FacetedSearch`, `ProvenanceRights` — plus a
+  framework-agnostic core (`anchor.ts`, `document.ts`, `facets.ts`, `answer.ts`) that the Python side
+  mirrors. The two reading paths (ADR-025/049) **resolve the same ADR-010 anchor id** to the same
+  passage/cell via one shared resolver (`resolveAnchor` / `cellAnchorId`), so neither is a degraded
+  fallback and a citation is checkable either way. **G4 becomes enforcing here (ADR-049/031):** axe-core
+  restricted to the WCAG 2.2 AA rule set runs in jsdom over the six rendered surfaces
+  (`a11y.gate.test.tsx`) as a non-bypassable step of the required `web` CI job. The **published ACR**
+  (`docs/compliance/accessibility-conformance-report.md`) is written against these surfaces. Two things
+  are **seams** this milestone, exactly as ADR-052/054 scoped their infra: the **PDF.js coordinate
+  canvas** that paints the page image (the overlay *geometry* and cell-level highlight are real; the
+  raster render is a placeholder), and the **Next.js server / app router** (the components are the app's
+  content; the server that hosts them lands with the deploy target). The environment has no browser and
+  CLAUDE.md records "no dev server yet", so those cannot run here.
+- **Context:** M6 is the first front-end milestone; `apps/web` was the M0 stub (a bare TS package, no
+  React). The milestone's done-criteria are checkable *properties* — a citation resolves to the exact
+  passage/cell in both paths; facets filter; provenance/rights render on every result; automated WCAG 2.2
+  AA checks pass. Every one of those is a property of rendered component output plus pure resolution
+  logic, none of which needs a live browser or the raster PDF render. The user approved the "Full React
+  reader + axe" scope over a framework-agnostic-core-only alternative.
+- **Options considered:**
+  1. **Framework-agnostic TS core only (no React/jsdom), defer all components to a browser-capable
+     session.** Rejected by the user: it under-delivers the milestone's rendered-DOM properties — the
+     WCAG gate and the anchor→highlight-in-both-paths and citation-click tests all require real component
+     output — and would leave the reader, the differentiator, unbuilt.
+  2. **Stand up the full Next.js app + real PDF.js canvas render now.** Rejected: impossible without a
+     browser/dev server in this environment, and it would make the milestone's *provable* core hostage to
+     infra that ADR-052/054 already established we mark as seams and verify behind them.
+  3. **Real tested React component library + axe G4 gate, PDF.js canvas and Next.js server as seams
+     (chosen).** Retires the milestone's actual risk — that the grounding chain becomes visible and
+     checkable in an accessible way — as tested properties of real code, while leaving only the raster
+     render and the server as config/infra swaps behind version-stable component contracts.
+- **Why this won:** It is the same discipline as ADR-052/053/054/055 — build the real logic and the real
+  seams, verify the guarantees rather than assert them, keep the deferred pieces as swaps that do not
+  change the tested contract. The load-bearing accessibility property (two conformant paths over one
+  anchor) is *designed in and tested*, not retrofitted — which is the whole point of ADR-049 landing
+  accessibility with the reader rather than with the compliance paperwork. Making G4 a CI gate that fails
+  the build on a violation is what keeps the published ACR true of the build it is written against.
+- **Consequences / trade-offs accepted:** `apps/web` gains React + jsdom + Testing-Library + axe-core +
+  jsx-a11y/react ESLint plugins (new dev deps, lockfile updated); the ESLint flat config gains a tsx
+  block and a `^_` unused-vars ignore. The visual-overlay path is verified for *geometry and highlight
+  state*, not pixel-accurate rendering (the canvas seam), so criteria depending on rendered-page geometry
+  (focus-not-obscured, target size on the overlay) and colour contrast are confirmed in manual review /
+  deferred to the external audit, and the ACR is an **internal working draft** until that audit and the
+  real canvas ship (tracked toward M8). The whole-table degenerate anchor form canonicalises to `…:t{id}`
+  rather than Python's `…:tNone…`; true **cell** anchors — the ones generation cites — are byte-identical
+  across the two languages. No gate is weakened and no correctness floor moves. An incidental latent M5
+  formatting defect (`eval/goldens/tier1_judgements.json` failed `prettier --check`) was fixed
+  (whitespace only, no data change) to keep `format:check` green, the same precedent M3 set for mypy.
+- **Depends on / affects:** Realizes ADR-025/042/045/049(b); renders the M5 retrieval output (ADR-055) and
+  the M2 rights (ADR-022/038); makes ADR-049's accessible reading path real and G4 enforcing (ADR-031);
+  the anchor mirror keeps parity with `packages/schema` `Anchor` (ADR-010/036/045); feeds M7 (the answer
+  panel is where verified claims and abstention render, ADR-047).
+- **Revisit trigger:** the Next.js app + real PDF.js canvas render land (promote the seams; re-confirm the
+  geometry-dependent WCAG criteria on the real render); an external accessibility audit completes (the ACR
+  becomes an executed VPAT); the taxonomy local layer is populated (open #1) so facets gain their WIT/LUMS
+  subareas; WCAG 2.2 is superseded (ADR-049 revisit).

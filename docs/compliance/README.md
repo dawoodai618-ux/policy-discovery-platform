@@ -27,13 +27,17 @@ reviews.
 | [`dpa-template.md`](dpa-template.md) | Data Processing Agreement template | B0 |
 | [`data-retention-and-deletion.md`](data-retention-and-deletion.md) | Per-tenant retention + deletion policy | B0 |
 | [`no-training-on-customer-data.md`](no-training-on-customer-data.md) | No-training commitment | B0 |
+| [`accessibility-conformance-report.md`](accessibility-conformance-report.md) | ACR/VPAT against WCAG 2.2 AA, published against the shipped reader | B2 |
 
 ## Schedule (from ADR-049)
 
 - **B0 / M3 — foundations (this milestone):** control→TSC mapping started; subprocessor
   register, DPA template, retention/deletion policy, no-training commitment exist.
-- **B2 / M6 — accessibility:** ship the accessible reading path *with* the reader; publish a
-  VPAT/ACR against **WCAG 2.2 AA**. (Enforcing gate G4.)
+- **B2 / M6 — accessibility (done, 2026-08-02):** the accessible reading path ships *with*
+  the reader (two conformant paths resolving the same anchor); the
+  [ACR against **WCAG 2.2 AA**](accessibility-conformance-report.md) is published against the
+  shipped reader; **G4 is enforcing** — automated WCAG 2.2 AA checks run as a non-bypassable
+  CI gate on every PR. Independent audit + the real PDF.js canvas render remain (toward M8).
 - **B4 / M8 — external readiness:** SOC 2 Type II observation window complete; first external
   penetration test; EU AI Act Article 50 disclosures live.
 - **FedRAMP/StateRAMP:** explicitly **out of scope** until a named US-federal tenant trigger

@@ -6,7 +6,8 @@
 > re-decides *what* or *why* — where this plan and an ADR disagree, the ADR wins and this
 > file is wrong.
 > **Milestones M0–M4 are landed (2026-08-01); M5's machinery is landed (2026-08-02) with its
-> enforcing G3 Tier-1 baseline deferred to eval-panel wave-1 (open #10, ADR-055); M6 is next.**
+> enforcing G3 Tier-1 baseline deferred to eval-panel wave-1 (open #10, ADR-055); M6 (reader &
+> search UI + accessibility, G4 enforcing) is landed (2026-08-02, ADR-056); M7 is next.**
 > This file remains the ordered backlog; done markers below track progress.
 
 ---
@@ -478,7 +479,31 @@ baseline. This is the milestone the panel recruitment gates.
 
 ---
 
-## M6 — Reader & search UI + accessibility (B2 read)
+## M6 — Reader & search UI + accessibility (B2 read)  ✅ **Landed (2026-08-02)**
+
+> **Status:** Built as a tested **React component library** in `apps/web` (realization recorded in
+> **ADR-056**), replacing the M0 stub. The two conformant reading paths — `AnchorHighlightReader`
+> (PDF.js coordinate overlay + **cell-level** highlight) and `AccessibleTextMode` (reflowed, semantic,
+> anchors as programmatically navigable landmarks) — sit under one `Reader` and **resolve the same
+> ADR-010 anchor id** to the same passage/cell via a single shared resolver (`resolveAnchor` /
+> `cellAnchorId`), so neither is a degraded fallback (ADR-025/045/049). A framework-agnostic core
+> (`anchor.ts` mirrors the Python `Anchor` byte-for-byte for cell citations; `document.ts`, `facets.ts`,
+> `answer.ts`) backs the components. `AnswerPanel` renders verified claims with clickable inline
+> citations, **surfaced confidence bands**, and **abstention as a first-class `role="status"` state**
+> (ADR-047); `FacetedSearch` filters the two-level taxonomy spine + structural facets (ADR-042) with
+> **provenance & rights rendered on every result** (F6); `ProvenanceRights` is the always-visible F6
+> panel. **G4 is now enforcing (ADR-049/031):** `a11y.gate.test.tsx` runs **axe-core over the WCAG 2.2
+> AA rule set** on all six surfaces in **both** reading paths as a non-bypassable step of the required
+> `web` CI job (`pnpm --filter @policy/web test:a11y`). The **ACR/VPAT against WCAG 2.2 AA** is published
+> against the shipped reader (`docs/compliance/accessibility-conformance-report.md`). **Verified locally
+> (2026-08-02):** the six required-gate + anchor→highlight-both-paths + citation-click + facet/rights
+> tests are green (**32 web tests**; Python **130** unaffected), `tsc`, `eslint` (with new
+> react/jsx-a11y rules), and `prettier` all clean. **Deferred per ADR-056:** the **PDF.js coordinate
+> canvas** raster render and the **Next.js server/app router** are seams (no browser/dev server here) —
+> the overlay geometry and highlight state are real, the raster paint is a placeholder; geometry-dependent
+> WCAG criteria (focus-not-obscured/target-size on the overlay) and colour contrast are confirmed in
+> manual review / the external audit, so the ACR is an **internal working draft** until the canvas ships
+> and an audit completes (toward M8). The taxonomy local layer stays empty until open #1.
 
 **Goal:** the surface where the grounding chain becomes **visible and checkable** — and the
 two conformant reading paths that make it buyable. Enforcing G4 begins here.

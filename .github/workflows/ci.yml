@@ -70,3 +70,9 @@ jobs:
         run: pnpm typecheck
       - name: Test
         run: pnpm test
+      # G4 accessibility gate — enforcing from M6 (ADR-049/031). Automated WCAG 2.2 AA
+      # checks on the shipped reader/search/answer surfaces; a violation blocks the deploy
+      # with no override. Redundant with `pnpm test` above, surfaced as its own required
+      # check so a G4 failure is legible. Mark this step's job required in branch protection.
+      - name: Accessibility gate — G4 (WCAG 2.2 AA · non-bypassable)
+        run: pnpm --filter @policy/web test:a11y
