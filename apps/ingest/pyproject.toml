@@ -1,9 +1,15 @@
 [project]
 name = "policy-ingest"
 version = "0.0.0"
-description = "Temporal ingestion workers (M0 skeleton)."
+description = "Durable, staged, rights-first ingestion pipeline (M4)."
 requires-python = ">=3.12"
-dependencies = ["policy-schema"]
+dependencies = ["policy-schema", "pypdf>=4"]
+
+[project.optional-dependencies]
+# Real-infra arms exercised only by the skip-guarded live test (ADR-054): the hosted
+# augmentation model, a real embedder, and the Postgres access store. A bare CI installs
+# neither and runs the deterministic local defaults.
+live = ["anthropic>=0.40", "fastembed>=0.3", "psycopg[binary]>=3.1"]
 
 [build-system]
 requires = ["hatchling"]

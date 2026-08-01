@@ -8,7 +8,7 @@
 | Document | Authority on |
 |---|---|
 | [`ARCHITECTURE_PLAN.md`](ARCHITECTURE_PLAN.md) | **What** we build and **how it fits** — the consolidated, coherency-reviewed plan |
-| [`plan/decisions/ADR.md`](plan/decisions/ADR.md) | **Why** — all 51 Accepted ADRs, full argumentation. None superseded. |
+| [`plan/decisions/ADR.md`](plan/decisions/ADR.md) | **Why** — all 54 Accepted ADRs, full argumentation. None superseded. |
 | [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md) | **Build order** — dependency-ordered milestones M0–M9 with done criteria + required tests |
 | [`GAP_ANALYSIS.md`](GAP_ANALYSIS.md) | External 2025–26 benchmark; the Important/Nice-to-have backlog (deliberately open) |
 
@@ -17,8 +17,14 @@ an ADR disagree, the ADR is right and the code is a bug. Do not re-litigate a de
 has an ADR — cite it. If a change needs a *new* decision, add an ADR (append, never
 overwrite; supersede with a new number).
 
-> **Status: greenfield.** No product code exists yet. The commands and layout below are the
-> **M0 target toolchain**; once M0 lands, run `/calibrate` so this file matches reality.
+> **Status: M4 landed** (2026-08-01). M0 (skeleton/CI) → M1 (walking-skeleton vertical
+> slice: ingest→embed→store→retrieve→grounded cited answer, real components) → M2
+> (access-correctness foundation: schema, tenancy, RLS, entitlements, identity) → M3
+> (gate harness + observability + eval scaffold) → M4 (durable, rights-first ingestion
+> pipeline: acquire→validate/rights-tag→sandboxed tiered parse→dedup→chunk→augment→
+> embed/persist, in `apps/ingest`) are all done. The four release gates are seeded and
+> non-bypassable from M3. M5 (retrieval & ranking + filtered recall) is next. Commands and
+> layout below are **live and verified**. Re-run `/calibrate` as code evolves.
 
 ## The four non-negotiables (everything else follows from these)
 
@@ -68,7 +74,7 @@ Model IDs are stamped and pluggable — never hardcode a model where the version
 interface belongs. When building the platform's own AI, default to the latest, most capable
 Claude and consult the `claude-api` skill before writing Anthropic-SDK code.
 
-## Run / test / lint  *(M0 target — calibrate after M0)*
+## Run / test / lint  *(verified against M0 skeleton — 2026-08-01)*
 
 ```bash
 # Python (apps/api, apps/ingest, eval) — uv workspace, Python 3.12
@@ -82,7 +88,7 @@ pnpm install
 pnpm test                    # vitest  ·  pnpm test path  for one
 pnpm lint                    # eslint  ·  pnpm format  (prettier)
 pnpm typecheck               # tsc --noEmit
-pnpm --filter web dev        # run the web app
+# pnpm --filter web dev     # (no dev server yet — lands with the Next.js app, post-M0)
 ```
 
 - **Prefer a single test** over the whole suite while iterating.
@@ -122,7 +128,7 @@ A red gate blocks the deploy. Eval golden files reference **anchors, never passa
 - Secrets never committed; env vars in `.env.example`, `*.local.*` gitignored. Managed
   connectors (Gmail/Calendar/Drive) need OAuth in an interactive session — unavailable here.
 
-## Directory layout  *(M0 target)*
+## Directory layout  *(as built at M0)*
 
 ```
 CLAUDE.md · ARCHITECTURE_PLAN.md · IMPLEMENTATION_PLAN.md · GAP_ANALYSIS.md

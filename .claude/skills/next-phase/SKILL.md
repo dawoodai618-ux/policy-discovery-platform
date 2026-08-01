@@ -8,7 +8,7 @@ description: >
 # Run the next planning phase
 
 Read CLAUDE_CODE_BEST_PRACTICES.md, plan/00_PROGRESS.md, plan/00_PLAN_OF_PHASES.md,
-plan/00_PROJECT_BRIEF.md, decisions/ADR.md, and all completed phase outputs.
+plan/00_PROJECT_BRIEF.md, plan/decisions/ADR.md, and all completed phase outputs.
 Confirm which phase is next and what prior phases decided.
 
 Then execute the next phase using the mandatory method: research (cited) →

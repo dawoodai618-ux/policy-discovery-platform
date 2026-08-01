@@ -5,7 +5,8 @@
 > which remain the **source of truth**. This file sequences *how* we build; it never
 > re-decides *what* or *why* — where this plan and an ADR disagree, the ADR wins and this
 > file is wrong.
-> **No implementation code exists yet.** This is the ordered backlog only.
+> **Milestones M0–M4 are landed (2026-08-01); M5 is next.** This file remains the ordered
+> backlog; done markers below track progress.
 
 ---
 
@@ -335,7 +336,36 @@ labels (and thus the *enforcing* G3 gate) land in M5/M7.
 
 ---
 
-## M4 — Production ingestion pipeline (B1)
+## M4 — Production ingestion pipeline (B1)  ✅ **Landed (2026-08-01)**
+
+> **Status:** Built as a new `apps/ingest/src/policy_ingest/` package (realization recorded in
+> **ADR-054**): the staged, rights-first pipeline `acquire → validate/rights-tag → sandboxed tiered
+> parse → dedup → chunk → augment → embed/persist`, wired end to end in `pipeline.py:ingest_batch`.
+> The load-bearing substrate is a **content-hash-keyed artifact store** (`artifacts.py`): each stage
+> memoises on `stage:<source-hash>:<producer-version>`, so identical input is never reprocessed and a
+> change re-runs only downstream stages whose input hash changed — the real Temporal-activity
+> invariant, with `# activity` seams marked but no live cluster (no Docker/admin here, as in M1/M2).
+> **Real logic, seam-only infra:** self-built **open/licensed(unpopulated)/tenant-private adapters**
+> (ADR-044); **rights-tag-before-exposure** made structural (the sandbox/parse stage accepts only a
+> `ValidatedDocument` and refuses an un-tagged one); the ADR-026 **trust boundary** (size/type limits,
+> EICAR AV check, active-content stripping) with the microVM as an infra seam; **tiered parse**
+> (ADR-041) local-default + confidence-triggered cloud/VLM escalation under a budget, where
+> **private/residency content never escalates** (→ review queue); hand-rolled **MinHash→LSH→Union-Find
+> dedup** into Works with a HITL review band (ADR-009); structure-aware **hierarchical chunking** +
+> **atomic table Passages** with repeated-header row-group splits and cell anchors (ADR-010/045);
+> **contextual augmentation** as a staged, retrieval-only, **never-citable** artifact (ADR-051);
+> **embed → persist vectors as durable artifacts** keyed `(passage_id, model, version, dim,
+> index_version)` (ADR-037); and **generational anchors** — re-parse → new `parse_version` + old→new
+> mapping with an explicit *unresolvable* state (ADR-036). Schema gained `Table`/`TableCell`,
+> `Channel`, `AnchorMapping`, `PersistedVector`, and `numeric_density`. **Verified locally
+> (2026-08-01):** the six required gate tests + tiered-parse + security + version tests are green (**28
+> ingest tests; 108 repo-wide**), `ruff` + `ruff format` + `mypy --strict` clean. The **live** path
+> (real pypdf parse + real `fastembed` BGE embedder, both installed here; optional Postgres vector
+> round-trip on `DATABASE_URL`) is `@pytest.mark.live`, skip-guarded on optional deps, and **ran green**
+> on a real fpdf-built open-content PDF. **Deferred per ADR-054:** the Temporal worker plane, the
+> microVM/AV engine, the cloud/VLM parse tiers, and real-Haiku augmentation are marked seams; local
+> table *parse* quality (an ADR-045 eval slice) awaits the Docling/cloud tier; the M1 `policy_api.slice`
+> stays as the query path until **M5** replaces retrieval, keeping the M3 trace gate green.
 
 **Goal:** replace the M1 one-document spike with the durable, idempotent, rights-first
 pipeline at corpus scale — Chains C (evolvability) and E (residency) made real.

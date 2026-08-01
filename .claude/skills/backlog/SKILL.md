@@ -7,7 +7,7 @@ description: >
 
 # Generate the build backlog + repo config
 
-Read ARCHITECTURE_PLAN.md and decisions/ADR.md in full. Produce two files, no
+Read ARCHITECTURE_PLAN.md and plan/decisions/ADR.md in full. Produce two files, no
 implementation code yet:
 
 1. IMPLEMENTATION_PLAN.md — ordered, dependency-aware milestones, each with small
@@ -20,7 +20,7 @@ implementation code yet:
    - Flag any milestone depending on an unresolved open question; don't guess.
 
 2. CLAUDE.md (repo root) — stack + versions, how to run/test/lint, conventions,
-   directory layout, pointers to ARCHITECTURE_PLAN.md and decisions/ADR.md as the
+   directory layout, pointers to ARCHITECTURE_PLAN.md and plan/decisions/ADR.md as the
    source of truth.
 
 Then stop and walk me through the milestone order to approve or reorder.

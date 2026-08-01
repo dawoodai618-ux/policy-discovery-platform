@@ -8,7 +8,7 @@ description: >
 
 # Gap analysis: validate against world-class practice
 
-Read ARCHITECTURE_PLAN.md and decisions/ADR.md in full. Your job is NOT to approve
+Read ARCHITECTURE_PLAN.md and plan/decisions/ADR.md in full. Your job is NOT to approve
 the plan — find where it falls short of world-class before we build.
 
 Use web search extensively. Benchmark against current best practices and real

@@ -7,7 +7,7 @@ description: >
 
 # Build the next milestone
 
-Read CLAUDE.md, IMPLEMENTATION_PLAN.md, ARCHITECTURE_PLAN.md, decisions/ADR.md.
+Read CLAUDE.md, IMPLEMENTATION_PLAN.md, ARCHITECTURE_PLAN.md, plan/decisions/ADR.md.
 Tell me which milestone is next and its "done" criteria.
 
 Then implement that milestone ONLY:
@@ -15,7 +15,7 @@ Then implement that milestone ONLY:
 2. Test-first where feasible — write tests that define "done," then code, then run
    to green. Run lint.
 3. If anything contradicts the plan or is ambiguous, STOP and ask. If a real
-   design decision comes up, add it to decisions/ADR.md.
+   design decision comes up, add it to plan/decisions/ADR.md.
 
 When done: update IMPLEMENTATION_PLAN.md, commit, summarize the diff for review,
 and stop. Do not start the next milestone.

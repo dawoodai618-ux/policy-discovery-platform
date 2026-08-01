@@ -8,7 +8,7 @@ description: >
 
 # Milestone 1: end-to-end vertical slice
 
-Read CLAUDE.md, IMPLEMENTATION_PLAN.md, ARCHITECTURE_PLAN.md, decisions/ADR.md.
+Read CLAUDE.md, IMPLEMENTATION_PLAN.md, ARCHITECTURE_PLAN.md, plan/decisions/ADR.md.
 
 Goal: prove every architectural seam connects, on ONE paper. Use the REAL
 embedding model, REAL vector store, REAL metadata store, REAL LLM call — trivial

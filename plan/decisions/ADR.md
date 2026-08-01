@@ -2616,3 +2616,85 @@ Copy the template below for each decision. Keep entries tight but complete.
   in M7; billing attribution consumes `billing_tenant_id` (ADR-038) in M8.
 - **Revisit trigger:** M3 wires G1/G2 into CI as hard gates; M4 removes the slice and moves ingestion onto
   `access.*`; a residency/dedicated-cell tenant (ADR-020/027) promotes the partition from shape to real.
+
+### ADR-054 — M4 ingestion-pipeline realization: content-hash-keyed staged activities as the Temporal-shaped substrate, tiered parse / sandbox / augmentation behind version-stamped interfaces with local default implementations
+
+- **Status:** Accepted
+- **Phase:** Implementation (M4)
+- **Date:** 2026-08-01
+- **Decision:** Realize the B1 durable ingestion pipeline (ADR-009/010/011/026/036/037/041/044/045/051)
+  as a new `apps/ingest/src/policy_ingest/` package built on one load-bearing substrate — a
+  **content-hash-keyed artifact store** — with every heavy or external dependency behind a
+  version-stamped interface and a local default implementation, mirroring the ADR-052/053 pattern:
+  1. **Idempotency and selective re-run are properties of the artifact store, not of a live Temporal
+     cluster.** Each stage (`acquire → validate/rights-tag → sandboxed-parse → dedup → chunk → augment →
+     embed/persist → index`) reads and writes durable artifacts keyed by content hash. Re-running a stage
+     with an unchanged input hash **reuses** the stored artifact (never reprocesses); a change re-runs only
+     the downstream stages whose inputs changed — `re-chunk without re-parse`, `re-embed without re-chunk`.
+     This *is* the Temporal invariant (idempotent, resumable activities); the workflow/activity decorator
+     seam is marked in `pipeline.py`, but no Temporal server is stood up in this build environment (no
+     Docker/admin, as in M1/M2). The durability property is tested directly against the artifact store.
+  2. **The parse tiers, the sandbox, the augmentation model, the AV scanner and the hosted embedder are
+     Protocols with local default impls.** `Parser` has a local default (a structure-aware parser over the
+     M1 pypdf text path emitting blocks + tables + a confidence signal + `numeric_density`); `CloudParser`
+     and `VlmParser` are escalation **seams** (ADR-041) selected by a confidence threshold under a
+     page-percentage budget, and **private/residency-bound content never escalates** — it fails to the
+     review queue. `SandboxedParseRunner` performs the deterministic ADR-026 boundary (size/type limits,
+     strip active content: `/JS`, `/JavaScript`, `/OpenAction`, `/Launch`, `/EmbeddedFile`) with the
+     network-isolated microVM as the infra seam. `ContextGenerator` (ADR-051 augmentation) and the hosted
+     embedder default to deterministic local implementations for CI; the real Haiku/embedder/Postgres paths
+     run in a single **skip-guarded** live test, exactly as M1's live-Claude and M2's live-RLS suites do.
+  3. **Dedup is hand-rolled MinHash → LSH → Union-Find (ADR-009), no new heavy dependency.** It is fully
+     deterministic and testable; ambiguous clusters (Jaccard in a configurable grey band) route to a HITL
+     review queue rather than auto-merging into a Work.
+  4. **Generational anchors (ADR-036) and persisted vectors (ADR-037) are first-class artifacts.** A
+     re-parse writes a new `parse_version`, retains the prior generation, and computes an old→new
+     `AnchorMapping` (with an explicit *unresolvable* state); embeddings are written as `PersistedVector`
+     artifacts keyed `(passage_id, model, version, dim, index_version)` so an index rebuild is a bulk load.
+  5. **Ingestion produces the canonical corpus** (Documents + anchored Passages + persisted vectors), and
+     rights are attached in the `validate` stage **before** any parse artifact or derivative is produced —
+     the ordering enforced structurally (the sandbox/parse stage refuses an un-rights-tagged acquisition),
+     making the *rights-tag-before-exposure* done-criterion a real test. The M1 `policy_api.slice` is
+     **left in place as the only end-to-end query path** and removed when **M5** stands up retrieval over
+     the M4 corpus, so the working `ask`/trace path and the M3 end-to-end trace gate are never left broken
+     between milestones. This narrows ADR-053's "the slice is removed in M4" to "the slice's *ingestion*
+     role is superseded in M4; its *retrieval* role is removed in M5," keeping every release gate green.
+- **Context:** M4 is the first milestone to name infrastructure the build environment cannot host —
+  Temporal, a gVisor/Firecracker microVM, cloud document-AI, a hosted embedder. The established project
+  pattern (ADR-052/053) is to build the real *logic* and the real *seams* deterministically, and skip-guard
+  the paths that need external services, so the pipeline's guarantees are tested rather than asserted while
+  the vendor/infra choice stays a config swap. The plan itself scopes M4's cloud/VLM tiers as a "bounded
+  tail" (ADR-041) and its Temporal/OTel wiring as deferred plumbing (M3 status note), so seam-only
+  realization of those is consistent with the plan, not a reduction of it.
+- **Options considered:**
+  1. **Stand up real Temporal + a real parser stack (Docling) now.** Rejected: impossible in this
+     environment (no Docker/admin), and it would couple the milestone's testable guarantees to infra that
+     the plan already defers; the idempotency invariant is provable without a live cluster.
+  2. **Skip the seams and inline a single monolithic ingest function.** Rejected: it would reproduce exactly
+     the ADR-009 monolith anti-pattern (a chunking tweak forces a re-parse), and it would leave no place for
+     the ADR-041 escalation tiers or the ADR-026 boundary to attach — the seams *are* the architecture.
+  3. **Content-hash-keyed staged activities + interface seams + local defaults, real-infra skip-guarded
+     (chosen).** Proves idempotency, selective re-run, dedup, table atomicity, generational anchors, the
+     non-citable-augmentation discipline, and rights-before-exposure as passing tests, while every deferred
+     vendor/infra piece is a marked, swappable seam. Cost: the local parser is text-first (real table-grid
+     extraction quality waits on the Docling/cloud tier), and the durable-orchestration guarantee is tested
+     at the artifact layer rather than end-to-end through a Temporal worker.
+- **Why this won:** It makes every M4 done-criterion a tested property of real code, keeps the correctness
+  floor intact (rights precede exposure; augmented text is structurally non-citable; private content never
+  leaves the local tier), and leaves Temporal, the microVM, the cloud/VLM parse tiers, and the hosted
+  embedder as config/blue-green swaps behind version-stamped interfaces — no re-architecture when the infra
+  arrives.
+- **Consequences / trade-offs accepted:** The local parser's table extraction is a heuristic pending the
+  cloud/Docling tier, so table *parse accuracy* (an ADR-045 eval slice) is not yet exercised — only table
+  *chunking* atomicity and cell-anchor resolution are; the live parse/embed/persist test is skip-guarded,
+  so a bare CI does not exercise the real pypdf-parse + fastembed + Postgres round-trip (real-Haiku
+  augmentation is a revisit trigger, not part of the M4 live test — CI runs the deterministic template
+  context generator); the microVM network isolation and AV engine are infra seams, not implemented
+  boundaries. All are the same class of deferral ADR-052/053 already accepted, and none weakens a gate.
+- **Depends on / affects:** Realizes ADR-009/010/011/026/036/037/041/044/045/051; consumes the M2
+  `access.*` schema and control-field denormalisation (ADR-012/053) and removes the M1 slice (ADR-052);
+  feeds M5 retrieval (indexed corpus + contextual arms), M5's filtered-recall measurement (ADR-050), and
+  M7's L3 numeric extraction (ADR-046, which builds on the table Passages and cell anchors added here).
+- **Revisit trigger:** a Temporal worker plane is provisioned (wire the marked activity seams to real
+  workflow/activity decorators); the local parser fails the ADR-045 table-parse eval slice (enable the
+  cloud/VLM tier); the ADR-051 augmentation bake-off is run against real Haiku on the ADR-040 entity slice.

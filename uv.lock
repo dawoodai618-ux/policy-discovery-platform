@@ -923,10 +923,25 @@ version = "0.0.0"
 source = { editable = "apps/ingest" }
 dependencies = [
     { name = "policy-schema" },
+    { name = "pypdf" },
+]
+
+[package.optional-dependencies]
+live = [
+    { name = "anthropic" },
+    { name = "fastembed" },
+    { name = "psycopg", extra = ["binary"] },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "policy-schema", editable = "packages/schema" }]
+requires-dist = [
+    { name = "anthropic", marker = "extra == 'live'", specifier = ">=0.40" },
+    { name = "fastembed", marker = "extra == 'live'", specifier = ">=0.3" },
+    { name = "policy-schema", editable = "packages/schema" },
+    { name = "psycopg", extras = ["binary"], marker = "extra == 'live'", specifier = ">=3.1" },
+    { name = "pypdf", specifier = ">=4" },
+]
+provides-extras = ["live"]
 
 [[package]]
 name = "policy-schema"

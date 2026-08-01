@@ -43,4 +43,5 @@ markers = [
     "g2: entitlement-correctness gate (ADR-022/031)",
     "g3: retrieval/generation eval gate (ADR-019/031)",
     "g4: accessibility/assurance gate scaffold (ADR-049/031)",
+    "live: skip-guarded real-infra path (parse/embed/persist); needs optional deps (ADR-054)",
 ]

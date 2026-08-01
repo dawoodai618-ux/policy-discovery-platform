@@ -16,6 +16,11 @@ from typing import Literal
 Visibility = Literal["full_text", "abstract_only", "metadata_only"]
 PassageKind = Literal["section", "paragraph", "sentence", "table"]
 
+# Acquisition channel a Document entered through (ADR-003/044). The channel is provenance,
+# not a rights field — rights are computed on the Document — but it records how the content
+# was obtained, which the licensed-vs-open-vs-private handling in the pipeline branches on.
+Channel = Literal["open", "licensed", "tenant_private"]
+
 # ``tenant_scope`` is either the sentinel SHARED (the pooled shared corpus, visible to
 # every tenant subject to plan/rights) or a concrete tenant id (private to one tenant).
 TenantScope = str
@@ -67,6 +72,65 @@ class Anchor:
         return base
 
 
+def _is_numeric(text: str) -> bool:
+    """True if ``text`` reads as a single quantitative token (drives numeric_density)."""
+    stripped = text.strip().lstrip("+-").rstrip("%").replace(",", "").replace(" ", "")
+    if not stripped:
+        return False
+    # Allow one decimal point and an optional trailing unit-free number like "5.2".
+    try:
+        float(stripped)
+    except ValueError:
+        return False
+    return True
+
+
+@dataclass(frozen=True, slots=True)
+class TableCell:
+    """One grid cell, retaining its *original* table coordinates (ADR-045).
+
+    Coordinates are original-table indices, not group-local ones, so that a cell's
+    identity survives a table being split into row groups: a header cell repeated into
+    several row-group Passages keeps the same ``(row, col)`` in every one, and a body
+    cell resolves to exactly one original location regardless of which group carries it.
+    """
+
+    row: int
+    col: int
+    text: str
+    is_header: bool = False
+
+
+@dataclass(frozen=True, slots=True)
+class Table:
+    """A structured cell grid preserved atomically alongside a table Passage (ADR-045).
+
+    ``cells`` may be a *subset* of the original grid (one row group, with its header cells
+    repeated in), but every cell keeps its original ``(row, col)`` so a cell anchor
+    ``(table_id, row, col)`` resolves deterministically via :meth:`cell`.
+    """
+
+    table_id: str
+    n_rows: int
+    n_cols: int
+    cells: tuple[TableCell, ...]
+
+    def cell(self, row: int, col: int) -> str | None:
+        """Resolve a cell anchor to its text, or None if this grid does not carry it."""
+        for c in self.cells:
+            if c.row == row and c.col == col:
+                return c.text
+        return None
+
+    @property
+    def numeric_density(self) -> float:
+        """Fraction of *body* (non-header) cells that read as numbers (ADR-045/041)."""
+        body = [c for c in self.cells if not c.is_header]
+        if not body:
+            return 0.0
+        return sum(1 for c in body if _is_numeric(c.text)) / len(body)
+
+
 @dataclass(frozen=True, slots=True)
 class Passage:
     """An anchored, addressable span — the citable unit we chunk, embed, highlight.
@@ -75,6 +139,9 @@ class Passage:
     (ADR-012) so retrieval in the lexical/vector stores — which live outside the
     transactional SoR — can filter on them as mandatory predicates. Defaults are the
     shared-corpus, fully-readable, AI-derivable case (M1's implicit single-tenant world).
+
+    A ``table`` Passage additionally carries its structured ``Table`` grid and a
+    ``numeric_density`` signal (ADR-045); both are null/zero for prose passages.
     """
 
     id: str
@@ -87,6 +154,8 @@ class Passage:
     tenant_scope: TenantScope = SHARED
     visibility: Visibility = "full_text"
     may_generate_ai_derivative: bool = True
+    table: Table | None = None
+    numeric_density: float = 0.0
 
 
 @dataclass(frozen=True, slots=True)
@@ -125,6 +194,7 @@ class Document:
     may_generate_ai_derivative: bool = True
     tenant_scope: TenantScope = SHARED
     redistribution_allowed: bool = False
+    channel: Channel = "open"
 
     @property
     def rights(self) -> Rights:
@@ -146,6 +216,50 @@ class Manifestation:
     document_id: str
     content_hash: str
     media_type: str = "application/pdf"
+
+
+@dataclass(frozen=True, slots=True)
+class AnchorMapping:
+    """An old→new anchor mapping written at re-parse time (ADR-036).
+
+    ``new_anchor_id is None`` records an *unresolvable* mapping — the honest state when a
+    superseded span has no counterpart in the new generation. A dangling citation resolves
+    to "refers to a superseded rendition" rather than silently to different text.
+    """
+
+    manifestation_id: str
+    old_parse_version: int
+    new_parse_version: int
+    old_anchor_id: str
+    new_anchor_id: str | None
+
+
+@dataclass(frozen=True, slots=True)
+class PersistedVector:
+    """An embedding stored as a durable artifact, not merely index state (ADR-037).
+
+    Keyed by ``(passage_id, embedding_model, model_version, dim, index_version)`` so an
+    index rebuild — DR, a store migration, or a blue/green cutover — is a **bulk load of
+    stored vectors**, not a re-inference pass. Only a model/dim change re-invokes the
+    embedding provider.
+    """
+
+    passage_id: str
+    embedding_model: str
+    model_version: str
+    dim: int
+    index_version: int
+    vector: tuple[float, ...]
+
+    @property
+    def key(self) -> tuple[str, str, str, int, int]:
+        return (
+            self.passage_id,
+            self.embedding_model,
+            self.model_version,
+            self.dim,
+            self.index_version,
+        )
 
 
 @dataclass(frozen=True, slots=True)
