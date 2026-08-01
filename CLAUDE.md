@@ -8,7 +8,7 @@
 | Document | Authority on |
 |---|---|
 | [`ARCHITECTURE_PLAN.md`](ARCHITECTURE_PLAN.md) | **What** we build and **how it fits** — the consolidated, coherency-reviewed plan |
-| [`plan/decisions/ADR.md`](plan/decisions/ADR.md) | **Why** — all 54 Accepted ADRs, full argumentation. None superseded. |
+| [`plan/decisions/ADR.md`](plan/decisions/ADR.md) | **Why** — all 55 Accepted ADRs, full argumentation. None superseded. |
 | [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md) | **Build order** — dependency-ordered milestones M0–M9 with done criteria + required tests |
 | [`GAP_ANALYSIS.md`](GAP_ANALYSIS.md) | External 2025–26 benchmark; the Important/Nice-to-have backlog (deliberately open) |
 
@@ -17,14 +17,20 @@ an ADR disagree, the ADR is right and the code is a bug. Do not re-litigate a de
 has an ADR — cite it. If a change needs a *new* decision, add an ADR (append, never
 overwrite; supersede with a new number).
 
-> **Status: M4 landed** (2026-08-01). M0 (skeleton/CI) → M1 (walking-skeleton vertical
+> **Status: M5 machinery landed** (2026-08-02). M0 (skeleton/CI) → M1 (walking-skeleton vertical
 > slice: ingest→embed→store→retrieve→grounded cited answer, real components) → M2
 > (access-correctness foundation: schema, tenancy, RLS, entitlements, identity) → M3
 > (gate harness + observability + eval scaffold) → M4 (durable, rights-first ingestion
 > pipeline: acquire→validate/rights-tag→sandboxed tiered parse→dedup→chunk→augment→
-> embed/persist, in `apps/ingest`) are all done. The four release gates are seeded and
-> non-bypassable from M3. M5 (retrieval & ranking + filtered recall) is next. Commands and
-> layout below are **live and verified**. Re-run `/calibrate` as code evolves.
+> embed/persist, in `apps/ingest`) → M5 (four-stage retrieval — filtered hybrid→RRF→per-path
+> rerank→parent expansion — in `apps/api/.../retrieval`, with predicates-before-fusion made
+> structural, the ADR-050 filtered-recall slice, a live pgvector iterative-scan path, and the
+> ADR-014/019 bake-off + G3 Tier-1 gate binding) are all done. **M5's enforcing G3 Tier-1
+> *baseline* and the bake-off winner are deferred to eval-panel wave-1 (open #10, ADR-055)** —
+> the gate mechanism is enforcing, its ground truth is synthetic until the 50 labelled queries
+> land. The four release gates are seeded and non-bypassable from M3. **M6 (reader & search UI +
+> accessibility) is next.** Commands and layout below are **live and verified**. Re-run
+> `/calibrate` as code evolves.
 
 ## The four non-negotiables (everything else follows from these)
 

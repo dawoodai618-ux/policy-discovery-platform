@@ -13,11 +13,23 @@ from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
+from policy_api.retrieval.testing import Corpus, build_corpus
 from policy_api.slice.embedding import BgeEmbedding
 from policy_api.slice.stores import PostgresStore
 
 DATA_DIR = Path(__file__).parent / "data"
 SAMPLE_PDF = DATA_DIR / "sample_policy_brief.pdf"
+
+
+@pytest.fixture
+def corpus() -> Corpus:
+    """A tiny indexed corpus for the M5 four-stage pipeline (ADR-013/050).
+
+    The builders live in the importable ``policy_api.retrieval.testing`` module rather than
+    here, because ``--import-mode=importlib`` gives test files no path to a shared conftest;
+    tests import the builders directly and use this fixture only for the common case.
+    """
+    return build_corpus()
 
 
 @pytest.fixture(scope="session")

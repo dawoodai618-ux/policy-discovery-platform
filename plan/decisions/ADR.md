@@ -2698,3 +2698,101 @@ Copy the template below for each decision. Keep entries tight but complete.
 - **Revisit trigger:** a Temporal worker plane is provisioned (wire the marked activity seams to real
   workflow/activity decorators); the local parser fails the ADR-045 table-parse eval slice (enable the
   cloud/VLM tier); the ADR-051 augmentation bake-off is run against real Haiku on the ADR-040 entity slice.
+
+### ADR-055 — M5 retrieval realization: the four-stage stack + filtered-recall slice + bake-off harness built on real machinery, with the *enforcing* G3 Tier-1 baseline deferred to eval-panel wave-1
+
+- **Status:** Accepted
+- **Phase:** Implementation (M5)
+- **Date:** 2026-08-02
+- **Decision:** Realize M5's retrieval-and-ranking layer (ADR-013/014/050/051 read-out, ADR-019/031 G3
+  Tier-1) as a new `apps/api/src/policy_api/retrieval/` package plus two eval harnesses, replacing the M1
+  `policy_api.slice` retrieval path per ADR-052/054's revisit trigger, and following the ADR-052/053/054
+  pattern exactly — real logic behind version-stamped interfaces with deterministic local defaults for CI
+  and the real hosted/database paths as skip-guarded live tests:
+  1. **The four-stage pipeline is real (ADR-013).** `retrieve()` runs filtered hybrid (BM25 arm +
+     vector arm) → **RRF fusion** (`k=60`, rank-based) → **per-path cross-encoder rerank** (`reranker=None`
+     is the facet-browse/latency path; a reranker is passed on the AI path) → **parent expansion to the
+     ADR-035 closure over original passages**. `InMemoryBM25` (Okapi BM25), `BagOfWordsEmbedder` (a
+     *semantically meaningful* deterministic embedder, not a blind hash), `InMemoryVectorStore`, and
+     `LexicalOverlapReranker`/`IdentityReranker` are the CI defaults; the hosted Voyage/Cohere models and
+     the BGE self-host arm (ADR-014) swap in behind the `EmbeddingModel`/`Reranker`/`LexicalStore`/
+     `FilteredVectorStore` Protocols added to `policy_schema`.
+  2. **Predicates-before-fusion is made structural and is a tested property (ADR-013/050).** The resolved
+     `PredicateProfile` (from the M2 Entitlements authority — never re-derived) computes the permitted-id
+     set from the denormalised ADR-012 control fields, and *that set* is handed to **both** arms' `search`,
+     so neither ranks then discards forbidden content. The load-bearing test mirrors M2's RLS-with-app-
+     predicate-removed: a foreign-tenant passage is indexed in both arms and *would* be returned with the
+     predicate lifted, yet never reaches a hit list, the fused list, the reranker, the closure, or a
+     citation. **Parent expansion re-checks the predicate on every widened passage** — a correctness fix
+     surfaced by that test, because expansion can otherwise pull a sibling the retrieval predicate already
+     excluded into the generation prompt (a Chain-A/ADR-039 leak at the generation boundary).
+  3. **Filtered recall is measured per predicate profile, including a harsh ~1–2% case (ADR-050 d).** A new
+     `policy_eval.filtered_recall` slice scores the *real* pipeline's per-profile runs; the `ai_generate`
+     profile (narrowing to `may_generate_ai_derivative`) is driven to ≈1% selectivity and recall still holds
+     at 1.0 — the ADR-050 structural claim. The pgvector mechanism itself (ADR-050 b,c) is real in
+     `retrieval/pgvector.py`: **≥0.8 iterative index scans** (`hnsw.iterative_scan = relaxed_order` +
+     `max_scan_tuples`, set per transaction) and **control fields as index selection** (a **partial HNSW
+     index** over the AI-derivable/full-text slice, a WHERE on indexed columns — never a `passage_id = ANY`
+     post-filter). This ran **live on 2026-08-02 against real managed Postgres + pgvector ≥ 0.8**: the
+     ≈0.5%-selectivity `ai_generate` predicate still recalled the relevant row, no non-derivable or
+     foreign-tenant row leaked, and lifting the predicate surfaced the foreign row — proving index selection,
+     not rank, is what excludes it. (The live run caught a real bug: `SET LOCAL` rejects bound parameters, so
+     the code-controlled scan cap is interpolated, not parameterised.)
+  4. **The embedding/reranker bake-off is a real harness, its *decision* deferred (ADR-014/019).**
+     `policy_eval.bakeoff` runs each candidate config's run through the Tier-1 runner and the ADR-031
+     `eval_gate`, and picks the best candidate that beats the incumbent baseline — a non-beating candidate's
+     gate **blocks**. **Contextual augmentation (ADR-051) enters here as one bake-off arm**, read out like
+     any other rather than taken on its published number.
+  5. **G3 Tier-1's *mechanism* is enforcing; its *baseline* is not yet real.** The gate binding is live —
+     a retrieval change that regresses nDCG against the baseline raises `GateBlocked` with no override, and
+     a meta-test proves it. What is **deferred** is the baseline itself: the judgements exercising it are a
+     small synthetic anchor-only (ADR-040) stand-in, because the binding wave-1 baseline is the domain
+     panel's **50 labelled queries (open #10)**, which cannot be produced in this environment and which the
+     plan schedules to arrive *before* M5's bake-off. The gate wiring does not change when they land — only
+     the numbers do. **This is the scope the user approved for M5** ("build the machinery, defer the real
+     baseline").
+- **Context:** M5 is the milestone IMPLEMENTATION_PLAN flags ⚠️ **BLOCKED on eval-set wave 1** — the one
+  human dependency on the critical path (ADR-040 / open #10). The plan is explicit that this flag blocks
+  *values*, not *architecture* ("none of those blocks architecture, only values"), and every prior milestone
+  handled its flags the same way (M2 left prices unset, M3 ran Tier-1 on a placeholder golden set, M4 marked
+  Temporal/microVM/cloud-parse as seams). So the whole M5 stack is buildable and testable now; only the
+  enforcing G3 baseline and the bake-off *winner* wait on the panel.
+- **Options considered:**
+  1. **Wait for the panel — build nothing until wave-1 lands.** Rejected by the user: it stalls the
+     dependency-ordered build on a human deliverable that runs in parallel with M0–M4, and leaves the
+     riskiest quality machinery (filtered recall, predicates-before-fusion) unbuilt and unproven.
+  2. **Build only the four-stage ranking + property tests; leave the eval slice and bake-off for M5-proper
+     when labels exist.** Rejected: it would leave ADR-050's measurement slice — the load-bearing correction
+     of a previously-assumed property — unbuilt, and the bake-off harness is small and central to ADR-014/019.
+  3. **Build the full machinery, test on synthetic anchor-only labels, defer only the enforcing baseline and
+     the bake-off decision, record the deferral in an ADR (chosen).** Retires all the *architecture* risk
+     (the four-stage stack, structural predicates-before-fusion, filtered recall under harsh selectivity, the
+     iterative-scan/index-selection pgvector path, the bake-off + G3 gate binding), leaving only the *values*
+     (a real baseline, a real winner) for wave-1. Consistent with ADR-052/053/054 and with the plan's own
+     framing of the flag.
+- **Why this won:** It converts every M5 done-criterion that does *not* require human labels into a tested
+  property of real code — predicates provably apply before fusion; filtered recall holds under every profile
+  incl. ~1–2% selectivity; a regressing retrieval change blocks — while being honest that "beats baseline on
+  the Tier-1 gate" (done-criterion #1) is a *values* deferral, not an architecture gap. It keeps the M3
+  end-to-end trace gate green by replacing the slice's retrieval role in place, and it leaves the model
+  choices reversible blue/green swaps.
+- **Consequences / trade-offs accepted:** The G3 Tier-1 gate runs against synthetic goldens until wave-1,
+  so it cannot yet *fail a real regression on real queries* — only the mechanism is proven; the
+  embedding/reranker/contextual **winner is unselected** (the bake-off has no real field to judge); the
+  CI embedder is bag-of-words (multilingual retrieval, ADR-014, stays unvalidated until the hosted/BGE arm
+  runs in the live bake-off); the pipeline's vector arm in CI is the in-memory store, with the pgvector
+  iterative-scan path exercised only in the skip-guarded live test. All are the same class of deferral
+  ADR-052/053/054 accepted, and none weakens a gate or lowers the correctness floor (L1/L2/L3 untouched; no
+  augmented text is citable; no unentitled passage is retrievable). A test-support module
+  (`policy_api.retrieval.testing`) ships in the package because `--import-mode=importlib` gives test files no
+  shared-conftest path — deterministic builders only, no product behaviour.
+- **Depends on / affects:** Realizes ADR-013/014/050 and the ADR-051 retrieval read-out; consumes the M2
+  Entitlements profiles (ADR-022/038) and the M4 indexed corpus/contextual arms (ADR-054); turns ADR-013's
+  "predicates before fusion" from assertion into tested property and ADR-050's filtered recall from assumed
+  into measured; makes G3 Tier-1's binding enforcing (ADR-019/031) pending real labels; feeds M6 (a
+  retrieval layer to read against) and M7 (the closure the L1+L2/L3 gate and answer cache consume).
+- **Revisit trigger:** eval-panel **wave-1 (50 labelled queries)** lands — run the bake-off, set the real
+  Tier-1 baseline, and G3 Tier-1 becomes enforcing on real ground truth; a **filtered-recall miss** at
+  measured selectivity fires the ADR-050 Qdrant migration trigger independently of vector count; the hosted
+  embedder/reranker is provisioned (swap the CI defaults via the version-stamped interfaces and re-run the
+  bake-off, incl. the multilingual and contextual-augmentation arms).

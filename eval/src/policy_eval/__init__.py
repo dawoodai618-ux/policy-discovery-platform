@@ -10,6 +10,12 @@ Labels are the domain panel's job (ADR-040); the goldens shipped here are a tiny
 placeholder set that exercises the mechanism, not the real wave-1 corpus.
 """
 
+from policy_eval.bakeoff import BakeoffResult, Candidate, run_bakeoff
+from policy_eval.filtered_recall import (
+    FilteredRecallReport,
+    ProfileRecall,
+    measure_filtered_recall,
+)
 from policy_eval.gate import (
     GateBlocked,
     GateResult,
@@ -26,10 +32,14 @@ from policy_eval.tier2 import GoldenAnswer, Tier2Report, run_tier2
 __version__ = "0.1.0"
 
 __all__ = [
+    "BakeoffResult",
+    "Candidate",
+    "FilteredRecallReport",
     "GateBlocked",
     "GateResult",
     "GoldenAnswer",
     "Judgement",
+    "ProfileRecall",
     "Tier1Report",
     "Tier2Report",
     "__version__",
@@ -39,6 +49,8 @@ __all__ = [
     "isolation_gate",
     "load_tier1_judgements",
     "load_tier2_goldens",
+    "measure_filtered_recall",
+    "run_bakeoff",
     "run_tier1",
     "run_tier2",
     "should_cutover",

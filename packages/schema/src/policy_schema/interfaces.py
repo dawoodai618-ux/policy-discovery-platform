@@ -17,6 +17,9 @@ from policy_schema.models import Claim, Passage
 VectorItem = tuple[str, list[float], dict[str, object]]
 # (passage_id, similarity_score) tuples returned by a VectorStore search.
 VectorHit = tuple[str, float]
+# (passage_id, lexical_score) tuples returned by a LexicalStore search — same shape as a
+# VectorHit, because RRF fuses on *rank*, not on the (incomparable) score scales (ADR-013).
+LexicalHit = tuple[str, float]
 
 
 @runtime_checkable
@@ -39,6 +42,58 @@ class VectorStore(Protocol):
     def upsert(self, items: Sequence[VectorItem]) -> None: ...
 
     def search(self, vector: Sequence[float], k: int) -> list[VectorHit]: ...
+
+
+@runtime_checkable
+class FilteredVectorStore(Protocol):
+    """A VectorStore whose ANN search carries the ADR-012 mandatory predicate (ADR-050).
+
+    Identical to :class:`VectorStore` except ``search`` accepts ``allowed_passage_ids`` — the
+    permitted set the caller's ``PredicateProfile`` resolved — so the store filters *before*
+    top-k (index selection), never after (post-filter). The in-process default is
+    ``policy_api.retrieval.memory.InMemoryVectorStore``; the pgvector iterative-scan store is the
+    production impl. Filtered recall under this predicate is a measured gate (ADR-050).
+    """
+
+    def upsert(self, items: Sequence[VectorItem]) -> None: ...
+
+    def search(
+        self, vector: Sequence[float], k: int, allowed_passage_ids: frozenset[str] | None = None
+    ) -> list[VectorHit]: ...
+
+
+@runtime_checkable
+class LexicalStore(Protocol):
+    """BM25/keyword index over passage text (ADR-013 lexical arm).
+
+    Its ``search`` carries the ADR-012 mandatory predicates as ``allowed_passage_ids`` — the
+    set the caller's :class:`PredicateProfile` already permits — so the store filters *before*
+    it returns candidates and forbidden content never reaches fusion. The in-process default
+    lives in ``policy_api.retrieval.lexical``; Postgres FTS / ParadeDB → OpenSearch is the
+    engine seam.
+    """
+
+    def index(self, items: Sequence[tuple[str, str]]) -> None: ...
+
+    def search(
+        self, query: str, k: int, allowed_passage_ids: frozenset[str] | None = None
+    ) -> list[LexicalHit]: ...
+
+
+@runtime_checkable
+class Reranker(Protocol):
+    """Cross-encoder that re-scores fused candidates for precision@k (ADR-013 stage 3).
+
+    Pluggable and per-path (on for AI answers, skippable for facet browse) and version-stamped
+    so a bake-off winner is a blue/green swap (ADR-014/019). Default is a hosted cross-encoder
+    (Cohere Rerank 3.5 / Voyage rerank-2.5) with BGE-reranker as the residency arm; the CI
+    default is deterministic (``policy_api.retrieval.rerank``).
+    """
+
+    name: str
+    version: str
+
+    def rerank(self, query: str, candidates: Sequence[tuple[str, str]]) -> list[VectorHit]: ...
 
 
 @runtime_checkable

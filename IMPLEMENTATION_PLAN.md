@@ -5,8 +5,9 @@
 > which remain the **source of truth**. This file sequences *how* we build; it never
 > re-decides *what* or *why* — where this plan and an ADR disagree, the ADR wins and this
 > file is wrong.
-> **Milestones M0–M4 are landed (2026-08-01); M5 is next.** This file remains the ordered
-> backlog; done markers below track progress.
+> **Milestones M0–M4 are landed (2026-08-01); M5's machinery is landed (2026-08-02) with its
+> enforcing G3 Tier-1 baseline deferred to eval-panel wave-1 (open #10, ADR-055); M6 is next.**
+> This file remains the ordered backlog; done markers below track progress.
 
 ---
 
@@ -410,7 +411,35 @@ layer empty until #1 lands).
 
 ---
 
-## M5 — Retrieval & ranking + filtered-recall measurement (B2 retrieval)
+## M5 — Retrieval & ranking + filtered-recall measurement (B2 retrieval)  ⏳ **Machinery landed (2026-08-02); enforcing baseline deferred to eval wave-1**
+
+> **Status:** The retrieval-and-ranking machinery is built as a new
+> `apps/api/src/policy_api/retrieval/` package + two eval harnesses, replacing the M1 slice
+> retrieval path (realization recorded in **ADR-055**), under the scope the user approved —
+> *build the real machinery, defer the real baseline*. **Real and tested now:** the ADR-013
+> **four-stage pipeline** (filtered hybrid BM25∥vector → **RRF** k=60 → **per-path cross-encoder
+> rerank** → parent expansion to the ADR-035 closure) behind version-stamped
+> `EmbeddingModel`/`Reranker`/`LexicalStore`/`FilteredVectorStore` Protocols with deterministic
+> local defaults; **predicates-before-fusion made structural** and proven with the load-bearing
+> property test (a foreign-tenant passage indexed in both arms *would* return with the predicate
+> lifted, yet never reaches a hit list, fusion, the reranker, the closure, or a citation — and
+> **parent expansion re-checks the predicate**, a correctness fix this test surfaced); the
+> **ADR-050 filtered-recall slice** measuring recall@k per predicate profile incl. a ~1% harsh
+> case (recall holds at 1.0); the **pgvector ≥0.8 iterative-scan + partial-index / index-selection
+> path** (`retrieval/pgvector.py`), which **ran live on 2026-08-02 against real managed Postgres +
+> pgvector ≥ 0.8** — the ≈0.5%-selectivity `ai_generate` predicate still recalled the relevant row,
+> no non-derivable/foreign row leaked, and lifting the predicate surfaced the foreign row (proving
+> index selection, not rank, excludes it; the live run caught a real `SET LOCAL`-can't-bind bug);
+> the **ADR-014/019 bake-off harness** (`policy_eval.bakeoff`) with **contextual augmentation
+> (ADR-051) as a bake-off arm**; and the **G3 Tier-1 gate binding** — a regressing retrieval change
+> raises `GateBlocked` with no override (meta-tested). **Verified locally (2026-08-02):** full suite
+> **130 passed** (108 → +22, incl. the 2 live pgvector tests), gate selection **46 passed**, `ruff`
+> + `ruff format` + `mypy --strict` clean. **Deferred to eval-panel wave-1 (open #10) per ADR-055:**
+> the *enforcing* G3 Tier-1 **baseline** (judgements are a synthetic anchor-only stand-in), the
+> embedding/reranker/contextual **bake-off winner**, and multilingual validation — the gate wiring
+> does not change when the 50 labelled queries land, only the numbers do. The hosted Voyage/Cohere
+> and BGE self-host arms are version-stamped swaps; the CI embedder is a semantically-meaningful
+> bag-of-words default.
 
 **Goal:** the full four-stage retrieval stack, chosen by eval and measured **under
 entitlement filters** — the true ceiling on the whole product. Enforcing G3 Tier-1 begins here.
