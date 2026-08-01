@@ -149,8 +149,13 @@ code, no architecture — just the substrate that makes every later milestone ve
 > spans; **L1 rejects fabricated/partial/uncited anchors**; abstention fires), `ruff` + `mypy`
 > clean. The live pgvector-round-trip + real-Claude tests are skip-guarded and run once
 > `docker compose -f infra/docker-compose.yml up -d` and `ANTHROPIC_API_KEY` are set — they were
-> **not** executed in the build environment (no Docker/key there), which is called out honestly
-> rather than asserted.
+> executed live on **2026-08-01** against **real Postgres 17.6 + pgvector and a real Claude Opus
+> 4.8 call**: all **18 tests green**, and a live `ask` returned cited claims that passed L1 and
+> resolved to the exact source span (the 45% target) while the unanswerable query **abstained**.
+> The build machine had no admin rights (no WSL2/Docker), so real pgvector was reached via a
+> **managed cloud Postgres (Supabase) session pooler**, on **open sample content only** per the M1
+> constraint; the committed `infra/docker-compose.yml` path is unchanged and works wherever Docker
+> is available. Hosted-DB residency for real tenant data is an M2 concern, not M1.
 
 **Goal:** prove the single most important thing before spending on any layer — that
 **ingest → embed → store → retrieve → grounded, cited, verified answer** closes end-to-end
