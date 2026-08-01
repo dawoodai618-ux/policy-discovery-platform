@@ -2549,3 +2549,70 @@ Copy the template below for each decision. Keep entries tight but complete.
   / ADR-050 (M5), ADR-046/047 / L2-L3 (M7). Superseded in practice as each named milestone lands.
 - **Revisit trigger:** M2 begins (replace the single-tenant slice stores with the RLS/entitlements
   foundation); a decision to validate multilingual retrieval earlier (swap BGE-small → BGE-M3 or Voyage).
+
+### ADR-053 — M2 access-foundation realization: in-process Entitlements + per-path predicate profiles, and a Postgres RLS backstop made real on a superuser-class managed database via FORCE RLS + a non-privileged session role
+
+- **Status:** Accepted
+- **Phase:** Implementation (M2)
+- **Date:** 2026-08-01
+- **Decision:** Realize the Chain-A foundation (ADR-012/020/021/022/038) as a new
+  `apps/api/src/policy_api/access/` package, distinct from and replacing the M1 slice stores per
+  ADR-052's revisit trigger:
+  1. **Entitlements is an in-process module, not a network service.** The `EntitlementsService`
+     computes `(identity × plan) ∩ rights` once and emits **per-path predicate profiles**
+     (`search | read | ai_generate | extract`), feature grants, and quotas, cached with explicit
+     invalidation and stamped into a short-lived `RequestToken`. ADR-030 already keeps entitlements
+     in-process for correctness latency, so this is that decision realized, not a new one. The
+     `∩ rights` half is applied wherever a passage is touched via `PredicateProfile.permits`, over the
+     ADR-012 control fields denormalised onto every Passage — so a caller never re-derives access.
+  2. **The RLS backstop is made genuinely non-bypassable on a single-role, superuser-class managed
+     Postgres (Supabase-class).** Plain `ENABLE ROW LEVEL SECURITY` is bypassed by the table owner and
+     by any `BYPASSRLS`/superuser role — which is exactly what a managed database's default connection
+     role is. Two mechanisms close that: policies are installed **`FORCE ROW LEVEL SECURITY`** (covers
+     the owner case), and every tenant session runs under a dedicated **non-privileged `NOLOGIN` role
+     entered via `SET LOCAL ROLE`** (covers the superuser/`BYPASSRLS` case — RLS keys on the role *in
+     effect*, so a role without `BYPASSRLS` re-engages it). Session GUCs are set with
+     `set_config(name, value, is_local => true)` — the parameterisable `SET LOCAL` — so tenant ids bind
+     as parameters. This is what makes the M2 done-criterion *"the RLS backstop holds with the
+     app-layer predicate deliberately removed"* a real, passing test rather than a vacuous one.
+  3. **The access foundation owns a dedicated `access` Postgres schema** (`access.documents`,
+     `access.passages`), so its canonical, control-field-bearing, RLS-governed tables never collide
+     with the transitional M1 slice's `public` tables on a shared database. The slice is removed in M4.
+  4. **Identity uses an in-memory `IdentityProvider` as the ADR-021 self-host/fallback arm** for dev and
+     tests; the managed WorkOS-class vendor is a config swap behind the same Protocol (open #14).
+- **Context:** M2 must stand up the two independent enforcement layers before any multi-tenant content
+  exists. The build environment has no local Postgres (no Docker/admin), so — as in M1 — the RLS/G1
+  tests run against a **managed cloud Postgres** the user supplies via `DATABASE_URL`, skip-guarded so a
+  bare CI stays green. That managed role turned out to be **non-superuser but `BYPASSRLS` + `CREATEROLE`**
+  (it could create the RLS role but was not a member and could not `SET ROLE` into it), which drove the
+  membership grant and confirmed FORCE-alone is insufficient — a finding that generalises to any
+  Supabase-class deployment.
+- **Options considered:**
+  1. **App-layer predicates only (no DB backstop) / rely on FORCE alone.** Rejected: FORCE does not
+     constrain a `BYPASSRLS`/superuser role, so on a managed database the "backstop" would silently pass
+     nothing — the M2 backstop test proved this empirically (the bare SELECT returned a foreign tenant's
+     rows until the session dropped into the non-privileged role).
+  2. **Require a bespoke non-superuser application login role provisioned out of band.** Cleaner in a
+     dedicated deployment, but brittle across managed providers and unavailable in this build environment;
+     `SET LOCAL ROLE` into a provisioned `NOLOGIN` role achieves the same isolation from the existing
+     connection with no extra credential.
+  3. **FORCE RLS + `SET LOCAL ROLE` into a non-privileged role + dedicated `access` schema (chosen).**
+     Portable across a superuser owner, a `BYPASSRLS` managed role, and a plain non-superuser role;
+     schema isolation removes all collision with the M1 spike. Cost: a provisioning step (role + grants +
+     self-membership) and a role switch per session — bounded and standard.
+- **Why this won:** It is the only option that makes the isolation guarantee a *tested property on the
+  database we actually run on*, not an assumption that holds only on an idealized non-superuser role. It
+  honors ADR-020's "two independent layers" literally: the app predicate and RLS each independently keep a
+  foreign tenant out, verified by removing the app predicate and watching RLS alone hold.
+- **Consequences / trade-offs accepted:** `ensure_schema` provisions a role and grants (needs `CREATEROLE`
+  on the connecting role; if absent it degrades to assuming a non-superuser connection and skips the
+  switch); tenant work runs one `SET LOCAL ROLE` deeper; physical per-tenant partitioning of private data
+  (ADR-020) remains **shape-only** at M2 — the pooled table + RLS proves the property the partition later
+  makes structural. Prices/quota values stay unset (#7/#13); the managed identity vendor stays unbound
+  (#14). None of the four non-negotiables is weakened.
+- **Depends on / affects:** Realizes ADR-012/020/021/022/038; supersedes the M1 slice's single-tenant
+  stores (ADR-052) for all multi-tenant paths; feeds the G1/G2 release gates (ADR-031, non-bypassable from
+  M3); the SoR re-check + revocation lane and long-job revalidation (ADR-039) build on this session model
+  in M7; billing attribution consumes `billing_tenant_id` (ADR-038) in M8.
+- **Revisit trigger:** M3 wires G1/G2 into CI as hard gates; M4 removes the slice and moves ingestion onto
+  `access.*`; a residency/dedicated-cell tenant (ADR-020/027) promotes the partition from shape to real.

@@ -199,7 +199,29 @@ with **real components** at trivial scale. Use the `/vertical-slice` skill.
 
 ---
 
-## M2 — Access-correctness foundation (schema · tenancy · RLS · entitlements · identity)
+## M2 — Access-correctness foundation (schema · tenancy · RLS · entitlements · identity)  ✅ **Landed (2026-08-01)**
+
+> **Status:** Built. Chain A stands up as a new `apps/api/src/policy_api/access/` package
+> (replacing the M1 slice stores per ADR-052's trigger; recorded in **ADR-053**):
+> `entitlements.py` is the single authority computing `(identity × plan) ∩ rights` → per-path
+> **predicate profiles** (`search|read|ai_generate|extract`) + feature grants + quotas, cached
+> with explicit invalidation and stamped into a short-lived `RequestToken` (`token.py`);
+> `identity.py` is the ADR-021 abstraction with an in-memory self-host/fallback provider;
+> `db.py` is the Postgres **RLS backstop** over a dedicated `access` schema. The shared schema
+> (`packages/schema`) gained the `Rights` descriptor, the three control fields denormalised onto
+> `Passage`, and the `(parse_version, table_id, row, col)` anchor shape (ADR-012/036/045).
+> `billing_tenant_id` is carried distinct from `tenant_scope` (ADR-038). **Verified:** 24
+> deterministic **G2** tests (per-profile intersection incl. the readable-but-non-derivable
+> `ai_generate` refusal, extract/redistribution, feature gating, caching/expiry) + schema tests
+> run always and are green; `ruff` + `mypy` clean. The **G1** RLS suite (4 tests) is skip-guarded
+> like M1 and was run **live on 2026-08-01 against real managed Postgres** (`DATABASE_URL`): a
+> foreign tenant's rows are empty on every path, and — the load-bearing assertion — **the RLS
+> backstop holds with the app-layer predicate deliberately removed** (a bare `SELECT` still
+> returns nothing foreign), which required **FORCE RLS + a `SET LOCAL ROLE` into a non-privileged
+> role** because the managed connection role is `BYPASSRLS` (ADR-053). **Deferred per plan:**
+> physical per-tenant partitioning is shape-only; the managed identity vendor (#14) and plan
+> prices/quota values (#7/#13) are unbound; the SoR re-check + revocation lane (ADR-039) and G1/G2
+> becoming *non-bypassable* CI gates land in M3.
 
 **Goal:** build the load-bearing substrate the spike skipped — the one place access is
 computed and the two independent layers that enforce it. This is Chain A end-to-end, and it

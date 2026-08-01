@@ -13,6 +13,7 @@ from policy_schema.interfaces import (
     VectorStore,
 )
 from policy_schema.models import (
+    SHARED,
     Anchor,
     Answer,
     Claim,
@@ -20,13 +21,17 @@ from policy_schema.models import (
     Manifestation,
     Passage,
     PassageKind,
+    Rights,
+    TenantScope,
     Visibility,
     Work,
+    visibility_rank,
 )
 
 __version__ = "0.0.0"
 
 __all__ = [
+    "SHARED",
     "Anchor",
     "Answer",
     "Claim",
@@ -37,10 +42,13 @@ __all__ = [
     "MetadataStore",
     "Passage",
     "PassageKind",
+    "Rights",
+    "TenantScope",
     "Visibility",
     "VectorHit",
     "VectorItem",
     "VectorStore",
     "Work",
     "__version__",
+    "visibility_rank",
 ]
