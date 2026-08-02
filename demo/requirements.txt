@@ -1,0 +1,5 @@
+streamlit>=1.40
+anthropic>=0.69
+fastembed>=0.4
+pypdf>=5.0
+numpy>=1.26
