@@ -15,7 +15,7 @@ touches controlled content is added to this register **and** to the Chain E resi
 | 2 | Embeddings | **Voyage-4-large-class** (bake-off) | Passage + query text → vectors | **BGE-M3 self-hosted** (in trust boundary) | ADR-013/014 |
 | 3 | Reranker | **Cohere Rerank 3.5-class** (bake-off) | Query + candidate passage text | **BGE-reranker self-hosted** | ADR-013/014 |
 | 4 | Identity (authN) | **WorkOS-class** managed B2B | User identifiers, org/SSO metadata (no passage content) | **Keycloak/Ory self-hosted** | ADR-021 |
-| 5 | Billing/metering | **Stripe Billing / Metronome-class** | Usage events keyed on `billing_tenant_id` (no passage content) | — | ADR-023/038 |
+| 5 | Billing/metering | **Stripe Billing / Metronome-class** | Usage events keyed on `billing_tenant_id`; quantities/tokens only, **no passage content** (`saas/metering.py` `MeterSink` seam) | — | ADR-023/038 |
 | 6 | AI/RAG observability | **Langfuse / Phoenix-class** | Traces — **anchors + hashes only, never passage text** (I7) | self-host in trust boundary | ADR-033/040 |
 | 7 | Object store | **S3-compatible** | Blobs, parse artifacts, persisted vectors, contextual artifacts | in-region / dedicated cell | ADR-007/037 |
 | 8 | Managed Postgres | **Managed PostgreSQL** | System of record: model, rights, tenancy, anchors | dedicated cell / self-host | ADR-007/020 |

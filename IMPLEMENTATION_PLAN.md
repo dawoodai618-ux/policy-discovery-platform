@@ -9,7 +9,11 @@
 > enforcing G3 Tier-1 baseline deferred to eval-panel wave-1 (open #10, ADR-055); M6 (reader &
 > search UI + accessibility, G4 enforcing) is landed (2026-08-02, ADR-056); M7 (grounded single-doc
 > AI = MVP; full L1+L2/L3 gate, extraction, streaming, SoR re-check, answer cache; G3 Tier-2 enforcing
-> with its baseline deferred to eval-panel wave-2, open #10, ADR-057) is landed (2026-08-02). M8 is next.**
+> with its baseline deferred to eval-panel wave-2, open #10, ADR-057) is landed (2026-08-02);
+> M8 (SaaS hardening & first external tenants; B4 · Chain D: metering/attribution, cost reconciliation,
+> quotas, tenant-upload GA, SCIM, saved-search alerts, Art. 50 disclosures — real logic, managed vendors +
+> the SOC 2 Type II window + pen-test as seams, ADR-058) is landed (2026-08-02). M9 (POST-MVP,
+> trigger-promoted) is next.**
 > This file remains the ordered backlog; done markers below track progress.
 
 ---
@@ -618,7 +622,35 @@ ground truth. #12 abstention posture is resolved (ADR-043).
 
 ---
 
-## M8 — SaaS hardening & first external tenants (B4)
+## M8 — SaaS hardening & first external tenants (B4)  ✅ **Landed (2026-08-02)**
+
+> **Status:** Built as a new `apps/api/src/policy_api/saas/` package wiring the Chain D revenue/
+> operability layer on real logic, managed vendors + runtime as seams (realization recorded in
+> **ADR-058**). **Real and tested now:** idempotent **metering** (`metering.py`) de-duplicated on an
+> idempotency key and **attributed on `billing_tenant_id`, never `tenant_scope`** (ADR-038) — the
+> shared-corpus-AI mis-metering bug is a tested-against property; the **cost model + reconciliation**
+> (`cost.py`) — routed per-answer cost from version-stamped Opus/Haiku/cache rates, `reconcile()`
+> asserting metered price clears routed cost by a **margin multiple** (price-agnostic, #7/#13), and
+> per-acting-tenant roll-up so a heavy-AI tenant sits on its own dashboard line; **quotas + rate limits**
+> (`quota.py`) as one fail-closed mechanism at two time scales (ADR-023 margin lever + ADR-026 abuse/DoS
+> lever) that alerts on breach; **tenant-private upload GA** (`uploads.py`, F8) as a rights-first admission
+> step that stamps the upload into the uploader's scope *before* any Passage exists, so the **existing** M2
+> mandatory-predicate + RLS layers isolate it (no second isolation path); **SCIM provisioning + tenant-admin**
+> (`provisioning.py`) with seat enforcement and immediate idempotent de-provisioning over the ADR-021
+> identity abstraction; **saved searches + alerts** (`alerts.py`, F7) matched **through the entitlement
+> `search` profile** so a saved query is never a rights bypass; and **EU AI Act Article 50 disclosures**
+> (`disclosure.py`) marking every AI answer — **including abstentions** — and CSV/XLSX exports. **Assurance
+> (ADR-049 B4):** the SOC 2 Type II observation window is *opened* with evidence-collection wired, the
+> external pen-test scope + findings register are stood up, and the mapping/subprocessor register updated
+> (`docs/compliance/`). **Verified locally (2026-08-02):** the four required-test areas + F7/SCIM/Art-50 are
+> green (**32 new tests**; full suite **200 passed**, gate selection **76 passed** — G1 gains upload
+> isolation, G2 gains metering attribution), `ruff` + `ruff format` + `mypy --strict` clean. **Seams (as
+> M4–M7 scoped theirs):** the Stripe/Metronome meter (`MeterSink`), the WorkOS SCIM endpoint, the Redis
+> rate-limit store, the API gateway, alert delivery, the pen-test engagement and the SOC 2 observation
+> clock — the attribution/idempotency/reconciliation/enforcement/provisioning/disclosure *logic* is real;
+> the managed dependency is procurement or calendar time. **Deferred per ADR-058:** prices/quotas/seat
+> limits stay structural (#7/#13); no hard-residency tenant is assumed (#2/#8 self-host tier + dedicated
+> cell stay shape-only, M9); the licensed channel stays unpopulated (#3).
 
 **Goal:** make the correct product *buyable and operable* — billing, SSO/SCIM at scale, full
 security posture, and the assurance evidence that clears procurement. Chain D closes here.

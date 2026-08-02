@@ -2942,3 +2942,87 @@ Copy the template below for each decision. Keep entries tight but complete.
   Temporal export/revalidation land (promote the seams); numeric exact-match accuracy fails its slice
   (tighten L3 or escalate parse per ADR-046); the answer-cache hit rate is too low to pay for its
   complexity (drop it per ADR-048).
+
+### ADR-058 — M8 SaaS-hardening realization: billing/metering, quotas, tenant-upload GA, SCIM provisioning, saved-search alerts, and Article 50 disclosures built as real logic in `apps/api/.../saas/`, with the managed vendors as seams
+
+- **Status:** Accepted
+- **Phase:** 8 (implementation realization — continues ADR-052/053/054/055/056/057)
+- **Date:** 2026-08-02
+- **Decision:** Build M8 (SaaS hardening & first external tenants, B4 · Chain D) as a new
+  `apps/api/src/policy_api/saas/` package wiring the whole revenue/operability layer on **real logic**,
+  with the managed vendors and runtime as named seams — the M4–M7 precedent applied to Chain D:
+  **(a) Metering** (`metering.py`) — idempotent `UsageEvent`s de-duplicated on a caller-supplied
+  `idempotency_key` (retries never double-bill) and attributed on `billing_tenant_id`, the *acting*
+  tenant (ADR-038), never a document's `tenant_scope`; the Stripe/Metronome `MeterSink` is an
+  at-least-once seam invoked only after de-duplication, and receives quantities/tokens, never passage text.
+  **(b) Cost model + reconciliation** (`cost.py`) — routed per-operation cost from version-stamped
+  per-MTok `ModelRate`s (Opus $5/$25, Haiku $1/$5, cache-read discount) so model routing and cache hits
+  are cost *levers* (ADR-032); `reconcile()` asserts the metered price clears routed cost by a
+  **margin expressed as a multiple** (price-agnostic, #7/#13); `cost_by_tenant` rolls up per acting tenant
+  so a heavy-AI tenant is visible on its own dashboard line, not subsidised into shared overhead (ADR-033).
+  **(c) Quotas + rate limits** (`quota.py`) — one mechanism at two time scales: a billing-window quota
+  (margin lever, ADR-023) and a sliding rate limit (abuse/DoS lever, ADR-026), both keyed on the acting
+  tenant, fail-closed, alerting on breach; Redis counters are the seam.
+  **(d) Tenant-private upload GA** (`uploads.py`, F8) — a thin **rights-first admission** step that
+  feature-gates on `private_upload` and stamps the upload into the *uploader's* scope
+  (`tenant_scope = billing_tenant_id`, `channel = tenant_private`) before any Passage exists, with the
+  ADR-012 controlling fields denormalised down — so the **existing** M2 mandatory-predicate + RLS layers
+  isolate it, rather than a second weaker path. The uploader never declares scope.
+  **(e) SCIM provisioning + tenant-admin** (`provisioning.py`) — create/update-roles/deactivate over the
+  ADR-021 `IdentityProvider` abstraction (WorkOS seam), with **seat enforcement** (ADR-023) over active
+  users and **immediate, idempotent de-provisioning** (an unbound session can no longer authenticate).
+  **(f) Saved searches + alerts** (`alerts.py`, F7) — saved-search matching runs **through the
+  entitlement `search` profile**, so a saved query never surfaces a document its owner cannot see; the
+  same emitter carries quota and ADR-039 SLA alerts. Delivery is the seam.
+  **(g) EU AI Act Article 50** (`disclosure.py`) — a canonical interaction disclosure, and AI-generation
+  marking over the ADR-015 `Answer` (**including abstentions**) and over CSV/XLSX exports (keeping the
+  ADR-046 per-row provenance column); disclosure is metadata **over** a verified answer and never alters a
+  claim or its verification. **(h) Assurance (ADR-049 B4)** — the SOC 2 Type II observation window is
+  *opened* with evidence-collection wired, the external pen-test scope + findings register are stood up,
+  and the mapping/subprocessor register are updated (`docs/compliance/`).
+- **Context:** M8's "done when" is that the metered price provably reconciles above routed cost with
+  margin, a heavy-AI tenant is visible on its own dashboard, an external tenant is onboarded via SSO/SCIM,
+  private-upload GA passes the isolation gates, and the assurance evidence (SOC 2 Type II, pen-test, Art.
+  50) is real. Every one of those is *logic + a managed dependency*: the logic (attribution, idempotency,
+  reconciliation, enforcement, admission-tagging, provisioning, disclosure) is what carries the guarantee
+  and is testable now; the dependency (Stripe/Metronome, WorkOS, Redis, the gateway, the pen-test firm,
+  the audit clock) is procurement or calendar time. The four milestones before this one drew exactly that
+  line — real logic, infra as a marked seam, verified live where a real dependency was reachable.
+- **Options considered:**
+  1. **Wait for the price sheet (#7/#13) and a real billing vendor before building billing.** Rejected:
+     the reconciliation *rule* and the attribution *key* are the architecture (ADR-032/038); they are
+     checkable with the price as a free variable (a margin multiple), and deferring them would leave the
+     revenue path's one latent mis-metering bug — shared-corpus AI attributed to `shared` — untested until
+     a vendor lands.
+  2. **Add a second, upload-specific isolation path for private content.** Rejected: a new enforcement
+     path is a new place to get isolation wrong. Making upload GA a rights-first *admission* step that
+     feeds the existing mandatory-predicate + RLS layers means the G1 guarantee extends to uploads for
+     free, which is exactly what `test_upload_isolation.py` asserts (app predicate always; RLS backstop
+     skip-guarded on `DATABASE_URL`, as in M2).
+  3. **Real logic across all four task groups, managed vendors + runtime as seams, prices unset (chosen).**
+     Consistent with ADR-054/055/057; retires M8's real risks (double-billing, mis-attribution, an upload
+     leak, a de-provisioned user still authenticating, an un-marked AI artifact) now.
+- **Why this won:** It keeps Chain D's promise checkable without waiting on business inputs the plan
+  deliberately left open. Attribution-correctness and metering-idempotency become tested properties rather
+  than a managed-platform hope; upload GA inherits the isolation gate instead of forking it; and the
+  Article 50 obligations that go live 2 Aug 2026 ship as tested machinery on the day, not a doc. The
+  assurance items that are genuinely calendar-bound (the Type II window, the pen-test) are *opened* with
+  their evidence mechanisms wired, which is the whole point of ADR-049 starting the clock early.
+- **Consequences / trade-offs accepted:** Prices/quotas/seat-limits stay structural (#7/#13) — the
+  machinery is price-agnostic, so a price sheet is data, not code. The Stripe/Metronome meter, the WorkOS
+  SCIM endpoint, the Redis counter store, the API gateway, alert delivery, the pen-test engagement and the
+  SOC 2 observation clock are seams — the attribution/idempotency/reconciliation/enforcement/provisioning/
+  disclosure logic is real; completing the audit window and resolving pen-test findings are business
+  deliverables tracked in `docs/compliance/`. `plans.py` already carried `private_upload`; no schema
+  change was needed. No hard-residency tenant is assumed (#2/#8 self-host tier + dedicated cell stay
+  shape-only, deferred to M9); the licensed channel stays unpopulated (#3).
+- **Depends on / affects:** Realizes ADR-021/023/026/032/033/038/049(B4); consumes the M2 Entitlements
+  service and RLS store (ADR-022/038/020) verbatim; extends the ADR-031 G1 suite with upload-isolation
+  cases and the G2 suite with metering-attribution cases; feeds the ADR-025 tenant-admin/billing UI
+  surfaces (transport is the M6/seam). The `MeterSink`/`AlertSink`/`IdentityProvider` interfaces keep the
+  managed vendors config swaps (#14).
+- **Revisit trigger:** the price sheet lands (#7/#13 — set concrete prices/quotas/seat limits; the
+  reconciliation check binds them); a real billing vendor, WorkOS directory, Redis backend or API gateway
+  is wired (promote the seams); the SOC 2 Type II window completes and the external pen-test findings are
+  resolved (flip B4 assurance from opened to complete); a hard-residency or US-federal tenant appears
+  (open #2/#8/#15 and the ADR-049 FedRAMP question, promote M9's residency tier + cell).

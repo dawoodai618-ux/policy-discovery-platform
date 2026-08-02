@@ -8,7 +8,7 @@
 | Document | Authority on |
 |---|---|
 | [`ARCHITECTURE_PLAN.md`](ARCHITECTURE_PLAN.md) | **What** we build and **how it fits** — the consolidated, coherency-reviewed plan |
-| [`plan/decisions/ADR.md`](plan/decisions/ADR.md) | **Why** — all 56 Accepted ADRs, full argumentation. None superseded. |
+| [`plan/decisions/ADR.md`](plan/decisions/ADR.md) | **Why** — all 58 Accepted ADRs, full argumentation. None superseded. |
 | [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md) | **Build order** — dependency-ordered milestones M0–M9 with done criteria + required tests |
 | [`GAP_ANALYSIS.md`](GAP_ANALYSIS.md) | External 2025–26 benchmark; the Important/Nice-to-have backlog (deliberately open) |
 
@@ -17,7 +17,7 @@ an ADR disagree, the ADR is right and the code is a bug. Do not re-litigate a de
 has an ADR — cite it. If a change needs a *new* decision, add an ADR (append, never
 overwrite; supersede with a new number).
 
-> **Status: M6 landed** (2026-08-02). M0 (skeleton/CI) → M1 (walking-skeleton vertical
+> **Status: M8 landed** (2026-08-02). M0 (skeleton/CI) → M1 (walking-skeleton vertical
 > slice: ingest→embed→store→retrieve→grounded cited answer, real components) → M2
 > (access-correctness foundation: schema, tenancy, RLS, entitlements, identity) → M3
 > (gate harness + observability + eval scaffold) → M4 (durable, rights-first ingestion
@@ -32,9 +32,19 @@ overwrite; supersede with a new number).
 > reader + accessible text mode resolving one anchor, faceted search with always-visible
 > provenance/rights, the claim/abstention answer panel — **G4 now enforcing** via an axe-core
 > WCAG 2.2 AA CI gate, ACR published; PDF.js canvas + Next.js server are seams, ADR-056) is done.
-> The four release gates are seeded and non-bypassable from M3. **M7 (grounded single-doc AI =
-> MVP; enforcing G3 Tier-2) is next.** Commands and layout below are **live and verified**. Re-run
-> `/calibrate` as code evolves.
+> → M7 (grounded single-doc AI = MVP; the full L1+L2/L3 serving path — verification,
+> schema-directed extraction, verify-then-emit streaming, ADR-039 SoR re-check, ADR-048 answer
+> cache — built as real logic in `apps/api/.../generation`, **G3 Tier-2 now enforcing** with its
+> baseline deferred to eval-panel wave-2, open #10, ADR-057) is done. → M8 (SaaS hardening &
+> first external tenants; B4 · Chain D, in `apps/api/.../saas`: idempotent metering
+> **attributed on `billing_tenant_id` not `tenant_scope`**, cost model + margin reconciliation,
+> quotas/rate-limits, tenant-private upload GA riding the existing M2 isolation, SCIM
+> provisioning + seat/de-provisioning, saved-search alerts gated by the entitlement profile,
+> and **EU AI Act Art. 50 disclosures** — all real logic, managed vendors + the SOC 2 Type II
+> window/pen-test as seams; prices unset per #7/#13; ADR-058) is done.
+> The four release gates are seeded and non-bypassable from M3. **M9 (synthesis & scale —
+> trigger-promoted, POST-MVP; nothing built without its named trigger) is next.** Commands and
+> layout below are **live and verified**. Re-run `/calibrate` as code evolves.
 
 ## The four non-negotiables (everything else follows from these)
 
@@ -84,10 +94,10 @@ Model IDs are stamped and pluggable — never hardcode a model where the version
 interface belongs. When building the platform's own AI, default to the latest, most capable
 Claude and consult the `claude-api` skill before writing Anthropic-SDK code.
 
-## Run / test / lint  *(verified against M0 skeleton — 2026-08-01)*
+## Run / test / lint  *(verified — 2026-08-02)*
 
 ```bash
-# Python (apps/api, apps/ingest, eval) — uv workspace, Python 3.12
+# Python (apps/api, apps/ingest, packages/schema, eval) — uv workspace, Python 3.12
 uv sync                      # install locked deps
 uv run pytest                # all Python tests  ·  uv run pytest path::test  for one
 uv run ruff check .          # lint     ·  uv run ruff format .   to format
@@ -98,7 +108,8 @@ pnpm install
 pnpm test                    # vitest  ·  pnpm test path  for one
 pnpm lint                    # eslint  ·  pnpm format  (prettier)
 pnpm typecheck               # tsc --noEmit
-# pnpm --filter web dev     # (no dev server yet — lands with the Next.js app, post-M0)
+pnpm --filter @policy/web test:a11y   # G4 accessibility gate (WCAG 2.2 AA)
+# (no dev server yet — no `next`/`dev` script; the Next.js server is a seam, ADR-056)
 ```
 
 - **Prefer a single test** over the whole suite while iterating.
@@ -138,7 +149,7 @@ A red gate blocks the deploy. Eval golden files reference **anchors, never passa
 - Secrets never committed; env vars in `.env.example`, `*.local.*` gitignored. Managed
   connectors (Gmail/Calendar/Drive) need OAuth in an interactive session — unavailable here.
 
-## Directory layout  *(as built at M0)*
+## Directory layout  *(as built through M7)*
 
 ```
 CLAUDE.md · ARCHITECTURE_PLAN.md · IMPLEMENTATION_PLAN.md · GAP_ANALYSIS.md

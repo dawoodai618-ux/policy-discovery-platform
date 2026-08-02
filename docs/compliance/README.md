@@ -5,10 +5,12 @@ isolation and grounding — **not** documentation produced the week before a dea
 opens at B0 (milestone **M3**) so evidence accrues automatically from controls the platform
 already builds, rather than being reconstructed later at 10× the cost.
 
-> **Status: B0 opened (M3, 2026-08-01).** The control→TSC mapping is *started* and the
-> data-protection artifacts exist as living templates. Type II observation, the published
-> ACR, and the external pen-test land later per the schedule below. These documents are
-> **internal working drafts**, not executed agreements or conformance claims.
+> **Status: B4 in progress (M8, 2026-08-02).** B0 (control→TSC mapping, data-protection
+> artifacts) and B2 (published ACR, enforcing G4) are landed; at B4 the SOC 2 Type II
+> observation window is opened, the pen-test register is stood up, and Article 50
+> disclosures are live machinery. These documents remain **internal working drafts** —
+> completing the audit window and the external pen-test are business deliverables, not
+> conformance claims yet.
 
 ## Owner
 
@@ -28,6 +30,9 @@ reviews.
 | [`data-retention-and-deletion.md`](data-retention-and-deletion.md) | Per-tenant retention + deletion policy | B0 |
 | [`no-training-on-customer-data.md`](no-training-on-customer-data.md) | No-training commitment | B0 |
 | [`accessibility-conformance-report.md`](accessibility-conformance-report.md) | ACR/VPAT against WCAG 2.2 AA, published against the shipped reader | B2 |
+| [`soc2-type-ii-observation.md`](soc2-type-ii-observation.md) | SOC 2 Type II observation window + auto-accruing evidence | B4 |
+| [`penetration-test.md`](penetration-test.md) | External pen-test scope + findings register | B4 |
+| [`eu-ai-act-article-50.md`](eu-ai-act-article-50.md) | Article 50 transparency disclosures (live) | B4 |
 
 ## Schedule (from ADR-049)
 
@@ -38,7 +43,13 @@ reviews.
   [ACR against **WCAG 2.2 AA**](accessibility-conformance-report.md) is published against the
   shipped reader; **G4 is enforcing** — automated WCAG 2.2 AA checks run as a non-bypassable
   CI gate on every PR. Independent audit + the real PDF.js canvas render remain (toward M8).
-- **B4 / M8 — external readiness:** SOC 2 Type II observation window complete; first external
-  penetration test; EU AI Act Article 50 disclosures live.
+- **B4 / M8 — external readiness (in progress, 2026-08-02):** the SOC 2 Type II observation
+  window is **opened** with evidence-collection wired
+  ([`soc2-type-ii-observation.md`](soc2-type-ii-observation.md)); the external penetration
+  test scope + findings register are stood up
+  ([`penetration-test.md`](penetration-test.md)); **EU AI Act Article 50 disclosures are
+  live** as tested machinery ([`eu-ai-act-article-50.md`](eu-ai-act-article-50.md)).
+  Completing the observation window and commissioning/resolving the pen-test are business
+  deliverables tracked in those docs.
 - **FedRAMP/StateRAMP:** explicitly **out of scope** until a named US-federal tenant trigger
   (ADR-049 (d)).

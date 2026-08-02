@@ -3,8 +3,12 @@
 Multi-tenant, AI-native discovery platform for policy papers and grey literature.
 Internal WIT/LUMS researchers + paying external institutions, one platform.
 
-> **Status: M0 — repo skeleton.** Structure, dependency management, test runners,
-> lint/format/typecheck, and CI are wired; no product code exists yet. See
+> **Status: M8 landed** (2026-08-02) — grounded single-doc AI = MVP, now SaaS-hardened. The
+> corpus pipeline, four-stage retrieval, the two-path reader/search UI, and the L1+L2/L3
+> grounded-generation serving path are built; M8 adds billing/metering, quotas, tenant-upload
+> GA, SCIM provisioning, saved-search alerts and EU AI Act Art. 50 disclosures (real logic,
+> managed vendors as seams). The four release gates are non-bypassable from M3. **M9
+> (synthesis & scale — trigger-promoted, POST-MVP) is next.** See
 > [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md) for the milestone backlog and
 > [`ARCHITECTURE_PLAN.md`](ARCHITECTURE_PLAN.md) / [`plan/decisions/ADR.md`](plan/decisions/ADR.md)
 > for the source of truth.
