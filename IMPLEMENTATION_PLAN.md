@@ -696,6 +696,24 @@ tenant — self-host tier and cell stay shape-only, deferred to M9); ⚠️ #3 (
 > the plan-faithful action is to build **nothing** here and keep every item explicitly deferred,
 > not half-built. Promotion happens only when a trigger fires (or by a deliberate, ADR-recorded
 > re-sequence) — at which point that single item is built behind its own G1–G4 gates.
+>
+> **Unblocking work done (2026-08-02) — eval-panel enablement (item 1's trigger path).** The
+> one M9 unblocker that is engineering-enablement rather than a scale/market trigger is the
+> **eval domain panel** (open #10): item 1's *"internal single-doc quality bars met"* trigger
+> cannot fire until the labelled set replaces the synthetic G3 baseline. Engineering can't
+> recruit the humans or author labels (ADR-040 forbids the latter), but the ingest path is now
+> **turnkey**: a **query registry** (`eval/goldens/queries.json` — query text is the user's
+> input, not passage text) + a one-command **submission validator** (`policy_eval.curation`,
+> `policy-eval-validate`, `validate_wave`) checking referential integrity, the anchor grammar,
+> parse-version pinning (ADR-036) and ADR-040 abstention consistency, with wave-completeness
+> gates (wave 1 = 50 queries; wave 2 = 150 + 60 goldens incl. ≥15 no-answer). The full
+> recruitment + labelling kit is [`docs/eval-panel/curation-protocol.md`](docs/eval-panel/curation-protocol.md).
+> **Verified:** 20 new curation tests green (repo-wide **220 passed**), `ruff` + `ruff format`
+> + `mypy --strict` clean, `policy-eval-validate` reports the placeholder set well-formed.
+> **Remaining to fire item 1's trigger — human/business, not code:** recruit the panel and
+> deliver wave 1 (M5 bake-off + Tier-1 baseline) then wave 2 (M7 Tier-2 baseline). **All other
+> M9 triggers stay dormant** (scale/facet-load/blast-radius/hard-residency/market demand) — none
+> is manufacturable and none has fired.
 
 **Goal:** the deliberately-deferred, higher-risk or higher-scale capabilities. **Nothing here
 is built speculatively — each item is promoted only when its named trigger fires** (ADR-034).

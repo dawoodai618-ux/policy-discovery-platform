@@ -18,6 +18,12 @@ blocker). Anchor ids look like `man-<hash>:v<parse_version>:p<page>:<start>-<end
 
 ## Files
 
+- **`queries.json`** — the **query registry**: `(query_id, query, predicate_profile, kind,
+  language, wave, notes?)`. This is the *one* file that carries **query text** — the user's
+  own question, which is **not** passage text, so it lives in-repo legitimately. The
+  anchor-only rule above governs the judgement/golden files, not this one. `predicate_profile`
+  ∈ {`search`,`read`,`ai_generate`,`extract`}; `kind` ∈ {`factual`,`numeric`,`summary`,
+  `no_answer`}; `wave` ∈ {1,2}.
 - **`tier1_judgements.json`** — graded relevance labels `(query_id, anchor_id,
   parse_version, grade)`. Grades are the ADR-040 scale: `0` not relevant · `1` marginal ·
   `2` relevant · `3` directly answers. Scored by nDCG@k / MRR / recall@k.
@@ -26,3 +32,19 @@ blocker). Anchor ids look like `man-<hash>:v<parse_version>:p<page>:<start>-<end
 
 The anchors above are illustrative and pinned to a fictional `man-sample01` parse
 generation; they are replaced wholesale when the real corpus and its `parse_version` land.
+
+## Validating a submission
+
+The panel's deliverable is ingested and checked in **one command** — engineering never
+writes a label, but it does check the submission is *well-formed* (referential integrity,
+the anchor grammar, parse-version pinning, and ADR-040 abstention consistency):
+
+```bash
+uv run policy-eval-validate      # validates queries.json + the two golden files in-repo
+```
+
+The logic lives in `policy_eval.curation` (`validate_submission` / `validate_wave`); the
+wave gates are **wave 1** = 50 retrieval-judged queries, **wave 2** = 150 queries + 60
+golden answers incl. ≥15 no-answer cases. See
+[`docs/eval-panel/curation-protocol.md`](../../docs/eval-panel/curation-protocol.md) for the
+full authoring + submission kit the panel follows.

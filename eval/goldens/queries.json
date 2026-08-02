@@ -1,0 +1,29 @@
+[
+  {
+    "query_id": "q-fiscal-deficit-2023",
+    "query": "What was the fiscal deficit in 2023?",
+    "predicate_profile": "ai_generate",
+    "kind": "numeric",
+    "language": "en",
+    "wave": 1,
+    "notes": "Placeholder — replaced wholesale by the wave-1 domain-panel set (open #10)."
+  },
+  {
+    "query_id": "q-energy-subsidy-reform",
+    "query": "Summarise the paper's position on energy subsidy reform.",
+    "predicate_profile": "ai_generate",
+    "kind": "summary",
+    "language": "en",
+    "wave": 1,
+    "notes": "Placeholder — replaced wholesale by the wave-1 domain-panel set (open #10)."
+  },
+  {
+    "query_id": "q-currency-of-mars-2023",
+    "query": "What is the official currency of Mars?",
+    "predicate_profile": "ai_generate",
+    "kind": "no_answer",
+    "language": "en",
+    "wave": 2,
+    "notes": "Deliberate no-answer case — the golden abstains (abstention correctness)."
+  }
+]

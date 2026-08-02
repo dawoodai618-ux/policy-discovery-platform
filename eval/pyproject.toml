@@ -5,6 +5,9 @@ description = "Tier-1 retrieval + Tier-2 generation eval harness (M0 skeleton)."
 requires-python = ">=3.12"
 dependencies = ["policy-schema"]
 
+[project.scripts]
+policy-eval-validate = "policy_eval.curation:main"
+
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
