@@ -263,11 +263,43 @@ class PersistedVector:
 
 
 @dataclass(frozen=True, slots=True)
+class CitedDatum:
+    """One extracted numeric value, never a bare number (ADR-046).
+
+    ``value`` is retained as the *source-written string* ("5.2", "1,240", "-3%") so L3 can
+    re-read and reconcile the exact digits, sign and scale rather than a lossily-parsed
+    float. ``anchor_id`` resolves to a table cell (ADR-045) or a prose char span. ``basis``
+    records the stated comparison basis (nominal/real, fiscal-year definition, "% of GDP")
+    so incompatible bases are *flagged*, never silently coerced.
+    """
+
+    value: str
+    anchor_id: str
+    unit: str | None = None
+    period: str | None = None
+    basis: str | None = None
+    confidence: float | None = None
+
+
+@dataclass(frozen=True, slots=True)
 class Claim:
-    """A generated assertion bound to the passage anchors that support it (ADR-015)."""
+    """A generated assertion bound to the passage anchors that support it (ADR-015).
+
+    A claim is either **prose** (verified by L2 entailment) or **numeric** — carrying one or
+    more :class:`CitedDatum` in ``data``, each reconciled exactly by L3 (ADR-046). ``confidence``
+    is set by the *grounding gate* once the claim passes, and is the only confidence surfaced to
+    the reader — never a retrieval or rerank score, which would be quietly misleading (ADR-047).
+    """
 
     text: str
     citation_anchor_ids: list[str] = field(default_factory=list)
+    data: tuple[CitedDatum, ...] = ()
+    confidence: float | None = None
+
+    @property
+    def is_numeric(self) -> bool:
+        """True if the claim carries structured numeric data (the L1+L3 route, ADR-046)."""
+        return bool(self.data)
 
 
 @dataclass(frozen=True, slots=True)

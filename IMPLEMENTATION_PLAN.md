@@ -7,7 +7,9 @@
 > file is wrong.
 > **Milestones M0–M4 are landed (2026-08-01); M5's machinery is landed (2026-08-02) with its
 > enforcing G3 Tier-1 baseline deferred to eval-panel wave-1 (open #10, ADR-055); M6 (reader &
-> search UI + accessibility, G4 enforcing) is landed (2026-08-02, ADR-056); M7 is next.**
+> search UI + accessibility, G4 enforcing) is landed (2026-08-02, ADR-056); M7 (grounded single-doc
+> AI = MVP; full L1+L2/L3 gate, extraction, streaming, SoR re-check, answer cache; G3 Tier-2 enforcing
+> with its baseline deferred to eval-panel wave-2, open #10, ADR-057) is landed (2026-08-02). M8 is next.**
 > This file remains the ordered backlog; done markers below track progress.
 
 ---
@@ -533,7 +535,40 @@ two conformant reading paths that make it buyable. Enforcing G4 begins here.
 
 ---
 
-## M7 — Grounded single-doc AI = MVP (B3)
+## M7 — Grounded single-doc AI = MVP (B3)  ✅ **Landed (2026-08-02)**
+
+> **Status:** Built as a new `apps/api/src/policy_api/generation/` package wiring the full AI serving
+> path (realization recorded in **ADR-057**), under the ADR-055 precedent the user approved — *build the
+> real machinery, make the gate enforcing, defer the labelled baseline*. **Real and tested now:** the
+> **L1+L2/L3 grounding gate** (`verify.py`) — deterministic L1 anchor-validity against the ADR-035
+> closure, **L2 entailment** behind a version-stamped `EntailmentJudge` (conservative launch threshold +
+> **borderline-band Opus escalation**, ADR-043) and **L3 exact numeric reconciliation** re-reading
+> digits·unit·period·basis from source (ADR-046), with regenerate-once-or-abstain; **F14 schema-directed
+> extraction** (`extract.py`) — cited `CitedDatum` cells under per-cell L1+L3, abstained cells rendered
+> explicitly empty, **unit/basis conflicts flagged not harmonised**, CSV export with a per-row provenance
+> column; **claim-by-claim verify-then-emit streaming** (`stream.py`) — sources disclosed first, no
+> unverified claim ever rendered or retracted, abstention a rendered state (ADR-047); the **ADR-039 SoR
+> re-check** at the generation boundary (`boundary.py`) dropping rights-revoked passages and abstaining if
+> that empties the set, + entitlement revalidation for streams/jobs; the **ADR-048 answer cache**
+> (`cache.py`) keyed on the resolved predicate profile + billing tenant + version stamps, manifestation-
+> tracked for revocation, **no cross-tenant semantic lookup**; map-reduce single-doc summary
+> (`summarize.py`) with **structural citation propagation** (reduce may only re-emit carried anchors,
+> ADR-017/035); and the **G3 Tier-2 gate binding** — a regressing generation change raises `GateBlocked`
+> with no override (meta-tested). `pipeline.answer_query` threads it through the M5 retriever + M3 tracer,
+> superseding the M1 `slice.answer_query` for the AI path. The **live Claude defaults** (Haiku L2 judge +
+> Opus escalator + Opus extraction emitter, `claude.py`) are `@pytest.mark.live`; a key was present in the
+> build environment, so they **ran green against real Claude** (the Haiku judge separated supported from
+> unsupported claims; real extraction produced cited, reconcilable cells) — the M1 precedent for "real
+> components, verified live when possible". **Verified locally (2026-08-02):** full suite **168 passed**
+> (130 → +38, incl. the 3 live tests), gate selection **70 passed** (46 → +24: G3 Tier-2 enforcing + L3
+> slice, cache leak cases into G1, SoR revocation into G1), `ruff` + `ruff format` + `mypy --strict`
+> clean. **Deferred to eval-panel wave-2 (open #10) per ADR-057:** the *enforcing* G3 Tier-2 **baseline**
+> (150 queries + 60 golden answers incl. ~15 no-answer — the CI judge is a lexical-overlap stand-in and
+> the goldens synthetic; the gate wiring does not change when they land, only the numbers do) and the
+> ADR-043 threshold calibration. **Seams (as M4/M6 scoped theirs):** the SSE/FastAPI transport, the async
+> CSV/XLSX export job, the Redis cache backend, and the Temporal revalidation loop — the ordering
+> guarantee, cache semantics and revalidation logic are real; the runtime that carries them lands with the
+> deploy target. Cross-document synthesis + extraction matrices stay B5 (ADR-016/046).
 
 **Goal:** the MVP boundary — cited summary + Q&A + numeric extraction under the **full**
 grounding gate, streamed honestly, internal-tenant first. Enforcing G3 Tier-2 begins here.

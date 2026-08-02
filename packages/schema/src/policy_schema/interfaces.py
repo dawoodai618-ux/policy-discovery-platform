@@ -117,3 +117,20 @@ class Generator(Protocol):
     def generate(
         self, query: str, context: str, allowed_anchor_ids: Sequence[str]
     ) -> list[Claim]: ...
+
+
+@runtime_checkable
+class EntailmentJudge(Protocol):
+    """L2 faithfulness judge: is a claim *entailed by* the passages it cites (ADR-015/043)?
+
+    Returns a score in ``[0, 1]``. The L2 layer owns the threshold and the ADR-043 borderline
+    band, so the judge only scores — it never decides. Version-stamped because a judge swap is a
+    grounding change and must clear the eval gate. Default tier is Haiku (``claude-haiku-4-5``),
+    with borderline claims escalated to an Opus adjudicator (ADR-043); the CI default is the
+    deterministic lexical judge in ``policy_api.generation.verify``.
+    """
+
+    name: str
+    version: str
+
+    def entails(self, claim_text: str, passages: Sequence[str]) -> float: ...

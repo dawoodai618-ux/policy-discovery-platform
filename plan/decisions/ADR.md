@@ -2860,3 +2860,85 @@ Copy the template below for each decision. Keep entries tight but complete.
   geometry-dependent WCAG criteria on the real render); an external accessibility audit completes (the ACR
   becomes an executed VPAT); the taxonomy local layer is populated (open #1) so facets gain their WIT/LUMS
   subareas; WCAG 2.2 is superseded (ADR-049 revisit).
+
+### ADR-057 — M7 grounded-AI realization: the full L1+L2/L3 serving path (verification, extraction, streaming, SoR re-check, answer cache) built as real logic, with the *enforcing* G3 Tier-2 baseline deferred to eval-panel wave-2
+
+- **Status:** Accepted
+- **Phase:** 8 (implementation realization — continues ADR-052/053/054/055/056)
+- **Date:** 2026-08-02
+- **Decision:** Build M7 (grounded single-doc AI = MVP, B3) as a new
+  `apps/api/src/policy_api/generation/` package wiring the whole AI serving path on **real logic**:
+  ADR-016 complexity **routing** (MVP resolves to single-pass; agentic is B5); the **L1+L2/L3 grounding
+  gate** (`verify.py`) — deterministic L1 anchor-validity against the ADR-035 closure, L2 entailment
+  behind a version-stamped `EntailmentJudge` with a **conservative launch threshold and borderline-band
+  Opus escalation** (ADR-043), and **L3 exact numeric reconciliation** re-reading digits·unit·period·basis
+  from the source span (ADR-046) — with regenerate-once-or-abstain; **F14 schema-directed extraction**
+  (`extract.py`) producing cited `CitedDatum` cells under per-cell L1+L3, abstained cells rendered
+  explicitly empty, unit/basis conflicts **flagged not harmonised**, and a CSV export with a per-row
+  **provenance column**; **claim-by-claim verify-then-emit streaming** (`stream.py`) that discloses the
+  source set first and never renders (or retracts) an unverified claim (ADR-047); the **ADR-039 SoR
+  re-check** at the generation boundary (`boundary.py`) that drops passages whose *current* rights no
+  longer permit `ai_generate` and abstains if that empties the evidence set, plus entitlement
+  revalidation for streams/jobs; and the **ADR-048 answer cache** (`cache.py`) keyed on
+  `hash(normalised_query, billing_tenant_id, resolved_predicate_profile, index_version, parse_version,
+  generation_model_version)`, manifestation-tracked for revocation, with **no cross-tenant semantic
+  lookup**. Map-reduce single-doc summary (`summarize.py`) carries citations **structurally** so the
+  reduce step may only re-emit carried anchors (ADR-017/035). `pipeline.answer_query` threads it all
+  through the M5 retriever and the M3 tracer, superseding the M1 `slice.answer_query` for the AI path.
+  The **live Claude implementations** — Haiku L2 judge + Opus escalator + Opus extraction emitter
+  (`claude.py`) — are the production defaults behind the version-stamped interfaces. **G3 Tier-2 becomes
+  enforcing** (`test_g3_tier2_enforcing.py`): a generation change that regresses the Tier-2 metrics
+  raises `GateBlocked` with no override; the **cache leak cases join G1** and the **SoR revocation cases
+  join G1** as marker-tagged tests.
+- **Context:** M7 is the MVP boundary and the first milestone to make the whole Chain B gate real
+  (M1 shipped L1 only; M3 scaffolded the Tier-2 harness with a deterministic `AnchorOverlapJudge`). Its
+  done-criteria are checkable properties — cited answers pass the Tier-2 gate; numeric answers pass the
+  exact-match slice; streaming discloses sources first and never renders unverified; a revocation drops
+  the passage at the boundary **and** invalidates the cached answer. Every one is a property of pure
+  logic plus a model call behind an interface, so it is verifiable in CI with deterministic stand-ins and
+  live-exercisable when a key is present — the same shape ADR-052/054/055 used for their infra seams. The
+  milestone carries open **#10** (eval-set wave 2: 150 queries + 60 golden answers incl. ~15 no-answer),
+  a *human* deliverable from the domain panel, not yet available. The user approved the "ADR-055
+  precedent" scope: build the real machinery, make the gate wiring enforcing, defer the baseline.
+- **Options considered:**
+  1. **Machinery only, Tier-2 gate stays a scaffold until real labels land.** Rejected: the milestone's
+     headline done-criterion is *enforcing G3 Tier-2*, and the enforcement mechanism does not depend on
+     the labels — leaving it a scaffold under-delivers the milestone and defers a wiring decision that is
+     already resolvable.
+  2. **Wait for eval-set wave 2 before building M7 at all.** Rejected: the panel is a parallel human
+     dependency (recruited during M0–M4 per the plan); blocking the entire serving path on it would idle
+     the critical path for a deliverable that only changes the gate's *numbers*, not its *shape*.
+  3. **Real machinery + enforcing Tier-2 gate wiring, synthetic baseline until wave-2 (chosen).** The
+     gate raises `GateBlocked` on a regression today against synthetic anchor-only goldens; when the 50/150
+     labelled queries and 60 golden answers land, only the ground-truth changes, not a line of gate code.
+     Identical to how ADR-055 handled the same wall for Tier-1.
+- **Why this won:** It is the ADR-055 discipline applied to generation: the *enforcement* is the
+  architecture (ADR-031's no-override gate), the *baseline* is data, and the two are separable. Building
+  the L2/L3 verification, the extraction verifier, the streaming order guarantee, the SoR boundary and the
+  entitlement-bearing cache as real, tested logic retires M7's actual risks — that an unverified or
+  rights-revoked or cross-tenant-cached claim could reach a user — now, rather than asserting them behind
+  a model. Deferring only the labelled numbers keeps the panel on its own timeline without holding the
+  gate hostage. The live Claude path being exercised in this environment (a key was present) means the
+  Haiku judge, Opus escalator and real extraction ran green end to end, not merely the deterministic
+  stand-ins — the M1 precedent for "real components, verified live when possible".
+- **Consequences / trade-offs accepted:** The L2 threshold, borderline band and the L3 qualifier-match
+  rule are **conservative** (ADR-043) and eval-tracked — they will over-abstain until the wave-2 data
+  calibrates them, which is the accepted internal-first cost. The deterministic CI judge is a
+  lexical-overlap stand-in (semantically meaningful, not NLI), so the Tier-2 numbers in CI are a synthetic
+  floor; the binding baseline is the panel's. `Claim` gained `data`/`confidence` and the schema gained
+  `CitedDatum` (M1-compatible defaults, so the slice keeps working). The streaming *pipelining* (verify
+  overlapped with generation) and the async CSV/XLSX **export job**, the **SSE/FastAPI transport**, the
+  **Redis** cache backend and the **Temporal** revalidation loop are seams — the ordering guarantee, the
+  cache semantics and the revalidation logic are real; the transport/runtime that carry them land with the
+  deploy target. Cross-document synthesis and extraction matrices stay B5 (ADR-016/046). The added L2
+  judge cost is priced on the Haiku tier per ADR-032/043.
+- **Depends on / affects:** Realizes ADR-015/016/017/035/038(extract profile)/039/043/046/047/048;
+  consumes the M5 retriever (ADR-055) and the M2 entitlement profiles (ADR-022/038); feeds the M6 answer
+  panel (ADR-056/047); binds the ADR-031 Tier-2 gate to real generation and adds cache + revocation cases
+  to the ADR-031 G1 suite; the version-stamped `EntailmentJudge`/`ExtractionEmitter` interfaces keep the
+  Claude defaults swappable via the ADR-019 bake-off. The enforcing Tier-2 **baseline** remains open #10.
+- **Revisit trigger:** eval-set wave 2 lands (bind the real Tier-2 baseline + 60 golden answers, calibrate
+  the ADR-043 thresholds against abstention-correctness data); the SSE/FastAPI transport, Redis cache and
+  Temporal export/revalidation land (promote the seams); numeric exact-match accuracy fails its slice
+  (tighten L3 or escalate parse per ADR-046); the answer-cache hit rate is too low to pay for its
+  complexity (drop it per ADR-048).

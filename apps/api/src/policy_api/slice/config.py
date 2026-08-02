@@ -12,6 +12,8 @@ from pathlib import Path
 
 # claude-opus-4-8 is the version-stamped lead generation model (ADR-019 / CLAUDE.md).
 OPUS_MODEL_ID = "claude-opus-4-8"
+# claude-haiku-4-5 is the volume tier + default L2 verification judge (ADR-043 / CLAUDE.md).
+HAIKU_MODEL_ID = "claude-haiku-4-5"
 
 
 def load_dotenv(start: Path | None = None) -> None:
