@@ -685,7 +685,17 @@ tenant — self-host tier and cell stay shape-only, deferred to M9); ⚠️ #3 (
 
 ---
 
-## M9 — Synthesis & scale — trigger-promoted (B5, POST-MVP)
+## M9 — Synthesis & scale — trigger-promoted (B5, POST-MVP)  ⏸️ **Held — no trigger fired (reviewed 2026-08-02)**
+
+> **Status:** In its correct waiting state. Reviewed at MVP-landing (M8 done, 2026-08-02):
+> **none of the six items' named triggers has fired** — the corpus is far below the
+> ~50–100M-vector / filtered-recall-miss threshold (recall holds at 1.0), there is no facet-load
+> or measured scaling/blast-radius signal, no external demand for auto-tagging/graph/self-serve/
+> ReBAC, no regulated/hard-residency tenant (#2/#8/#15), and the internal single-doc quality bars
+> that gate cross-doc synthesis are still eval-panel-deferred (open #10, ADR-055/057). Per ADR-034,
+> the plan-faithful action is to build **nothing** here and keep every item explicitly deferred,
+> not half-built. Promotion happens only when a trigger fires (or by a deliberate, ADR-recorded
+> re-sequence) — at which point that single item is built behind its own G1–G4 gates.
 
 **Goal:** the deliberately-deferred, higher-risk or higher-scale capabilities. **Nothing here
 is built speculatively — each item is promoted only when its named trigger fires** (ADR-034).
