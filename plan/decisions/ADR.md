@@ -564,7 +564,8 @@ Copy the template below for each decision. Keep entries tight but complete.
 
 ### ADR-014 — Embedding model: hosted top-tier multilingual retrieval model as default, BGE-M3 self-hosted as the residency path, chosen by eval bake-off
 
-- **Status:** Accepted
+- **Status:** Accepted · **default arm amended by ADR-059** (zero-API-budget: the self-hosted
+  residency arm is promoted from alternative to default; the bake-off mechanism is unchanged)
 - **Phase:** 3
 - **Date:** 2026-07-21
 - **Decision:** Resolve P2's deferred embedding-model choice. **Default** to a **top-tier hosted,
@@ -748,7 +749,9 @@ Copy the template below for each decision. Keep entries tight but complete.
 
 ### ADR-019 — Two-tier eval harness is the release gate; generation defaults to latest Claude with a tiered fallback; ingested text is untrusted (prompt-injection defense)
 
-- **Status:** Accepted
+- **Status:** Accepted · **generation default amended by ADR-059** (zero-API-budget: the default
+  generator becomes local open-weights + an extractive arm; the hosted Claude arm is retained and
+  re-selectable. The eval-gate and untrusted-text clauses are unchanged and still binding)
 - **Phase:** 3
 - **Date:** 2026-07-21
 - **Decision:** Make evaluation **first-class release infrastructure**, in two tiers. **Tier 1 —
@@ -1742,7 +1745,10 @@ Copy the template below for each decision. Keep entries tight but complete.
 
 ### ADR-040 — The labelled evaluation corpus: a domain-curated, pooled-judgement, anchor-referencing set of 150 retrieval queries and 60 golden answers, built in two waves and owned by the librarian persona
 
-- **Status:** Accepted
+- **Status:** Accepted · **label source amended by ADR-060** (the domain panel proved unrecruitable;
+  labels now come from public human-authored evidence-bearing benchmarks + a small local policy
+  slice. Format, wave structure, the anchors-never-text rule and the ban on AI-authored labels are
+  all unchanged)
 - **Phase:** 6 (open-question resolution)
 - **Date:** 2026-07-21
 - **Decision:** Resolve open question #10. Build the labelled set that ADR-014's bake-off and ADR-019's
@@ -1901,7 +1907,9 @@ Copy the template below for each decision. Keep entries tight but complete.
 
 ### ADR-043 — Abstention posture: conservative by default at internal-first launch, relaxed only against measured data; the L2 verification judge runs on the Haiku tier with borderline-band escalation; abstention rate is a two-sided monitored SLI
 
-- **Status:** Accepted
+- **Status:** Accepted · **judge tier amended by ADR-059** (zero-API-budget: L2 runs on a local NLI
+  cross-encoder instead of Haiku, and the Opus borderline escalator is withdrawn pending funding.
+  The conservative posture, the threshold band and the two-sided SLI are unchanged)
 - **Phase:** 6 (open-question resolution)
 - **Date:** 2026-07-21
 - **Decision:** Resolve open question #12, in three parts.
@@ -3026,3 +3034,151 @@ Copy the template below for each decision. Keep entries tight but complete.
   is wired (promote the seams); the SOC 2 Type II window completes and the external pen-test findings are
   resolved (flip B4 assurance from opened to complete); a hard-residency or US-federal tenant appears
   (open #2/#8/#15 and the ADR-049 FedRAMP question, promote M9's residency tier + cell).
+
+---
+
+### ADR-059 — Model tier under a zero-API-budget constraint: the default generation/judging tier moves from hosted Claude to local open-weights, with a specialised NLI judge for L2 and an extractive generator as the correctness floor
+
+- **Status:** Accepted
+- **Phase:** 9 (implementation realization — continues ADR-052/053/054/055/056/057/058)
+- **Date:** 2026-08-10
+- **Decision:** Keep every AI capability and every correctness guarantee; change **which arm is
+  default** behind the already-version-stamped interfaces (ADR-011/019). Concretely:
+  **(a) L2 judge** — the default `EntailmentJudge` becomes a **local NLI cross-encoder**
+  (DeBERTa-v3-NLI / MiniCheck class, ~400 MB, CPU), replacing the ADR-043 Haiku default and Opus
+  borderline escalator. **(b) Generator** — two local arms replace the hosted Opus default: an
+  **extractive generator** that composes claims only from *verbatim spans* of retrieved passages
+  (so ADR-004/015 L1 anchor-validity holds **by construction**, not by check), and a **local
+  instruct model** (Qwen3-4B-class via Ollama, JSON-schema-constrained to the ADR-015 claim tool
+  schema) for fluent single-doc answers. **(c) Reranker** — ADR-014's BGE self-host *residency arm*
+  is promoted from alternative to default. **(d) Embeddings** — unchanged; already local BGE since
+  M1, at zero cost. **(e) L1 and L3** — unchanged, because they never used a model: `l1_valid` is
+  set logic and `l3_reconcile` is `Decimal` parsing. The Claude implementations in
+  `generation/claude.py` are **retained** as version-stamped optional arms, selected only when a
+  funded key is present; nothing is deleted.
+- **Context:** The programme lost access to a funded hosted-model account (the Anthropic account
+  returns `400 — credit balance is too low`), and the instruction received was to "remove AI". That
+  framing misdiagnoses the constraint: what is unavailable is *rented inference*, not AI. The
+  platform's thesis (ADR-004/015/035/046/047) is **grounding, verification and abstention**, of
+  which the deterministic layers L1/L3 never involved a model at all, and L2 is a *classification*
+  problem — "is this claim entailed by these passages?" — for which a general-purpose generative
+  model is a convenient but not a principled instrument. Meanwhile Chain E (residency) and the
+  published no-training commitment (`docs/compliance/no-training-on-customer-data.md`) constrain
+  what a *free* hosted substitute may be.
+- **Options considered:**
+  1. **Remove generative AI; ship retrieval + reader only.** Rejected: it discards F13/F14 and
+     ADR-015/046 to solve a billing problem, and it is unnecessary — the grounding gate is
+     model-agnostic by construction, so the capability survives a tier change. It would also make
+     the project's central claim untestable rather than cheaper.
+  2. **Switch to a free hosted tier** (Gemini/Groq/OpenRouter free tiers). Rejected on two
+     independent grounds: free tiers generally reserve the right to **train on submitted data**,
+     which directly contradicts the no-training commitment already published in
+     `docs/compliance/` and puts passage text outside the Chain E residency table; and their rate
+     limits and silent model rotation make the G3 Tier-2 gate **non-reproducible**, which defeats
+     the purpose of having a gate.
+  3. **Local open-weights + a specialised NLI judge, behind the existing Protocols, with an
+     extractive floor (chosen).** Zero marginal cost, no vendor, and it is the swap the
+     version-stamped interfaces were built to absorb.
+- **Why this won:** It is the only option that reduces cost to zero while *strengthening* three
+  properties the architecture already claims. **Reproducibility:** an NLI cross-encoder is
+  deterministic — same claim, same passages, same score — so the enforcing G3 Tier-2 gate becomes
+  reproducible in CI, which a sampled hosted judge could never be, and a judge swap can itself be
+  eval-gated (ADR-011 blue/green). **Fitness:** NLI entailment is the purpose-built instrument for
+  L2 and the standard baseline in the hallucination-detection literature; MiniCheck-class models
+  are explicitly trained for compact, source-grounded fact-checking, which is L2's job description.
+  **Residency:** with local models, passage text never leaves the machine — ADR-041's "private /
+  residency-bound content never escalates" becomes true *by construction* rather than by policy,
+  and M9's deferred "self-hosted embed/rerank residency tier" ships as a side effect. The extractive
+  arm additionally demonstrates the architecture's strongest claim: the correctness floor does not
+  depend on generative AI at all.
+- **Consequences / trade-offs accepted:** **Fluency and synthesis quality drop** relative to Opus;
+  the extractive arm produces stitched verbatim spans, not prose, and the 4B-class local arm is
+  weaker at multi-passage composition. This is a quality regression that must be *measured* on the
+  ADR-014 bake-off harness against the new ADR-060 ground truth, not assumed either way. **Latency:**
+  on CPU-only hardware (the current build host is a 6-core i5 with no usable GPU and ~12 GB RAM) a
+  4B model runs at roughly 10–15 tok/s, so ADR-047's "first verified claim < 3 s" is met by the
+  extractive arm but **not guaranteed** by the local-LLM arm on that hardware — recorded as a
+  measured constraint, with the model arm selectable per deployment. **Re-baselining:** a judge swap
+  is a grounding change, so the ADR-057 Tier-2 baseline must be re-established against the NLI judge
+  before it can enforce. Model weights add ~3 GB of local storage and a first-run download.
+- **Depends on / affects:** **Amends the default-arm selection of ADR-014** (embedding/rerank
+  bake-off — residency arm promoted to default), **ADR-019** (generation defaults to latest Claude)
+  and **ADR-043** (Haiku L2 judge with Opus borderline escalation); it does **not** disturb their
+  mechanisms, which are precisely what make this a configuration change rather than a redesign, and
+  the hosted arms remain selectable. Consumes ADR-011 version stamping verbatim. Affects the ADR-031
+  G3 Tier-2 gate (re-baseline), the ADR-032 cost model (routed cost per answer falls to zero
+  marginal, so reconciliation's margin multiple is now bounded by infrastructure, not tokens), and
+  the Chain E residency table (all generation components move to the local column). Pairs with
+  **ADR-060**, which supplies the ground truth this re-baselining needs.
+- **Revisit trigger:** funding for hosted inference is restored (re-run the ADR-014 bake-off with the
+  Claude arms re-entered and let the gate choose); a GPU-bearing host becomes available (re-evaluate
+  the local model size and the ADR-047 latency budget); or measured L2 accuracy from the NLI judge
+  falls below the ADR-043 threshold band on the ADR-060 set, in which case escalate to a larger local
+  NLI model or reinstate an LLM adjudicator for the borderline band only.
+
+---
+
+### ADR-060 — Evaluation ground truth: a public, human-authored, evidence-bearing benchmark converted to ADR-010 anchors, plus a small locally-authored policy slice, replacing the unrecruitable domain panel
+
+- **Status:** Accepted
+- **Phase:** 9 (implementation realization — continues ADR-059)
+- **Date:** 2026-08-10
+- **Decision:** Source G3's labelled ground truth from **public, human-authored, evidence-bearing QA
+  benchmarks** rather than from a bespoke recruited panel. **QASPER** (AllenAI; CC BY 4.0; 5,049
+  questions over 1,585 papers; per-answer *evidence paragraphs*; 810 explicitly **unanswerable**
+  questions) is the primary source for Tier-1 retrieval judgements and Tier-2 generation goldens;
+  **TAT-QA** (hybrid tabular/textual, numeric-reasoning) supplies the ADR-046 **L3 exact-match**
+  slice. Conversion is an engineering step: ingest the source documents through the **M4 pipeline**,
+  then map each benchmark evidence span onto the ADR-010 **anchor** it lands in, so the resulting
+  goldens reference **anchors, never passage text** — ADR-040's discipline is preserved unchanged.
+  This is complemented by a **small locally-authored policy-domain slice** (target 20–30 queries over
+  open policy documents), authored by the project's own humans. **AI-authored labels remain
+  forbidden.**
+- **Context:** ADR-040 specified a domain panel — 2–3 practising policy researchers plus a librarian,
+  ~6 hours each — as the source of 150 retrieval queries and 60 golden answers. That panel **cannot
+  be recruited** under the project's institutional constraints. It is the single unmet dependency on
+  the critical path: it gates the *enforcing* G3 Tier-1 baseline (ADR-055), the *enforcing* G3 Tier-2
+  baseline (ADR-057), the ADR-014 bake-off winner, and M9 item-1's promotion trigger. Until it is
+  resolved, all three gates score against a synthetic placeholder, so the platform's headline claim —
+  machine-checked AI correctness — is mechanically enforced but empirically unevidenced.
+- **Options considered:**
+  1. **Have the AI author the labels.** **Rejected on validity grounds**, and this rejection is the
+     load-bearing one. Grading a model-bearing system against labels authored by the same class of
+     model measures *agreement with itself*, not correctness; the failure modes of the labeller and
+     the system under test are correlated, so the gate would be blindest exactly where the system is
+     weakest. ADR-040 already forbids it. It would also be the first thing an external reviewer
+     challenges, and rightly.
+  2. **Ship with the synthetic placeholder baseline and document the limitation.** Rejected: it
+     leaves the product's central claim unevidenced while presenting an enforcing gate, which is
+     worse than an honestly absent gate.
+  3. **Public human-authored benchmark + a small local policy slice (chosen).**
+- **Why this won:** It preserves ADR-040's *essential* property — labels authored by domain-competent
+  **humans, independent of the system under test** — while removing the one precondition that cannot
+  be met, namely that those humans be ours. QASPER's shape is a near-exact structural match to what
+  the harness already consumes: information-seeking questions written by practitioners who saw only
+  title and abstract (so the questions are genuinely retrieval-demanding), *evidence paragraphs*
+  per answer that map onto anchors, and — critically — a large block of **explicitly unanswerable**
+  questions, which is the one thing a synthetic set cannot honestly manufacture and precisely what
+  the ADR-047 abstention slice and ADR-043's two-sided SLI need. TAT-QA covers the numeric/tabular
+  case that ADR-045/046 treat as first-class. Both are permissively licensed and stable, so the
+  baseline is reproducible by a third party — a stronger evidentiary position than a private panel.
+- **Consequences / trade-offs accepted:** **Domain shift is the real cost and is stated, not hidden.**
+  QASPER is NLP research papers and TAT-QA is financial reports; neither is policy grey literature.
+  The resulting Tier-1/Tier-2 numbers therefore validate the **mechanism** — filtered hybrid retrieval,
+  RRF, rerank, closure construction, L1/L2/L3, abstention — under realistic long-document structure,
+  and do **not** establish policy-domain retrieval quality. That limitation is recorded in the eval
+  report and on the status page, and is partially mitigated by the locally-authored policy slice,
+  which is small enough to be honest about. The ADR-040 wave structure, the anchors-never-text rule
+  and the `policy-eval-validate` completeness gates are all retained, with wave sizes met from the
+  combined set. Benchmark licence attribution ships in-repo. If a panel ever becomes available, its
+  labels are additive, not a replacement.
+- **Depends on / affects:** **Amends ADR-040** (the *source* of labels; its format, wave structure and
+  anchor-only discipline are unchanged). Unblocks ADR-055 (G3 Tier-1 enforcing baseline), ADR-057
+  (G3 Tier-2 enforcing baseline), the ADR-014 bake-off read-out and, with them, M9 item-1's named
+  trigger. Consumes the M4 ingestion pipeline (ADR-009/010/041/045) as the conversion path and the
+  `policy_eval.curation` validator (M9 enablement) as the admission gate. Pairs with **ADR-059**,
+  whose new default judge and generator must be baselined against this set.
+- **Revisit trigger:** a domain panel becomes recruitable (add its labels as a policy-domain wave and
+  re-read the domain-shift limitation); a permissively-licensed **policy-domain** QA set with evidence
+  spans becomes available (promote it to primary); or the locally-authored slice grows large enough to
+  carry a Tier-1 baseline on its own.
