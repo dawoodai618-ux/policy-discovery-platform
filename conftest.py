@@ -34,12 +34,17 @@ _UNAVAILABLE_SIGNALS: tuple[str, ...] = (
     "rate_limit",
     "insufficient_quota",
     "overloaded_error",
-    # Database / network reachability.
+    # Database / network reachability. Both POSIX and Windows wordings: a refused connection is
+    # "connection refused" on Linux/macOS but "actively refused it" (WinError 10061) on Windows,
+    # and matching only the former makes this hook silently useless on the build host.
     "could not translate host name",
     "failed to resolve host",
     "getaddrinfo failed",
     "enotfound",
     "connection refused",
+    "actively refused",
+    "winerror 10061",
+    "unreachable",
     "connection timed out",
     "timeout expired",
     "server closed the connection",

@@ -81,8 +81,9 @@ ships**. A blank cell is a release blocker.
 | Lexical / facets | **Postgres FTS / ParadeDB → OpenSearch** | Migrates by facet-load trigger |
 | Cache + light queue | **Redis** | Entitlement/token cache, rate-limit counters, **profile-keyed answer cache** (ADR-048) |
 | Durable pipeline | **Temporal** | Idempotent, resumable staged ingestion; blue/green re-embed |
-| Generation | **Claude Opus 4.8** `claude-opus-4-8` (lead) · **Haiku 4.5** `claude-haiku-4-5` (volume + default L2 judge) | Pluggable, version-stamped (ADR-019/043) |
-| Embedding + rerank | **Voyage-4-large-class** + **Cohere Rerank 3.5-class**; **BGE-M3 + BGE-reranker** self-host | Bake-off winner + residency path (ADR-013/014) |
+| Generation | **Local tier (default, ADR-059)**: extractive verbatim-span generator (floor) · **Qwen3-4B-class** via Ollama (fluent arm). Claude Opus 4.8 / Haiku 4.5 retained as selectable hosted arms | Zero-budget; pluggable, version-stamped (ADR-019/043/059). Tier via `POLICY_AI_TIER` |
+| L2 entailment judge | **Local NLI cross-encoder** (DeBERTa-v3-NLI class) — deterministic, so G3 Tier-2 is reproducible in CI | Replaces the Haiku judge (ADR-043 amended by ADR-059) |
+| Embedding + rerank | **BGE self-host** (embeddings via fastembed, BGE-reranker cross-encoder) — the ADR-014 residency arm, now default | Hosted Voyage/Cohere arms retained (ADR-013/014/059) |
 | Parsing | **Docling-class** default → **Marker** fallback → cloud/VLM escalation | Local default; private content never escalates (ADR-041) |
 | Identity | **Managed B2B (WorkOS-class)** + Keycloak/Ory fallback | Buy authN, own authZ (ADR-021) |
 | Billing | **Managed (Stripe Billing / Metronome-class)** | Usage meters keyed on `billing_tenant_id` (ADR-023/038) |
@@ -102,6 +103,8 @@ uv sync                      # install locked deps
 uv run pytest                # all Python tests  ·  uv run pytest path::test  for one
 uv run ruff check .          # lint     ·  uv run ruff format .   to format
 uv run mypy .                # type-check
+uv sync --extra local-models # optional: real NLI judge + BGE reranker weights (ADR-059)
+uv run pytest -m live        # real-dependency paths; skip cleanly when a dep is unavailable
 
 # TypeScript (apps/web) — pnpm workspaces
 pnpm install

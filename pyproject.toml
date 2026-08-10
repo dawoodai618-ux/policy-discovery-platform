@@ -34,7 +34,18 @@ exclude = ['\.venv', 'node_modules', '^demo/']
 
 # Third-party libs without bundled type stubs (M1 slice): trust them at the boundary.
 [[tool.mypy.overrides]]
-module = ["fastembed.*", "psycopg.*", "pgvector.*", "anthropic.*", "pypdf.*", "fpdf.*"]
+module = [
+    "fastembed.*",
+    "psycopg.*",
+    "pgvector.*",
+    "anthropic.*",
+    "pypdf.*",
+    "fpdf.*",
+    # ADR-059 local model tier: optional extras (`uv sync --extra local-models`), absent from a
+    # bare CI by design, so their absence must not fail the type check.
+    "torch.*",
+    "transformers.*",
+]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
