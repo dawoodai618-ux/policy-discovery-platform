@@ -33,16 +33,26 @@ def test_missing_query_scores_zero() -> None:
     assert report.ndcg == 0.0 and report.recall == 0.0 and report.mrr == 0.0
 
 
-def test_runs_on_placeholder_goldens() -> None:
+def test_runs_on_the_shipped_golden_set() -> None:
+    """The runner works on whatever ground truth is currently shipped.
+
+    Counts are derived from the loaded set rather than hardcoded: the golden set is expected to be
+    replaced (ADR-060 swapped the placeholder for converted QASPER labels, and a policy-domain
+    slice is still to come). A test that pins the size fails on every legitimate corpus change,
+    which trains people to edit the assertion instead of reading it.
+    """
     judgements = load_tier1_judgements()
-    assert judgements, "placeholder goldens should not be empty"
+    assert judgements, "the shipped golden set should not be empty"
+
     # A retriever that returns exactly the graded anchors, best-first per query.
     run: dict[str, list[str]] = {}
     for j in sorted(judgements, key=lambda j: -j.grade):
         run.setdefault(j.query_id, []).append(j.anchor_id)
+
     report = run_tier1(judgements, run, k=10)
-    assert report.n_queries == 2
+
+    assert report.n_queries == len({j.query_id for j in judgements})
     for value in report.as_metrics().values():
         assert 0.0 <= value <= 1.0
-    # Ranking relevant anchors first should score a positive nDCG.
+    # A perfect run over the graded anchors is the upper bound the real retriever is scored against.
     assert report.ndcg > 0.0

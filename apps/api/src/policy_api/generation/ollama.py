@@ -21,6 +21,27 @@ Anchors the model invents are **not** filtered out here. Dropping them silently 
 violation it exists to detect and hide a misbehaving model from the eval gate; emitting them lets
 L1 reject the claim and the tracer record it (ADR-033).
 
+**Reasoning ("thinking") stays on by default, and that is a correctness decision, not an
+oversight.** Measured on the build host (6-core CPU, qwen3:4b) against a single-paragraph context:
+
+===================  ==========  ==================================================
+thinking             latency     behaviour on a question the sources cannot answer
+===================  ==========  ==================================================
+on (default)         ~110 s      abstains correctly
+off (OLLAMA_THINK=0) ~10 s       **fabricates** ("The boiling point of mercury is …")
+===================  ==========  ==================================================
+
+Ten times faster and wrong. Disabling thinking also corrupted a figure — "in 2023" became "in
+2:23" — which is precisely the class of error a policy reader would act on. ADR-032 settles it:
+latency is a cost lever, and a cost lever may never lower the correctness floor. The switch is kept
+for a host where the trade reverses (a GPU, or a non-reasoning model that abstains reliably), and it
+is stamped into ``version`` because it changes what the model produces, so an eval baseline measured
+one way does not transfer to the other (ADR-011).
+
+The honest reading of ~110 s is that this arm does not meet ADR-047's <3 s first-claim target on
+CPU-only hardware. The extractive arm does, in milliseconds, which is why it — not this — is the
+interactive default until a GPU host exists (ADR-059).
+
 Requires a running Ollama daemon (``ollama serve``) with the model pulled. No Python dependency —
 this speaks HTTP over the standard library.
 """
@@ -81,12 +102,18 @@ class OllamaGenerator:
         model: str | None = None,
         *,
         base_url: str | None = None,
-        timeout: float = 120.0,
+        timeout: float = 300.0,
+        think: bool | None = None,
     ) -> None:
         self._model = model or os.environ.get("OLLAMA_MODEL", DEFAULT_OLLAMA_MODEL)
         self._base_url = (base_url or os.environ.get("OLLAMA_URL", DEFAULT_OLLAMA_URL)).rstrip("/")
         self._timeout = timeout
-        self.version = self._model
+        if think is None:
+            think = (os.environ.get("OLLAMA_THINK", "1").strip().lower()) not in {"0", "false", ""}
+        self._think = think
+        # Thinking changes what the model produces, so it is part of the component's identity: an
+        # eval baseline measured with it on does not transfer to a run with it off (ADR-011).
+        self.version = self._model if think else f"{self._model}+nothink"
 
     def _post(self, path: str, payload: dict[str, object]) -> dict[str, object]:
         request = urllib.request.Request(
@@ -124,6 +151,7 @@ class OllamaGenerator:
                 ],
                 "stream": False,
                 "format": _CLAIM_SCHEMA,
+                **({} if self._think else {"think": False}),
                 # Deterministic decoding: an eval-gated component must not move under the gate.
                 "options": {"temperature": 0.0, "seed": 1},
             },

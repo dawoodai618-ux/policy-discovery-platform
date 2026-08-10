@@ -7,6 +7,7 @@ dependencies = ["policy-schema"]
 
 [project.scripts]
 policy-eval-validate = "policy_eval.curation:main"
+policy-eval-import-qasper = "policy_eval.benchmarks.qasper:main"
 
 [build-system]
 requires = ["hatchling"]

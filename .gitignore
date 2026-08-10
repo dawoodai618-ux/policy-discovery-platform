@@ -19,3 +19,7 @@ dist/
 # OS / editor
 .DS_Store
 Thumbs.db
+
+# ADR-060 benchmark corpus: passage text, rebuildable from the source dataset via
+# `policy-eval-import-qasper`. Goldens (anchors only) are committed; this is not.
+eval/corpus/
