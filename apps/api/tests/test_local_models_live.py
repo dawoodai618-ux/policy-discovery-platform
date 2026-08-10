@@ -55,6 +55,42 @@ def test_nli_judge_scores_a_verbatim_extractive_claim_near_certainty() -> None:
     assert judge.entails(claims[0].text, [_SOURCE]) >= 0.8
 
 
+def test_nli_judge_catches_fabrications_the_lexical_judge_waves_through() -> None:
+    """Why ADR-059's judge swap is an upgrade and not a cost-driven compromise.
+
+    The lexical judge scores term overlap, so a claim that reuses the source's vocabulary while
+    inverting its meaning scores *high*. These are the three ways that fails, and they are the
+    failure modes that matter most for a policy platform: a wrong figure, a negation, and a
+    grammatical scramble. Each is a fabrication a reader would act on.
+
+    Measured on this pair (source vs claim), lexical/NLI:
+        wrong number 8.7 vs 5.2   0.83 / 0.00
+        negated claim             0.62 / 0.00
+        swapped subject           1.00 / 0.15
+    """
+    pytest.importorskip("torch", reason="local-models extra not installed")
+    pytest.importorskip("transformers", reason="local-models extra not installed")
+    from policy_api.generation.nli import NliEntailmentJudge
+    from policy_api.generation.verify import LexicalEntailmentJudge
+
+    fabrications = [
+        "The fiscal deficit rose to 8.7 percent of GDP in 2023.",  # wrong figure
+        "The fiscal deficit did not rise in 2023.",  # negation
+        "GDP rose to 5.2 percent of the fiscal deficit in 2023.",  # swapped subject
+    ]
+    nli = NliEntailmentJudge()
+    lexical = LexicalEntailmentJudge()
+    threshold = 0.6  # the conservative launch threshold (ADR-043)
+
+    for claim in fabrications:
+        assert nli.entails(claim, [_SOURCE]) < threshold, f"NLI let through: {claim}"
+    # And the reason the swap was worth making: the judge it replaces does not.
+    assert any(lexical.entails(claim, [_SOURCE]) >= threshold for claim in fabrications)
+
+    # The mirror case — a faithful paraphrase must still clear, or the judge is merely strict.
+    assert nli.entails(_SUPPORTED, [_SOURCE]) >= threshold
+
+
 def test_bge_reranker_puts_the_relevant_passage_first() -> None:
     pytest.importorskip("fastembed", reason="local-models extra not installed")
     from policy_api.retrieval.bge import BgeReranker
