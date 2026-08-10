@@ -123,12 +123,19 @@ For a wave-completeness check (sizes + the no-answer quota) call `validate_wave`
 ```python
 from policy_eval.curation import load_queries, validate_wave
 from policy_eval.goldens import load_tier1_judgements, load_tier2_goldens
+
 # Wave 1: 50 queries
-validate_wave(load_queries(), load_tier1_judgements(), load_tier2_goldens(),
-              wave=1, min_queries=50)
+validate_wave(load_queries(), load_tier1_judgements(), load_tier2_goldens(), wave=1, min_queries=50)
 # Wave 2: 150 queries, 60 goldens, >=15 no-answer
-validate_wave(load_queries(), load_tier1_judgements(), load_tier2_goldens(),
-              wave=2, min_queries=150, min_goldens=60, min_no_answer=15)
+validate_wave(
+    load_queries(),
+    load_tier1_judgements(),
+    load_tier2_goldens(),
+    wave=2,
+    min_queries=150,
+    min_goldens=60,
+    min_no_answer=15,
+)
 ```
 
 ## 7. What happens when the set lands

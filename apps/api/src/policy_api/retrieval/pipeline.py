@@ -15,6 +15,17 @@ Three invariants, all load-bearing:
   child chunks; the closure — selected children, their parents, and every descendant of those
   parents — is what L1 validates against, and every citable anchor resolves to source text, never
   to augmented/generated text.
+
+**Retrieval-profile contract (ADR-038/046).** ``retrieve`` filters on the three *denormalised*
+control fields (``tenant_scope``, ``visibility``, ``may_generate_ai_derivative``). It must be
+called with a profile whose predicate is expressible in those fields — ``search`` / ``read`` /
+``ai_generate``. ``redistribution_allowed`` is deliberately **not** denormalised onto a Passage
+(it is a Document-level fact), so the ``extract`` profile's ``require_redistribution`` cannot be a
+retrieval predicate: extraction *retrieves* under the ``ai_generate`` profile and the redistribution
+requirement is enforced at the **extraction boundary** by re-checking the closure against the SoR
+with the ``extract`` profile (``generation.boundary.sor_recheck``), where the authoritative,
+non-denormalised ``redistribution_allowed`` is available. Both enforcement points below take their
+control fields from the *same* ``control_fields_by_id`` map so they can never silently disagree.
 """
 
 from __future__ import annotations
@@ -50,7 +61,10 @@ class SuppliedContext:
 
 
 def _closure_passages(
-    children: Sequence[Passage], store: MetadataStore, profile: PredicateProfile
+    children: Sequence[Passage],
+    store: MetadataStore,
+    profile: PredicateProfile,
+    control_fields_by_id: Mapping[str, ControlFields],
 ) -> list[Passage]:
     """children + parents + every descendant of those parents (ADR-035), predicate-filtered.
 
@@ -58,13 +72,18 @@ def _closure_passages(
     already excluded — e.g. a passage private to another tenant under the same section. The
     closure feeds the generation prompt, so an unentitled passage here is a rights leak at the
     generation boundary (Chain A / ADR-039). Every passage the expansion touches is therefore
-    re-checked against ``profile.permits`` on its own denormalised control fields — the second
-    independent enforcement of ADR-020's "two layers", applied where retrieval hands off to
-    generation.
+    re-checked against ``profile.permits`` — the second independent enforcement of ADR-020's "two
+    layers", applied where retrieval hands off to generation.
+
+    The re-check reads control fields from the **same** ``control_fields_by_id`` map the first-stage
+    filter used, falling back to the passage's denormalised fields only for expansion-pulled units
+    (parents/descendants) that were never candidates. This guarantees the two enforcement points can
+    never disagree about the same unit — the consistency the module contract above depends on.
     """
 
     def permitted(p: Passage) -> bool:
-        return profile.permits(ControlFields.of(p))
+        cf = control_fields_by_id.get(p.id)
+        return profile.permits(cf if cf is not None else ControlFields.of(p))
 
     by_id: dict[str, Passage] = {c.id: c for c in children if permitted(c)}
     for child in children:
@@ -138,7 +157,7 @@ def retrieve(
         if passage is not None:
             children.append(passage)
 
-    closure = _closure_passages(children, metadata, profile)
+    closure = _closure_passages(children, metadata, profile, control_fields_by_id)
     allowed_anchor_ids = sorted({p.anchor.anchor_id for p in closure})
     return SuppliedContext(
         children=children,

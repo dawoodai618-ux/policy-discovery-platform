@@ -18,6 +18,15 @@ layer. Four rules carry it:
 Single-document extraction ships here (B3). Cross-document matrices are B5 (ADR-046/034). Small
 extractions return in the chat turn; large ones are ADR-024 async jobs exporting CSV/XLSX with a
 **provenance column per row** — implemented in :func:`to_csv` (XLSX writer is a seam).
+
+**Serving contract (ADR-038/046).** This module is the verify-and-shape half; the retrieval that
+feeds it is the caller's (the extract endpoint is a transport seam). Redistribution is *not* a
+retrieval predicate — ``redistribution_allowed`` is a Document-level fact and is not denormalised
+onto a Passage (see ``retrieval.pipeline`` contract). So the extract serving path retrieves under
+the ``ai_generate`` profile and enforces the extra ``redistribution_allowed`` requirement at the
+**boundary**, by re-checking the closure against the SoR with the ``extract`` profile
+(``generation.boundary.sor_recheck``) before any cell is emitted — the check exercised by
+``tests/test_extraction.py::test_extract_profile_gates_redistribution_at_the_boundary``.
 """
 
 from __future__ import annotations

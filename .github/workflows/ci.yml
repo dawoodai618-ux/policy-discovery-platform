@@ -28,12 +28,15 @@ jobs:
         run: uv run pytest
 
   gates:
-    name: Release gates (G1·G2·G3·G4 — non-bypassable)
+    name: Release gates G1·G2·G3 + G4 assurance (Python — non-bypassable)
     runs-on: ubuntu-latest
-    # ADR-031: the four gates are hard, non-overridable checks. A red gate blocks the
-    # deploy. G1 RLS needs a live Postgres and skips cleanly here; the deterministic
-    # G2/G3/G4 checks and the gate-harness meta-test (blocks on a seeded G1/G2 failure)
-    # run unconditionally. Mark this job required in branch protection.
+    # ADR-031: the gates are hard, non-overridable checks. A red gate blocks the deploy.
+    # This job covers the Python-side gates: G1 isolation (RLS needs a live Postgres and
+    # skips cleanly here), G2 entitlement, G3 retrieval/generation eval, and the G4
+    # *assurance* checks (compliance scaffold), plus the gate-harness meta-test (blocks on
+    # a seeded G1/G2 failure). The **enforcing G4 accessibility** gate (axe-core WCAG 2.2
+    # AA) is a web test and runs in the `web` job below — both jobs must be marked required
+    # in branch protection so neither G4 half can be bypassed.
     steps:
       - uses: actions/checkout@v4
       - name: Install uv
