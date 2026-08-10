@@ -12,7 +12,6 @@ from __future__ import annotations
 from collections.abc import Sequence
 
 import numpy as np
-
 from policy_schema.interfaces import VectorHit, VectorItem
 from policy_schema.models import Passage
 

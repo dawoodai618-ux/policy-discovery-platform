@@ -25,7 +25,6 @@ for _src in (_REPO / "packages" / "schema" / "src", _REPO / "apps" / "api" / "sr
         sys.path.insert(0, str(_src))
 
 from memory_store import InMemoryStore  # noqa: E402
-
 from policy_api.slice.embedding import BgeEmbedding  # noqa: E402
 from policy_api.slice.generate import ClaudeGenerator  # noqa: E402
 from policy_api.slice.pipeline import answer_query, ingest_pdf  # noqa: E402

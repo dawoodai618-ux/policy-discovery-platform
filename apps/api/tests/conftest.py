@@ -21,6 +21,12 @@ DATA_DIR = Path(__file__).parent / "data"
 SAMPLE_PDF = DATA_DIR / "sample_policy_brief.pdf"
 
 
+def _redact_dsn(dsn: str) -> str:
+    """``postgresql://user:secret@host:5432/db`` -> ``host:5432/db`` — safe to print."""
+    tail = dsn.rsplit("@", 1)[-1]
+    return tail.split("?", 1)[0]
+
+
 @pytest.fixture
 def corpus() -> Corpus:
     """A tiny indexed corpus for the M5 four-stage pipeline (ADR-013/050).
@@ -63,7 +69,9 @@ def ingested(sample_pdf: Path, embedder: BgeEmbedding) -> Iterator[PostgresStore
         store = PostgresStore(dsn, embedder.dim)
         store.ensure_schema()
     except Exception as exc:  # Postgres not up
-        pytest.skip(f"Postgres+pgvector not available at {dsn!r}: {exc}")
+        # Report the *host*, never the DSN — a DSN carries the password, and a skip message is
+        # printed verbatim into CI logs (`pytest -rs`), which would publish it.
+        pytest.skip(f"Postgres+pgvector not available at {_redact_dsn(dsn)}: {exc}")
 
     ingest_pdf(sample_pdf, store, embedder)
     try:

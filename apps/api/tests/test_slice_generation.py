@@ -17,10 +17,15 @@ from policy_api.slice.pipeline import answer_query
 from policy_api.slice.stores import PostgresStore
 
 load_dotenv()
-pytestmark = pytest.mark.skipif(
-    not os.environ.get("ANTHROPIC_API_KEY"),
-    reason="ANTHROPIC_API_KEY not set — the generation path needs a real Claude call",
-)
+# `live`, like the other real-vendor suites: these spend real tokens against a hosted model, so an
+# unfunded/unreachable account is "not exercised", not a regression (see the repo-root conftest).
+pytestmark = [
+    pytest.mark.live,
+    pytest.mark.skipif(
+        not os.environ.get("ANTHROPIC_API_KEY"),
+        reason="ANTHROPIC_API_KEY not set — the generation path needs a real Claude call",
+    ),
+]
 
 
 def test_answer_is_cited_and_the_citation_resolves(

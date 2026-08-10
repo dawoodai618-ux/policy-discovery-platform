@@ -26,7 +26,11 @@ strict = true
 namespace_packages = true
 explicit_package_bases = true
 mypy_path = ["apps/api/src", "apps/ingest/src", "packages/schema/src", "eval/src"]
-exclude = ['\.venv', 'node_modules']
+# `demo/` is a standalone Streamlit app, not a uv workspace member: its deps live in
+# demo/requirements.txt and are not in uv.lock, so mypy cannot resolve them here. It is linted
+# and formatted by ruff like everything else; type-checking it would only assert the absence of
+# stubs for an uninstalled package.
+exclude = ['\.venv', 'node_modules', '^demo/']
 
 # Third-party libs without bundled type stubs (M1 slice): trust them at the boundary.
 [[tool.mypy.overrides]]
