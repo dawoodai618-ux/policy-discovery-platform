@@ -26,6 +26,7 @@ local-models = [
 
 [project.scripts]
 policy-slice = "policy_api.slice.cli:main"
+policy-migrate = "policy_api.db.migrate:main"
 
 [build-system]
 requires = ["hatchling"]
