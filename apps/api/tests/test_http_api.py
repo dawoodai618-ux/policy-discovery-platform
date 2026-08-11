@@ -260,3 +260,20 @@ class TestSaasLifecycle:
                 headers={**_auth("session-a"), "Idempotency-Key": key},
             )
         assert len(list(context.meter.events())) == 2
+
+
+class TestCorsPosture:
+    """A wildcard origin would let any page a signed-in user visits spend their quota and read
+    their tenant's content under their own credentials. Hence: never ``*``, empty by default."""
+
+    def test_no_origin_is_allowed_by_default(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        from policy_api.http.app import _allowed_origins
+
+        monkeypatch.delenv("POLICY_CORS_ORIGINS", raising=False)
+        assert _allowed_origins() == []
+
+    def test_configured_origins_are_parsed_exactly(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        from policy_api.http.app import _allowed_origins
+
+        monkeypatch.setenv("POLICY_CORS_ORIGINS", "https://a.example, https://b.example ,")
+        assert _allowed_origins() == ["https://a.example", "https://b.example"]

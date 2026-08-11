@@ -79,3 +79,8 @@ jobs:
       # check so a G4 failure is legible. Mark this step's job required in branch protection.
       - name: Accessibility gate — G4 (WCAG 2.2 AA · non-bypassable)
         run: pnpm --filter @policy/web test:a11y
+      # The production build is a check in its own right: it runs the Next.js type-checker over
+      # server/client boundaries and route params that `tsc --noEmit` alone does not exercise. It
+      # caught a real pdfjs-dist v4/v5 API skew that every other check passed over.
+      - name: Build (Next.js production)
+        run: pnpm --filter @policy/web build

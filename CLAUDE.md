@@ -8,7 +8,7 @@
 | Document | Authority on |
 |---|---|
 | [`ARCHITECTURE_PLAN.md`](ARCHITECTURE_PLAN.md) | **What** we build and **how it fits** — the consolidated, coherency-reviewed plan |
-| [`plan/decisions/ADR.md`](plan/decisions/ADR.md) | **Why** — all 58 Accepted ADRs, full argumentation. None superseded. |
+| [`plan/decisions/ADR.md`](plan/decisions/ADR.md) | **Why** — all 60 Accepted ADRs, full argumentation. None superseded. |
 | [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md) | **Build order** — dependency-ordered milestones M0–M9 with done criteria + required tests |
 | [`GAP_ANALYSIS.md`](GAP_ANALYSIS.md) | External 2025–26 benchmark; the Important/Nice-to-have backlog (deliberately open) |
 
@@ -17,7 +17,7 @@ an ADR disagree, the ADR is right and the code is a bug. Do not re-litigate a de
 has an ADR — cite it. If a change needs a *new* decision, add an ADR (append, never
 overwrite; supersede with a new number).
 
-> **Status: M8 landed** (2026-08-02). M0 (skeleton/CI) → M1 (walking-skeleton vertical
+> **Status: M8 + runtime milestone landed** (2026-08-11). M0 (skeleton/CI) → M1 (walking-skeleton vertical
 > slice: ingest→embed→store→retrieve→grounded cited answer, real components) → M2
 > (access-correctness foundation: schema, tenancy, RLS, entitlements, identity) → M3
 > (gate harness + observability + eval scaffold) → M4 (durable, rights-first ingestion
@@ -42,6 +42,19 @@ overwrite; supersede with a new number).
 > provisioning + seat/de-provisioning, saved-search alerts gated by the entitlement profile,
 > and **EU AI Act Art. 50 disclosures** — all real logic, managed vendors + the SOC 2 Type II
 > window/pen-test as seams; prices unset per #7/#13; ADR-058) is done.
+> → **Runtime milestone landed (2026-08-11, ADR-059/060)** — the platform now *runs*:
+> a **FastAPI transport** (`apps/api/.../http`: auth→entitlement→quota→serve→meter→Art.50, batch +
+> **SSE** streaming), **versioned migrations** (`policy-migrate`, applied live to Postgres 17.6 +
+> pgvector 0.8.2, RLS enabled **and forced**), and a **Next.js 15 app router** with the real
+> **PDF.js canvas** (`apps/web/app`), so the M6 seams are closed and the ACR's geometry-dependent
+> criteria are assessable. Two external constraints forced two decisions: hosted-inference funding
+> was withdrawn → **ADR-059** moves the default arm local (extractive generator whose L1 validity
+> holds *by construction*, local **NLI** L2 judge, BGE reranker, optional Ollama arm; Claude arms
+> retained, selected only with a funded key; tier via `POLICY_AI_TIER`); and the eval panel proved
+> unrecruitable → **ADR-060** sources ground truth from a public human-authored benchmark
+> (**948 queries / 1,787 judgements / 60 no-answer**, converted to ADR-010 anchors), so **G3's
+> baselines are no longer synthetic**. Domain shift (research papers, not policy) is a stated
+> limitation, not a hidden one.
 > The four release gates are seeded and non-bypassable from M3. **M9 (synthesis & scale —
 > trigger-promoted, POST-MVP; nothing built without its named trigger) is next.** Commands and
 > layout below are **live and verified**. Re-run `/calibrate` as code evolves.
@@ -103,6 +116,8 @@ uv sync                      # install locked deps
 uv run pytest                # all Python tests  ·  uv run pytest path::test  for one
 uv run ruff check .          # lint     ·  uv run ruff format .   to format
 uv run mypy .                # type-check
+uv run uvicorn policy_api.http.app:app --port 8000   # run the API
+uv run policy-migrate        # apply DB migrations (idempotent)
 uv sync --extra local-models # optional: real NLI judge + BGE reranker weights (ADR-059)
 uv run pytest -m live        # real-dependency paths; skip cleanly when a dep is unavailable
 
@@ -112,7 +127,8 @@ pnpm test                    # vitest  ·  pnpm test path  for one
 pnpm lint                    # eslint  ·  pnpm format  (prettier)
 pnpm typecheck               # tsc --noEmit
 pnpm --filter @policy/web test:a11y   # G4 accessibility gate (WCAG 2.2 AA)
-# (no dev server yet — no `next`/`dev` script; the Next.js server is a seam, ADR-056)
+pnpm --filter @policy/web dev     # Next.js dev server (:3000)
+pnpm --filter @policy/web build   # production build — a CI check in its own right
 ```
 
 - **Prefer a single test** over the whole suite while iterating.

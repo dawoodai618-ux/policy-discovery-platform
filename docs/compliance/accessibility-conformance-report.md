@@ -7,12 +7,25 @@
 > non-bypassable CI gate (**G4**, ADR-049/031), plus manual review of the items automated
 > tooling cannot judge (contrast, focus order, keyboard operation).
 >
-> **Status: internal working draft.** This ACR is published *against the shipped reader* as
-> ADR-049(b) requires, and refreshed on every reader change. It is not yet an
-> independently-audited VPAT; the PDF.js coordinate-canvas render and the Next.js server are
-> seams this milestone (ADR-056), and the criteria that depend on rendered-page geometry are
-> marked accordingly. It becomes an executed conformance claim when the reader ships on the
-> real canvas and an external accessibility audit completes (tracked toward M8).
+> **Status: internal self-assessment, pending external audit** (updated 2026-08-11). This ACR is
+> published *against the shipped reader* as ADR-049(b) requires, and refreshed on every reader
+> change.
+>
+> **Two of the three blockers are now cleared.** The Next.js server and the PDF.js coordinate-canvas
+> render, both seams at M6 (ADR-056), have shipped: the app builds and server-renders, and the
+> canvas rasterises the page the overlay sits on. Criteria that depend on rendered-page geometry —
+> 2.4.11 focus-not-obscured, 2.5.8 target size, 1.4.3/1.4.11 contrast — can therefore now be
+> evaluated against a real rendition rather than an empty box, and are assessed on that basis below.
+>
+> **The remaining blocker is the external audit**, which is a procurement item, not an engineering
+> one. Until an independent auditor has executed it this is a **self-assessment, not an executed
+> VPAT**, and it should not be represented as one in a procurement response.
+>
+> One property is worth restating because it is what makes the canvas safe: the canvas is
+> `aria-hidden` and purely presentational. Every citation target, label and control lives in the
+> overlay DOM, and the accessible text mode resolves the *same* anchor ids as the visual path. A
+> canvas is opaque to assistive technology, so if the highlight existed only there the text mode
+> would be a degraded fallback rather than an equal path.
 
 ## Why accessibility is a design constraint here, not a coat of paint
 

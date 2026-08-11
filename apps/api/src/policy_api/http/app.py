@@ -12,13 +12,29 @@ Run locally::
 
 from __future__ import annotations
 
+import os
+
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 from policy_api.http.context import AppContext
 from policy_api.http.routes import router
 
 API_TITLE = "Policy Paper Discovery API"
 API_VERSION = "1.0.0"
+
+
+def _allowed_origins() -> list[str]:
+    """Browser origins permitted to call this API, from ``POLICY_CORS_ORIGINS`` (comma-separated).
+
+    Empty by default, and deliberately never ``*``. Requests carry a bearer session, so a wildcard
+    would let any page a signed-in user visits spend their quota and read their tenant's content
+    under their own credentials. An unset value means "same-origin only", which is the correct
+    posture for a single-host deployment and a safe failure for a split one — the browser reports a
+    CORS error the operator can fix, rather than the API quietly accepting everyone.
+    """
+    raw = os.environ.get("POLICY_CORS_ORIGINS", "")
+    return [origin.strip() for origin in raw.split(",") if origin.strip()]
 
 
 def create_app(context: AppContext) -> FastAPI:
@@ -29,6 +45,17 @@ def create_app(context: AppContext) -> FastAPI:
         summary="Grounded, cited, verified answers over policy papers and grey literature.",
     )
     application.state.context = context
+
+    origins = _allowed_origins()
+    if origins:
+        application.add_middleware(
+            CORSMiddleware,
+            allow_origins=origins,
+            allow_credentials=True,
+            allow_methods=["GET", "POST"],
+            allow_headers=["Authorization", "Content-Type", "Idempotency-Key"],
+        )
+
     application.include_router(router)
     return application
 
