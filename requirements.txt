@@ -1,0 +1,5 @@
+# Vercel serverless function dependencies — the API's *entire* runtime need on the default
+# extractive tier (ADR-059). Deliberately not the workspace lockfile: fastembed/torch/psycopg are
+# optional arms, and installing them here would blow the function size limit for no benefit.
+fastapi>=0.115
+pydantic>=2.9
