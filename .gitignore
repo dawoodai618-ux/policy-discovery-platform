@@ -23,3 +23,7 @@ Thumbs.db
 # ADR-060 benchmark corpus: passage text, rebuildable from the source dataset via
 # `policy-eval-import-qasper`. Goldens (anchors only) are committed; this is not.
 eval/corpus/
+
+# Next.js build output
+apps/web/.next/
+apps/web/next-env.d.ts

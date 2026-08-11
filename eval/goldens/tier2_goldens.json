@@ -1,9 +1,7 @@
 [
   {
     "query_id": "b6f15fb6279b82e34a5bf4828b7b5ddabfdf1d54",
-    "expected_anchor_ids": [
-      "man-qasper-1912.01214:v1:p35:18566-19511"
-    ],
+    "expected_anchor_ids": ["man-qasper-1912.01214:v1:p35:18566-19511"],
     "should_abstain": false
   },
   {
@@ -18,9 +16,7 @@
   },
   {
     "query_id": "9a05a5f4351db75da371f7ac12eb0b03607c4b87",
-    "expected_anchor_ids": [
-      "man-qasper-1912.01214:v1:p30:14979-15309"
-    ],
+    "expected_anchor_ids": ["man-qasper-1912.01214:v1:p30:14979-15309"],
     "should_abstain": false
   },
   {
@@ -68,37 +64,27 @@
   },
   {
     "query_id": "a87a009c242d57c51fc94fe312af5e02070f898b",
-    "expected_anchor_ids": [
-      "man-qasper-1609.00425:v1:p39:14949-15481"
-    ],
+    "expected_anchor_ids": ["man-qasper-1609.00425:v1:p39:14949-15481"],
     "should_abstain": false
   },
   {
     "query_id": "2df4a045a9cd7b44874340b6fdf9308d3c55327a",
-    "expected_anchor_ids": [
-      "man-qasper-1801.05147:v1:p65:23726-24155"
-    ],
+    "expected_anchor_ids": ["man-qasper-1801.05147:v1:p65:23726-24155"],
     "should_abstain": false
   },
   {
     "query_id": "a313e98994fc039a82aa2447c411dda92c65a470",
-    "expected_anchor_ids": [
-      "man-qasper-1811.00383:v1:p17:12449-12930"
-    ],
+    "expected_anchor_ids": ["man-qasper-1811.00383:v1:p17:12449-12930"],
     "should_abstain": false
   },
   {
     "query_id": "37861be6aecd9242c4fdccdfcd06e48f3f1f8f81",
-    "expected_anchor_ids": [
-      "man-qasper-1811.00383:v1:p13:9788-10221"
-    ],
+    "expected_anchor_ids": ["man-qasper-1811.00383:v1:p13:9788-10221"],
     "should_abstain": false
   },
   {
     "query_id": "7e62a53823aba08bc26b2812db016f5ce6159565",
-    "expected_anchor_ids": [
-      "man-qasper-1811.00383:v1:p14:10222-10745"
-    ],
+    "expected_anchor_ids": ["man-qasper-1811.00383:v1:p14:10222-10745"],
     "should_abstain": false
   },
   {
@@ -137,9 +123,7 @@
   },
   {
     "query_id": "cfbec1ef032ac968560a7c76dec70faf1269b27c",
-    "expected_anchor_ids": [
-      "man-qasper-1704.06194:v1:p0:0-848"
-    ],
+    "expected_anchor_ids": ["man-qasper-1704.06194:v1:p0:0-848"],
     "should_abstain": false
   },
   {
@@ -163,9 +147,7 @@
   },
   {
     "query_id": "891c2001d6baaaf0da4e65b647402acac621a7d2",
-    "expected_anchor_ids": [
-      "man-qasper-1909.00512:v1:p38:22760-23396"
-    ],
+    "expected_anchor_ids": ["man-qasper-1909.00512:v1:p38:22760-23396"],
     "should_abstain": false
   },
   {
@@ -209,16 +191,12 @@
   },
   {
     "query_id": "113d791df6fcfc9cecfb7b1bebaf32cc2e4402ab",
-    "expected_anchor_ids": [
-      "man-qasper-1708.01464:v1:p44:16528-16707"
-    ],
+    "expected_anchor_ids": ["man-qasper-1708.01464:v1:p44:16528-16707"],
     "should_abstain": false
   },
   {
     "query_id": "0752d71a0a1f73b3482a888313622ce9e9870d6e",
-    "expected_anchor_ids": [
-      "man-qasper-1708.01464:v1:p33:13190-13367"
-    ],
+    "expected_anchor_ids": ["man-qasper-1708.01464:v1:p33:13190-13367"],
     "should_abstain": false
   },
   {
@@ -247,9 +225,7 @@
   },
   {
     "query_id": "31735ec3d83c40b79d11df5c34154849aeb3fb47",
-    "expected_anchor_ids": [
-      "man-qasper-2002.03407:v1:p40:20257-21673"
-    ],
+    "expected_anchor_ids": ["man-qasper-2002.03407:v1:p40:20257-21673"],
     "should_abstain": false
   },
   {
@@ -272,16 +248,12 @@
   },
   {
     "query_id": "c21b87c97d1afac85ece2450ee76d01c946de668",
-    "expected_anchor_ids": [
-      "man-qasper-2002.03407:v1:p8:6256-7279"
-    ],
+    "expected_anchor_ids": ["man-qasper-2002.03407:v1:p8:6256-7279"],
     "should_abstain": false
   },
   {
     "query_id": "d087539e6a38c42f0a521ff2173ef42c0733878e",
-    "expected_anchor_ids": [
-      "man-qasper-1909.11687:v1:p2:1131-1799"
-    ],
+    "expected_anchor_ids": ["man-qasper-1909.11687:v1:p2:1131-1799"],
     "should_abstain": false
   },
   {
@@ -345,9 +317,7 @@
   },
   {
     "query_id": "d9b6c61fc6d29ad399d27b931b6cb7b1117b314a",
-    "expected_anchor_ids": [
-      "man-qasper-1809.04267:v1:p3:2938-4129"
-    ],
+    "expected_anchor_ids": ["man-qasper-1809.04267:v1:p3:2938-4129"],
     "should_abstain": false
   },
   {
@@ -361,9 +331,7 @@
   },
   {
     "query_id": "8d4ac4afbf5b14f412171729ceb5e822afcfa3f4",
-    "expected_anchor_ids": [
-      "man-qasper-1612.06685:v1:p11:5692-6528"
-    ],
+    "expected_anchor_ids": ["man-qasper-1612.06685:v1:p11:5692-6528"],
     "should_abstain": false
   },
   {
@@ -378,23 +346,17 @@
   },
   {
     "query_id": "07d15501a599bae7eb4a9ead63e9df3d55b3dc35",
-    "expected_anchor_ids": [
-      "man-qasper-1612.06685:v1:p12:6529-7405"
-    ],
+    "expected_anchor_ids": ["man-qasper-1612.06685:v1:p12:6529-7405"],
     "should_abstain": false
   },
   {
     "query_id": "99e78c390932594bd833be0f5c890af5c605d808",
-    "expected_anchor_ids": [
-      "man-qasper-1912.04961:v1:p30:15044-15206"
-    ],
+    "expected_anchor_ids": ["man-qasper-1912.04961:v1:p30:15044-15206"],
     "should_abstain": false
   },
   {
     "query_id": "861187338c5ad445b9acddba8f2c7688785667b1",
-    "expected_anchor_ids": [
-      "man-qasper-1912.04961:v1:p10:5793-6338"
-    ],
+    "expected_anchor_ids": ["man-qasper-1912.04961:v1:p10:5793-6338"],
     "should_abstain": false
   },
   {
@@ -437,37 +399,27 @@
   },
   {
     "query_id": "bc16ce6e9c61ae13d46970ebe6c4728a47f8f425",
-    "expected_anchor_ids": [
-      "man-qasper-1603.09631:v1:p30:10333-10590"
-    ],
+    "expected_anchor_ids": ["man-qasper-1603.09631:v1:p30:10333-10590"],
     "should_abstain": false
   },
   {
     "query_id": "1ff0fccf0dca95a6630380c84b0422bed854269a",
-    "expected_anchor_ids": [
-      "man-qasper-1911.06964:v1:p18:7253-7738"
-    ],
+    "expected_anchor_ids": ["man-qasper-1911.06964:v1:p18:7253-7738"],
     "should_abstain": false
   },
   {
     "query_id": "3d7d865e905295d11f1e85af5fa89b210e3e9fdf",
-    "expected_anchor_ids": [
-      "man-qasper-1911.06964:v1:p24:9644-10408"
-    ],
+    "expected_anchor_ids": ["man-qasper-1911.06964:v1:p24:9644-10408"],
     "should_abstain": false
   },
   {
     "query_id": "2ad4d3d222f5237ed97923640bc8e199409cbe52",
-    "expected_anchor_ids": [
-      "man-qasper-1911.06964:v1:p24:9644-10408"
-    ],
+    "expected_anchor_ids": ["man-qasper-1911.06964:v1:p24:9644-10408"],
     "should_abstain": false
   },
   {
     "query_id": "3fad42be0fb2052bb404b989cc7d58b440cd23a0",
-    "expected_anchor_ids": [
-      "man-qasper-1911.06964:v1:p21:8619-9124"
-    ],
+    "expected_anchor_ids": ["man-qasper-1911.06964:v1:p21:8619-9124"],
     "should_abstain": false
   },
   {
@@ -492,9 +444,7 @@
   },
   {
     "query_id": "da55bd769721b878dd17f07f124a37a0a165db02",
-    "expected_anchor_ids": [
-      "man-qasper-2001.02284:v1:p10:5040-5862"
-    ],
+    "expected_anchor_ids": ["man-qasper-2001.02284:v1:p10:5040-5862"],
     "should_abstain": false
   },
   {
@@ -515,30 +465,22 @@
   },
   {
     "query_id": "75df70ce7aa714ec4c6456d0c51f82a16227f2cb",
-    "expected_anchor_ids": [
-      "man-qasper-2002.01664:v1:p9:8166-9161"
-    ],
+    "expected_anchor_ids": ["man-qasper-2002.01664:v1:p9:8166-9161"],
     "should_abstain": false
   },
   {
     "query_id": "6424e442b34a576f904d9649d63acf1e4fdefdfc",
-    "expected_anchor_ids": [
-      "man-qasper-1808.09111:v1:p38:14521-15131"
-    ],
+    "expected_anchor_ids": ["man-qasper-1808.09111:v1:p38:14521-15131"],
     "should_abstain": false
   },
   {
     "query_id": "5eabfc6cc8aa8a99e6e42514ef9584569cb75dec",
-    "expected_anchor_ids": [
-      "man-qasper-1808.09111:v1:p38:14521-15131"
-    ],
+    "expected_anchor_ids": ["man-qasper-1808.09111:v1:p38:14521-15131"],
     "should_abstain": false
   },
   {
     "query_id": "887c6727e9f25ade61b4853a869fe712fe0b703d",
-    "expected_anchor_ids": [
-      "man-qasper-1808.09111:v1:p25:8191-9086"
-    ],
+    "expected_anchor_ids": ["man-qasper-1808.09111:v1:p25:8191-9086"],
     "should_abstain": false
   },
   {
@@ -558,9 +500,7 @@
   },
   {
     "query_id": "31d695ba855d821d3e5cdb7bea638c7dbb7c87c7",
-    "expected_anchor_ids": [
-      "man-qasper-1906.08593:v1:p23:10387-10967"
-    ],
+    "expected_anchor_ids": ["man-qasper-1906.08593:v1:p23:10387-10967"],
     "should_abstain": false
   },
   {
@@ -594,16 +534,12 @@
   },
   {
     "query_id": "897ba53ef44f658c128125edd26abf605060fb13",
-    "expected_anchor_ids": [
-      "man-qasper-1611.04798:v1:p33:22356-23320"
-    ],
+    "expected_anchor_ids": ["man-qasper-1611.04798:v1:p33:22356-23320"],
     "should_abstain": false
   },
   {
     "query_id": "41ac23e32bf208b69414f4b687c4f324c6132464",
-    "expected_anchor_ids": [
-      "man-qasper-1611.04798:v1:p30:19674-20942"
-    ],
+    "expected_anchor_ids": ["man-qasper-1611.04798:v1:p30:19674-20942"],
     "should_abstain": false
   },
   {
@@ -639,9 +575,7 @@
   },
   {
     "query_id": "8de9f14c7c4f37ab103bc8a639d6d80ade1bc27b",
-    "expected_anchor_ids": [
-      "man-qasper-1912.13337:v1:p8:4923-5613"
-    ],
+    "expected_anchor_ids": ["man-qasper-1912.13337:v1:p8:4923-5613"],
     "should_abstain": false
   },
   {
@@ -658,9 +592,7 @@
   },
   {
     "query_id": "75ff6e425ce304a35f18c0230c0d13d3913a31a9",
-    "expected_anchor_ids": [
-      "man-qasper-1912.13337:v1:p5:3144-3997"
-    ],
+    "expected_anchor_ids": ["man-qasper-1912.13337:v1:p5:3144-3997"],
     "should_abstain": false
   },
   {
@@ -681,23 +613,17 @@
   },
   {
     "query_id": "0c234db3b380c27c4c70579a5d6948e1e3b24ff1",
-    "expected_anchor_ids": [
-      "man-qasper-1809.01541:v1:p7:2475-3299"
-    ],
+    "expected_anchor_ids": ["man-qasper-1809.01541:v1:p7:2475-3299"],
     "should_abstain": false
   },
   {
     "query_id": "fa527becb8e2551f4fd2ae840dbd4a68971349e0",
-    "expected_anchor_ids": [
-      "man-qasper-1809.01541:v1:p7:2475-3299"
-    ],
+    "expected_anchor_ids": ["man-qasper-1809.01541:v1:p7:2475-3299"],
     "should_abstain": false
   },
   {
     "query_id": "32a3c248b928d4066ce00bbb0053534ee62596e7",
-    "expected_anchor_ids": [
-      "man-qasper-1809.01541:v1:p2:566-1031"
-    ],
+    "expected_anchor_ids": ["man-qasper-1809.01541:v1:p2:566-1031"],
     "should_abstain": false
   },
   {
@@ -707,9 +633,7 @@
   },
   {
     "query_id": "45e9533586199bde19313cd43b3d0ecadcaf7a33",
-    "expected_anchor_ids": [
-      "man-qasper-1809.09194:v1:p8:4899-5168"
-    ],
+    "expected_anchor_ids": ["man-qasper-1809.09194:v1:p8:4899-5168"],
     "should_abstain": false
   },
   {
@@ -730,16 +654,12 @@
   },
   {
     "query_id": "aefa333b2cf0a4000cd40566149816f5b36135e7",
-    "expected_anchor_ids": [
-      "man-qasper-1604.05372:v1:p31:14944-15672"
-    ],
+    "expected_anchor_ids": ["man-qasper-1604.05372:v1:p31:14944-15672"],
     "should_abstain": false
   },
   {
     "query_id": "c5abe97625b9e1c8de8208e15d59c704a597b88c",
-    "expected_anchor_ids": [
-      "man-qasper-2002.08795:v1:p16:11045-11342"
-    ],
+    "expected_anchor_ids": ["man-qasper-2002.08795:v1:p16:11045-11342"],
     "should_abstain": false
   },
   {
@@ -795,16 +715,12 @@
   },
   {
     "query_id": "a7d020120a45c39bee624f65443e09b895c10533",
-    "expected_anchor_ids": [
-      "man-qasper-1802.06024:v1:p5:4616-5934"
-    ],
+    "expected_anchor_ids": ["man-qasper-1802.06024:v1:p5:4616-5934"],
     "should_abstain": false
   },
   {
     "query_id": "585626d18a20d304ae7df228c2128da542d248ff",
-    "expected_anchor_ids": [
-      "man-qasper-1802.06024:v1:p45:31713-32113"
-    ],
+    "expected_anchor_ids": ["man-qasper-1802.06024:v1:p45:31713-32113"],
     "should_abstain": false
   },
   {
@@ -857,9 +773,7 @@
   },
   {
     "query_id": "0ba3ea93eef5660a79ea3c26c6a270eac32dfa4c",
-    "expected_anchor_ids": [
-      "man-qasper-1710.07960:v1:p55:20853-22001"
-    ],
+    "expected_anchor_ids": ["man-qasper-1710.07960:v1:p55:20853-22001"],
     "should_abstain": false
   },
   {
@@ -892,9 +806,7 @@
   },
   {
     "query_id": "6bbbb9933aab97ce2342200447c6322527427061",
-    "expected_anchor_ids": [
-      "man-qasper-1912.03804:v1:p33:16896-17867"
-    ],
+    "expected_anchor_ids": ["man-qasper-1912.03804:v1:p33:16896-17867"],
     "should_abstain": false
   },
   {
@@ -935,16 +847,12 @@
   },
   {
     "query_id": "63a1cbe66fd58ff0ead895a8bac1198c38c008aa",
-    "expected_anchor_ids": [
-      "man-qasper-1912.08960:v1:p21:13042-13710"
-    ],
+    "expected_anchor_ids": ["man-qasper-1912.08960:v1:p21:13042-13710"],
     "should_abstain": false
   },
   {
     "query_id": "509af1f11bd6f3db59284258e18fdfebe86cae47",
-    "expected_anchor_ids": [
-      "man-qasper-1912.08960:v1:p17:10529-11111"
-    ],
+    "expected_anchor_ids": ["man-qasper-1912.08960:v1:p17:10529-11111"],
     "should_abstain": false
   },
   {
@@ -957,16 +865,12 @@
   },
   {
     "query_id": "d78f7f84a76a07b777d4092cb58161528ca3803c",
-    "expected_anchor_ids": [
-      "man-qasper-2002.11910:v1:p9:5954-6769"
-    ],
+    "expected_anchor_ids": ["man-qasper-2002.11910:v1:p9:5954-6769"],
     "should_abstain": false
   },
   {
     "query_id": "9da1e124d28b488b0d94998d32aa2fa8a5ebec51",
-    "expected_anchor_ids": [
-      "man-qasper-2002.11910:v1:p14:9040-9475"
-    ],
+    "expected_anchor_ids": ["man-qasper-2002.11910:v1:p14:9040-9475"],
     "should_abstain": false
   },
   {
@@ -1023,37 +927,27 @@
   },
   {
     "query_id": "f7a89b9cd2792f23f2cb43d50a01b8218a6fbb24",
-    "expected_anchor_ids": [
-      "man-qasper-1802.07862:v1:p42:15295-16639"
-    ],
+    "expected_anchor_ids": ["man-qasper-1802.07862:v1:p42:15295-16639"],
     "should_abstain": false
   },
   {
     "query_id": "a0543b4afda15ea47c1e623c7f00d4aaca045be0",
-    "expected_anchor_ids": [
-      "man-qasper-1802.07862:v1:p43:16640-17018"
-    ],
+    "expected_anchor_ids": ["man-qasper-1802.07862:v1:p43:16640-17018"],
     "should_abstain": false
   },
   {
     "query_id": "1591068b747c94f45b948e12edafe74b5e721047",
-    "expected_anchor_ids": [
-      "man-qasper-1802.07862:v1:p42:15295-16639"
-    ],
+    "expected_anchor_ids": ["man-qasper-1802.07862:v1:p42:15295-16639"],
     "should_abstain": false
   },
   {
     "query_id": "193ee49ae0f8827a6e67388a10da59e137e7769f",
-    "expected_anchor_ids": [
-      "man-qasper-2004.01853:v1:p2:2128-2794"
-    ],
+    "expected_anchor_ids": ["man-qasper-2004.01853:v1:p2:2128-2794"],
     "should_abstain": false
   },
   {
     "query_id": "ed2eb4e54b641b7670ab5a7060c7b16c628699ab",
-    "expected_anchor_ids": [
-      "man-qasper-2004.01853:v1:p39:25636-26490"
-    ],
+    "expected_anchor_ids": ["man-qasper-2004.01853:v1:p39:25636-26490"],
     "should_abstain": false
   },
   {
@@ -1112,37 +1006,27 @@
   },
   {
     "query_id": "551457ed34ca7fc0878c85bc664b135c21059b58",
-    "expected_anchor_ids": [
-      "man-qasper-1612.03226:v1:p17:6795-7305"
-    ],
+    "expected_anchor_ids": ["man-qasper-1612.03226:v1:p17:6795-7305"],
     "should_abstain": false
   },
   {
     "query_id": "0ad4359e3e7e5e5f261c2668fe84c12bc762b3b8",
-    "expected_anchor_ids": [
-      "man-qasper-1809.02286:v1:p70:25567-26362"
-    ],
+    "expected_anchor_ids": ["man-qasper-1809.02286:v1:p70:25567-26362"],
     "should_abstain": false
   },
   {
     "query_id": "4cbe5a36b492b99f9f9fea8081fe4ba10a7a0e94",
-    "expected_anchor_ids": [
-      "man-qasper-1809.01202:v1:p23:16457-17005"
-    ],
+    "expected_anchor_ids": ["man-qasper-1809.01202:v1:p23:16457-17005"],
     "should_abstain": false
   },
   {
     "query_id": "a4d115220438c0ded06a91ad62337061389a6747",
-    "expected_anchor_ids": [
-      "man-qasper-1809.01202:v1:p12:9066-9509"
-    ],
+    "expected_anchor_ids": ["man-qasper-1809.01202:v1:p12:9066-9509"],
     "should_abstain": false
   },
   {
     "query_id": "2c7e94a65f5f532aa31d3e538dcab0468a43b264",
-    "expected_anchor_ids": [
-      "man-qasper-1909.02027:v1:p7:3458-4169"
-    ],
+    "expected_anchor_ids": ["man-qasper-1909.02027:v1:p7:3458-4169"],
     "should_abstain": false
   },
   {
@@ -1192,9 +1076,7 @@
   },
   {
     "query_id": "72f7ef55e150e16dcf97fe443aff9971a32414ef",
-    "expected_anchor_ids": [
-      "man-qasper-1911.02855:v1:p37:13754-14423"
-    ],
+    "expected_anchor_ids": ["man-qasper-1911.02855:v1:p37:13754-14423"],
     "should_abstain": false
   },
   {
@@ -1218,9 +1100,7 @@
   },
   {
     "query_id": "bf3b27a4f4be1f9ae31319877fd0c75c03126fd5",
-    "expected_anchor_ids": [
-      "man-qasper-1906.01081:v1:p13:8906-9590"
-    ],
+    "expected_anchor_ids": ["man-qasper-1906.01081:v1:p13:8906-9590"],
     "should_abstain": false
   },
   {
@@ -1233,16 +1113,12 @@
   },
   {
     "query_id": "2f901dab6b757e12763b23ae8b37ae2e517a2271",
-    "expected_anchor_ids": [
-      "man-qasper-1611.01576:v1:p36:17069-17621"
-    ],
+    "expected_anchor_ids": ["man-qasper-1611.01576:v1:p36:17069-17621"],
     "should_abstain": false
   },
   {
     "query_id": "b591853e938984e6069d738371500ebdec50d256",
-    "expected_anchor_ids": [
-      "man-qasper-1611.01576:v1:p25:11401-11847"
-    ],
+    "expected_anchor_ids": ["man-qasper-1611.01576:v1:p25:11401-11847"],
     "should_abstain": false
   },
   {
@@ -1275,23 +1151,17 @@
   },
   {
     "query_id": "4f253dfced6a749bf57a1b4984dc962ce9550184",
-    "expected_anchor_ids": [
-      "man-qasper-1904.09535:v1:p1:313-677"
-    ],
+    "expected_anchor_ids": ["man-qasper-1904.09535:v1:p1:313-677"],
     "should_abstain": false
   },
   {
     "query_id": "dc1cec824507fc85ac1ba87882fe1e422ff6cffb",
-    "expected_anchor_ids": [
-      "man-qasper-1911.03059:v1:p10:6207-6575"
-    ],
+    "expected_anchor_ids": ["man-qasper-1911.03059:v1:p10:6207-6575"],
     "should_abstain": false
   },
   {
     "query_id": "f428618ca9c017e0c9c2a23515dab30a7660f65f",
-    "expected_anchor_ids": [
-      "man-qasper-1911.03059:v1:p1:759-1681"
-    ],
+    "expected_anchor_ids": ["man-qasper-1911.03059:v1:p1:759-1681"],
     "should_abstain": false
   },
   {
@@ -1304,23 +1174,17 @@
   },
   {
     "query_id": "6024039bbd1118c5dab86c41cce1175d99f10a25",
-    "expected_anchor_ids": [
-      "man-qasper-1706.08198:v1:p41:9424-9982"
-    ],
+    "expected_anchor_ids": ["man-qasper-1706.08198:v1:p41:9424-9982"],
     "should_abstain": false
   },
   {
     "query_id": "de5b6c25e35b3a6c5e40e350fc5e52c160b33490",
-    "expected_anchor_ids": [
-      "man-qasper-1909.08089:v1:p47:21470-22475"
-    ],
+    "expected_anchor_ids": ["man-qasper-1909.08089:v1:p47:21470-22475"],
     "should_abstain": false
   },
   {
     "query_id": "b66c9a4021b6c8529cac1a2b54dacd8ec79afa5f",
-    "expected_anchor_ids": [
-      "man-qasper-1909.08089:v1:p6:2880-3148"
-    ],
+    "expected_anchor_ids": ["man-qasper-1909.08089:v1:p6:2880-3148"],
     "should_abstain": false
   },
   {
@@ -1366,9 +1230,7 @@
   },
   {
     "query_id": "88e62ea7a4d1d2921624b8480b5c6b50cfa5ad42",
-    "expected_anchor_ids": [
-      "man-qasper-1609.00559:v1:p2:1288-2095"
-    ],
+    "expected_anchor_ids": ["man-qasper-1609.00559:v1:p2:1288-2095"],
     "should_abstain": false
   },
   {
@@ -1389,9 +1251,7 @@
   },
   {
     "query_id": "784ce5a983c5f2cc95a2c60ce66f2a8a50f3636f",
-    "expected_anchor_ids": [
-      "man-qasper-1604.00727:v1:p40:14442-14913"
-    ],
+    "expected_anchor_ids": ["man-qasper-1604.00727:v1:p40:14442-14913"],
     "should_abstain": false
   },
   {
@@ -1409,30 +1269,22 @@
   },
   {
     "query_id": "0ee73909ac638903da4a0e5565c8571fc794ab96",
-    "expected_anchor_ids": [
-      "man-qasper-1612.02482:v1:p37:21003-22277"
-    ],
+    "expected_anchor_ids": ["man-qasper-1612.02482:v1:p37:21003-22277"],
     "should_abstain": false
   },
   {
     "query_id": "1f07e837574519f2b696f3d6fa3230af0b931e5d",
-    "expected_anchor_ids": [
-      "man-qasper-1608.01084:v1:p38:15406-16264"
-    ],
+    "expected_anchor_ids": ["man-qasper-1608.01084:v1:p38:15406-16264"],
     "should_abstain": false
   },
   {
     "query_id": "5a65ad10ff954d0f27bb3ccd9027e3d8f7f6bb76",
-    "expected_anchor_ids": [
-      "man-qasper-1904.10503:v1:p29:13748-14468"
-    ],
+    "expected_anchor_ids": ["man-qasper-1904.10503:v1:p29:13748-14468"],
     "should_abstain": false
   },
   {
     "query_id": "729694a9fe1e05d329b7a4078a596fe606bc5a95",
-    "expected_anchor_ids": [
-      "man-qasper-1904.10503:v1:p28:12755-13747"
-    ],
+    "expected_anchor_ids": ["man-qasper-1904.10503:v1:p28:12755-13747"],
     "should_abstain": false
   },
   {
@@ -1457,16 +1309,12 @@
   },
   {
     "query_id": "f9bf6bef946012dd42835bf0c547c0de9c1d229f",
-    "expected_anchor_ids": [
-      "man-qasper-1912.01772:v1:p11:7129-7474"
-    ],
+    "expected_anchor_ids": ["man-qasper-1912.01772:v1:p11:7129-7474"],
     "should_abstain": false
   },
   {
     "query_id": "6a633811019e9323dc8549ad540550d27aa6d972",
-    "expected_anchor_ids": [
-      "man-qasper-1603.01987:v1:p22:12009-12663"
-    ],
+    "expected_anchor_ids": ["man-qasper-1603.01987:v1:p22:12009-12663"],
     "should_abstain": false
   },
   {
@@ -1489,23 +1337,17 @@
   },
   {
     "query_id": "d46c0ea1ba68c649cc64d2ebb6af20202a74a3c7",
-    "expected_anchor_ids": [
-      "man-qasper-1908.06941:v1:p26:10839-11443"
-    ],
+    "expected_anchor_ids": ["man-qasper-1908.06941:v1:p26:10839-11443"],
     "should_abstain": false
   },
   {
     "query_id": "6844683935d0d8f588fa06530f5068bf3e1ed0c0",
-    "expected_anchor_ids": [
-      "man-qasper-1908.06941:v1:p1:532-1174"
-    ],
+    "expected_anchor_ids": ["man-qasper-1908.06941:v1:p1:532-1174"],
     "should_abstain": false
   },
   {
     "query_id": "8acab64ba72831633e8cc174d5469afecccf3ae9",
-    "expected_anchor_ids": [
-      "man-qasper-1702.03856:v1:p2:2130-3099"
-    ],
+    "expected_anchor_ids": ["man-qasper-1702.03856:v1:p2:2130-3099"],
     "should_abstain": false
   },
   {
@@ -1521,23 +1363,17 @@
   },
   {
     "query_id": "72755c2d79210857cfff60bfbcb55f83c71ada51",
-    "expected_anchor_ids": [
-      "man-qasper-1702.03856:v1:p6:4907-5611"
-    ],
+    "expected_anchor_ids": ["man-qasper-1702.03856:v1:p6:4907-5611"],
     "should_abstain": false
   },
   {
     "query_id": "7d2f812cb345bb3ab91eb8cbbdeefd4b58f65569",
-    "expected_anchor_ids": [
-      "man-qasper-1904.01548:v1:p3:4653-7018"
-    ],
+    "expected_anchor_ids": ["man-qasper-1904.01548:v1:p3:4653-7018"],
     "should_abstain": false
   },
   {
     "query_id": "bd6dc38a9ac8d329114172194b0820766458dacc",
-    "expected_anchor_ids": [
-      "man-qasper-1904.01548:v1:p3:4653-7018"
-    ],
+    "expected_anchor_ids": ["man-qasper-1904.01548:v1:p3:4653-7018"],
     "should_abstain": false
   },
   {
@@ -1550,9 +1386,7 @@
   },
   {
     "query_id": "0a5ffe4697913a57fda1fd5a188cd5ed59bdc5c7",
-    "expected_anchor_ids": [
-      "man-qasper-1606.03676:v1:p13:9337-10098"
-    ],
+    "expected_anchor_ids": ["man-qasper-1606.03676:v1:p13:9337-10098"],
     "should_abstain": false
   },
   {
@@ -1562,37 +1396,27 @@
   },
   {
     "query_id": "c88a846197b72d25e04ec55f00ee3e72f655504c",
-    "expected_anchor_ids": [
-      "man-qasper-1802.00396:v1:p7:5760-6537"
-    ],
+    "expected_anchor_ids": ["man-qasper-1802.00396:v1:p7:5760-6537"],
     "should_abstain": false
   },
   {
     "query_id": "78292bc57ee68fdb93ed45430d80acca25a9e916",
-    "expected_anchor_ids": [
-      "man-qasper-1911.03343:v1:p2:932-1921"
-    ],
+    "expected_anchor_ids": ["man-qasper-1911.03343:v1:p2:932-1921"],
     "should_abstain": false
   },
   {
     "query_id": "443d2448136364235389039cbead07e80922ec5c",
-    "expected_anchor_ids": [
-      "man-qasper-1712.00991:v1:p34:17604-18850"
-    ],
+    "expected_anchor_ids": ["man-qasper-1712.00991:v1:p34:17604-18850"],
     "should_abstain": false
   },
   {
     "query_id": "aa6d956c2860f58fc9baea74c353c9d985b05605",
-    "expected_anchor_ids": [
-      "man-qasper-1712.00991:v1:p34:17604-18850"
-    ],
+    "expected_anchor_ids": ["man-qasper-1712.00991:v1:p34:17604-18850"],
     "should_abstain": false
   },
   {
     "query_id": "4c18081ae3b676cc7831403d11bc070c10120f8e",
-    "expected_anchor_ids": [
-      "man-qasper-1712.00991:v1:p16:10316-11822"
-    ],
+    "expected_anchor_ids": ["man-qasper-1712.00991:v1:p16:10316-11822"],
     "should_abstain": false
   },
   {
@@ -1613,37 +1437,27 @@
   },
   {
     "query_id": "e025061e199b121f2ac8f3d9637d9bf987d65cd5",
-    "expected_anchor_ids": [
-      "man-qasper-1712.00991:v1:p8:5869-6217"
-    ],
+    "expected_anchor_ids": ["man-qasper-1712.00991:v1:p8:5869-6217"],
     "should_abstain": false
   },
   {
     "query_id": "61652a3da85196564401d616d251084a25ab4596",
-    "expected_anchor_ids": [
-      "man-qasper-1712.00991:v1:p8:5869-6217"
-    ],
+    "expected_anchor_ids": ["man-qasper-1712.00991:v1:p8:5869-6217"],
     "should_abstain": false
   },
   {
     "query_id": "14b74ad5a6f5b0506511c9b454e9c464371ef8c4",
-    "expected_anchor_ids": [
-      "man-qasper-1805.08241:v1:p10:4666-5709"
-    ],
+    "expected_anchor_ids": ["man-qasper-1805.08241:v1:p10:4666-5709"],
     "should_abstain": false
   },
   {
     "query_id": "5f2bade0881c719ab026bc2e2962e2ada96cdb25",
-    "expected_anchor_ids": [
-      "man-qasper-1907.04433:v1:p10:5804-6765"
-    ],
+    "expected_anchor_ids": ["man-qasper-1907.04433:v1:p10:5804-6765"],
     "should_abstain": false
   },
   {
     "query_id": "5c88d601e8fca96bffebfa9ef22331ecf31c6d75",
-    "expected_anchor_ids": [
-      "man-qasper-2003.04642:v1:p56:29929-30241"
-    ],
+    "expected_anchor_ids": ["man-qasper-2003.04642:v1:p56:29929-30241"],
     "should_abstain": false
   },
   {
@@ -1656,9 +1470,7 @@
   },
   {
     "query_id": "9ecde59ffab3c57ec54591c3c7826a9188b2b270",
-    "expected_anchor_ids": [
-      "man-qasper-2003.04642:v1:p30:15557-16352"
-    ],
+    "expected_anchor_ids": ["man-qasper-2003.04642:v1:p30:15557-16352"],
     "should_abstain": false
   },
   {
@@ -1671,16 +1483,12 @@
   },
   {
     "query_id": "bcc0cd4e262f2db4270429ab520971bcf39414cf",
-    "expected_anchor_ids": [
-      "man-qasper-2001.09215:v1:p2:1466-2079"
-    ],
+    "expected_anchor_ids": ["man-qasper-2001.09215:v1:p2:1466-2079"],
     "should_abstain": false
   },
   {
     "query_id": "f641f561ad2ea2794a52e4e4bdd62e1f353ab797",
-    "expected_anchor_ids": [
-      "man-qasper-2001.09215:v1:p3:2080-2750"
-    ],
+    "expected_anchor_ids": ["man-qasper-2001.09215:v1:p3:2080-2750"],
     "should_abstain": false
   },
   {
@@ -1696,9 +1504,7 @@
   },
   {
     "query_id": "022c365a14fdec406c7a945a1a18e7e79df37f08",
-    "expected_anchor_ids": [
-      "man-qasper-1909.07575:v1:p23:10911-11073"
-    ],
+    "expected_anchor_ids": ["man-qasper-1909.07575:v1:p23:10911-11073"],
     "should_abstain": false
   },
   {
@@ -1711,16 +1517,12 @@
   },
   {
     "query_id": "9b97805a0c093df405391a85e4d3ab447671c86a",
-    "expected_anchor_ids": [
-      "man-qasper-1904.07904:v1:p6:3651-3934"
-    ],
+    "expected_anchor_ids": ["man-qasper-1904.07904:v1:p6:3651-3934"],
     "should_abstain": false
   },
   {
     "query_id": "38f58f13c7f23442d5952c8caf126073a477bac0",
-    "expected_anchor_ids": [
-      "man-qasper-1904.07904:v1:p23:11149-11939"
-    ],
+    "expected_anchor_ids": ["man-qasper-1904.07904:v1:p23:11149-11939"],
     "should_abstain": false
   },
   {
@@ -1741,37 +1543,27 @@
   },
   {
     "query_id": "27275fe9f6a9004639f9ac33c3a5767fea388a98",
-    "expected_anchor_ids": [
-      "man-qasper-2003.11645:v1:p8:7742-8556"
-    ],
+    "expected_anchor_ids": ["man-qasper-2003.11645:v1:p8:7742-8556"],
     "should_abstain": false
   },
   {
     "query_id": "ef3567ce7301b28e34377e7b62c4ec9b496f00bf",
-    "expected_anchor_ids": [
-      "man-qasper-2003.11645:v1:p1:510-1976"
-    ],
+    "expected_anchor_ids": ["man-qasper-2003.11645:v1:p1:510-1976"],
     "should_abstain": false
   },
   {
     "query_id": "7595260c5747aede0b32b7414e13899869209506",
-    "expected_anchor_ids": [
-      "man-qasper-2003.11645:v1:p1:510-1976"
-    ],
+    "expected_anchor_ids": ["man-qasper-2003.11645:v1:p1:510-1976"],
     "should_abstain": false
   },
   {
     "query_id": "c2d1387e08cf25cb6b1f482178cca58030e85b70",
-    "expected_anchor_ids": [
-      "man-qasper-2003.11645:v1:p8:7742-8556"
-    ],
+    "expected_anchor_ids": ["man-qasper-2003.11645:v1:p8:7742-8556"],
     "should_abstain": false
   },
   {
     "query_id": "5a22293b055f5775081d6acdc0450f7bd5f5de04",
-    "expected_anchor_ids": [
-      "man-qasper-1909.02304:v1:p20:18331-21394"
-    ],
+    "expected_anchor_ids": ["man-qasper-1909.02304:v1:p20:18331-21394"],
     "should_abstain": false
   },
   {
@@ -1793,9 +1585,7 @@
   },
   {
     "query_id": "ababb79dd3c301f4541beafa181f6a6726839a10",
-    "expected_anchor_ids": [
-      "man-qasper-1604.03114:v1:p5:2028-2981"
-    ],
+    "expected_anchor_ids": ["man-qasper-1604.03114:v1:p5:2028-2981"],
     "should_abstain": false
   },
   {
@@ -1839,9 +1629,7 @@
   },
   {
     "query_id": "8dd8e5599fc56562f2acbc16dd8544689cddd938",
-    "expected_anchor_ids": [
-      "man-qasper-1803.09123:v1:p49:17115-18347"
-    ],
+    "expected_anchor_ids": ["man-qasper-1803.09123:v1:p49:17115-18347"],
     "should_abstain": false
   },
   {
@@ -1858,9 +1646,7 @@
   },
   {
     "query_id": "00c57e45ac6afbdfa67350a57e81b4fad0ed2885",
-    "expected_anchor_ids": [
-      "man-qasper-1701.08229:v1:p2:1466-2509"
-    ],
+    "expected_anchor_ids": ["man-qasper-1701.08229:v1:p2:1466-2509"],
     "should_abstain": false
   },
   {
@@ -1875,30 +1661,22 @@
   },
   {
     "query_id": "82642d3111287abf736b781043d49536fe48c350",
-    "expected_anchor_ids": [
-      "man-qasper-1701.08229:v1:p2:1466-2509"
-    ],
+    "expected_anchor_ids": ["man-qasper-1701.08229:v1:p2:1466-2509"],
     "should_abstain": false
   },
   {
     "query_id": "5a81732d52f64e81f1f83e8fd3514251227efbc7",
-    "expected_anchor_ids": [
-      "man-qasper-1701.08229:v1:p2:1466-2509"
-    ],
+    "expected_anchor_ids": ["man-qasper-1701.08229:v1:p2:1466-2509"],
     "should_abstain": false
   },
   {
     "query_id": "9a8b9ea3176d30da2453cac6e9347737c729a538",
-    "expected_anchor_ids": [
-      "man-qasper-1912.06262:v1:p31:17046-17320"
-    ],
+    "expected_anchor_ids": ["man-qasper-1912.06262:v1:p31:17046-17320"],
     "should_abstain": false
   },
   {
     "query_id": "4477bb513d56e57732fba126944073d414d1f75f",
-    "expected_anchor_ids": [
-      "man-qasper-1912.06262:v1:p15:12795-14180"
-    ],
+    "expected_anchor_ids": ["man-qasper-1912.06262:v1:p15:12795-14180"],
     "should_abstain": false
   },
   {
@@ -1945,23 +1723,17 @@
   },
   {
     "query_id": "1be54c5b3ea67d837ffba2290a40c1e720d9587f",
-    "expected_anchor_ids": [
-      "man-qasper-1806.00738:v1:p6:2899-3357"
-    ],
+    "expected_anchor_ids": ["man-qasper-1806.00738:v1:p6:2899-3357"],
     "should_abstain": false
   },
   {
     "query_id": "b08f88d1facefceb87e134ba2c1fa90035018e83",
-    "expected_anchor_ids": [
-      "man-qasper-1806.00738:v1:p8:3930-4625"
-    ],
+    "expected_anchor_ids": ["man-qasper-1806.00738:v1:p8:3930-4625"],
     "should_abstain": false
   },
   {
     "query_id": "b06512c17d99f9339ffdab12cedbc63501ff527e",
-    "expected_anchor_ids": [
-      "man-qasper-1811.00147:v1:p31:16919-17662"
-    ],
+    "expected_anchor_ids": ["man-qasper-1811.00147:v1:p31:16919-17662"],
     "should_abstain": false
   },
   {
@@ -1975,30 +1747,22 @@
   },
   {
     "query_id": "3611a72f754de1e256fbd25b012197e1c24e8470",
-    "expected_anchor_ids": [
-      "man-qasper-1610.09225:v1:p7:6058-6528"
-    ],
+    "expected_anchor_ids": ["man-qasper-1610.09225:v1:p7:6058-6528"],
     "should_abstain": false
   },
   {
     "query_id": "4c07c33dfaf4f3e6db55e377da6fa69825d0ba15",
-    "expected_anchor_ids": [
-      "man-qasper-1610.09225:v1:p16:9188-9954"
-    ],
+    "expected_anchor_ids": ["man-qasper-1610.09225:v1:p16:9188-9954"],
     "should_abstain": false
   },
   {
     "query_id": "b1ce129678e37070e69f01332f1a8587e18e06b0",
-    "expected_anchor_ids": [
-      "man-qasper-1610.09225:v1:p6:5096-6057"
-    ],
+    "expected_anchor_ids": ["man-qasper-1610.09225:v1:p6:5096-6057"],
     "should_abstain": false
   },
   {
     "query_id": "7fb27d8d5a8bb351f97236a1f6dcd8b2613b16f1",
-    "expected_anchor_ids": [
-      "man-qasper-2003.08380:v1:p18:5411-6072"
-    ],
+    "expected_anchor_ids": ["man-qasper-2003.08380:v1:p18:5411-6072"],
     "should_abstain": false
   },
   {
@@ -2027,9 +1791,7 @@
   },
   {
     "query_id": "2ddb51b03163d309434ee403fef42d6b9aecc458",
-    "expected_anchor_ids": [
-      "man-qasper-1904.03288:v1:p30:10534-11101"
-    ],
+    "expected_anchor_ids": ["man-qasper-1904.03288:v1:p30:10534-11101"],
     "should_abstain": false
   },
   {
@@ -2050,9 +1812,7 @@
   },
   {
     "query_id": "5563a3538d311c979c2fb83c1cc9afc66ff6fffc",
-    "expected_anchor_ids": [
-      "man-qasper-1909.13714:v1:p1:1819-2465"
-    ],
+    "expected_anchor_ids": ["man-qasper-1909.13714:v1:p1:1819-2465"],
     "should_abstain": false
   },
   {
@@ -2078,16 +1838,12 @@
   },
   {
     "query_id": "53f74250948015c394e7b8438a2041fdeb330911",
-    "expected_anchor_ids": [
-      "man-qasper-1910.05603:v1:p4:1282-1676"
-    ],
+    "expected_anchor_ids": ["man-qasper-1910.05603:v1:p4:1282-1676"],
     "should_abstain": false
   },
   {
     "query_id": "bdc91d1283a82226aeeb7a2f79dbbc57d3e84a1a",
-    "expected_anchor_ids": [
-      "man-qasper-1909.03405:v1:p32:15163-15998"
-    ],
+    "expected_anchor_ids": ["man-qasper-1909.03405:v1:p32:15163-15998"],
     "should_abstain": false
   },
   {
@@ -2100,23 +1856,17 @@
   },
   {
     "query_id": "bc31a3d2f7c608df8c019a64d64cb0ccc5669210",
-    "expected_anchor_ids": [
-      "man-qasper-1909.03405:v1:p21:11490-11657"
-    ],
+    "expected_anchor_ids": ["man-qasper-1909.03405:v1:p21:11490-11657"],
     "should_abstain": false
   },
   {
     "query_id": "f67b9bda14ec70feba2e0d10c400b2b2025a0a6a",
-    "expected_anchor_ids": [
-      "man-qasper-1801.07887:v1:p4:1454-1623"
-    ],
+    "expected_anchor_ids": ["man-qasper-1801.07887:v1:p4:1454-1623"],
     "should_abstain": false
   },
   {
     "query_id": "1cfed6b0c9b5a079a51166209649a987e7553e4e",
-    "expected_anchor_ids": [
-      "man-qasper-1801.07887:v1:p1:142-428"
-    ],
+    "expected_anchor_ids": ["man-qasper-1801.07887:v1:p1:142-428"],
     "should_abstain": false
   },
   {
@@ -2162,23 +1912,17 @@
   },
   {
     "query_id": "70e9210fe64f8d71334e5107732d764332a81cb1",
-    "expected_anchor_ids": [
-      "man-qasper-1812.06864:v1:p17:7820-9002"
-    ],
+    "expected_anchor_ids": ["man-qasper-1812.06864:v1:p17:7820-9002"],
     "should_abstain": false
   },
   {
     "query_id": "051df74dc643498e95d16e58851701628fdfd43e",
-    "expected_anchor_ids": [
-      "man-qasper-1911.01371:v1:p34:11831-12499"
-    ],
+    "expected_anchor_ids": ["man-qasper-1911.01371:v1:p34:11831-12499"],
     "should_abstain": false
   },
   {
     "query_id": "33554065284110859a8ea3ca7346474ab2cab100",
-    "expected_anchor_ids": [
-      "man-qasper-1911.01371:v1:p33:11371-11830"
-    ],
+    "expected_anchor_ids": ["man-qasper-1911.01371:v1:p33:11371-11830"],
     "should_abstain": false
   },
   {
@@ -2219,23 +1963,17 @@
   },
   {
     "query_id": "567dc9bad8428ea9a2658c88203a0ed0f8da0dc3",
-    "expected_anchor_ids": [
-      "man-qasper-1908.05828:v1:p42:16518-16959"
-    ],
+    "expected_anchor_ids": ["man-qasper-1908.05828:v1:p42:16518-16959"],
     "should_abstain": false
   },
   {
     "query_id": "d51dc36fbf6518226b8e45d4c817e07e8f642003",
-    "expected_anchor_ids": [
-      "man-qasper-1908.05828:v1:p23:9790-10062"
-    ],
+    "expected_anchor_ids": ["man-qasper-1908.05828:v1:p23:9790-10062"],
     "should_abstain": false
   },
   {
     "query_id": "cb77d6a74065cb05318faf57e7ceca05e126a80d",
-    "expected_anchor_ids": [
-      "man-qasper-1908.05828:v1:p11:3530-4569"
-    ],
+    "expected_anchor_ids": ["man-qasper-1908.05828:v1:p11:3530-4569"],
     "should_abstain": false
   },
   {
@@ -2256,9 +1994,7 @@
   },
   {
     "query_id": "bb2de20ee5937da7e3e6230e942bec7b6e8f61ee",
-    "expected_anchor_ids": [
-      "man-qasper-1908.05828:v1:p21:8779-9351"
-    ],
+    "expected_anchor_ids": ["man-qasper-1908.05828:v1:p21:8779-9351"],
     "should_abstain": false
   },
   {
@@ -2271,44 +2007,32 @@
   },
   {
     "query_id": "f59f1f5b528a2eec5cfb1e49c87699e0c536cc45",
-    "expected_anchor_ids": [
-      "man-qasper-1908.05828:v1:p25:10299-10655"
-    ],
+    "expected_anchor_ids": ["man-qasper-1908.05828:v1:p25:10299-10655"],
     "should_abstain": false
   },
   {
     "query_id": "9bd080bb2a089410fd7ace82e91711136116af6c",
-    "expected_anchor_ids": [
-      "man-qasper-1908.05828:v1:p42:16518-16959"
-    ],
+    "expected_anchor_ids": ["man-qasper-1908.05828:v1:p42:16518-16959"],
     "should_abstain": false
   },
   {
     "query_id": "6d1217b3d9cfb04be7fcd2238666fa02855ce9c5",
-    "expected_anchor_ids": [
-      "man-qasper-1908.05828:v1:p11:3530-4569"
-    ],
+    "expected_anchor_ids": ["man-qasper-1908.05828:v1:p11:3530-4569"],
     "should_abstain": false
   },
   {
     "query_id": "1e775cf30784e6b1c2b573294a82e145a3f959bb",
-    "expected_anchor_ids": [
-      "man-qasper-1909.13104:v1:p6:7236-8002"
-    ],
+    "expected_anchor_ids": ["man-qasper-1909.13104:v1:p6:7236-8002"],
     "should_abstain": false
   },
   {
     "query_id": "392fb87564c4f45d0d8d491a9bb217c4fce87f03",
-    "expected_anchor_ids": [
-      "man-qasper-1909.13104:v1:p26:15273-16081"
-    ],
+    "expected_anchor_ids": ["man-qasper-1909.13104:v1:p26:15273-16081"],
     "should_abstain": false
   },
   {
     "query_id": "203337c15bd1ee05763c748391d295a1f6415b9b",
-    "expected_anchor_ids": [
-      "man-qasper-1909.13104:v1:p27:16082-16683"
-    ],
+    "expected_anchor_ids": ["man-qasper-1909.13104:v1:p27:16082-16683"],
     "should_abstain": false
   },
   {
@@ -2321,9 +2045,7 @@
   },
   {
     "query_id": "21548433abd21346659505296fb0576e78287a74",
-    "expected_anchor_ids": [
-      "man-qasper-1909.13104:v1:p2:1542-2680"
-    ],
+    "expected_anchor_ids": ["man-qasper-1909.13104:v1:p2:1542-2680"],
     "should_abstain": false
   },
   {
@@ -2336,9 +2058,7 @@
   },
   {
     "query_id": "51b1142c1d23420dbf6d49446730b0e82b32137c",
-    "expected_anchor_ids": [
-      "man-qasper-1909.13104:v1:p26:15273-16081"
-    ],
+    "expected_anchor_ids": ["man-qasper-1909.13104:v1:p26:15273-16081"],
     "should_abstain": false
   },
   {
@@ -2376,16 +2096,12 @@
   },
   {
     "query_id": "899ed05c460bf2aa0aa65101cad1986d4f622652",
-    "expected_anchor_ids": [
-      "man-qasper-2002.02070:v1:p22:5875-6360"
-    ],
+    "expected_anchor_ids": ["man-qasper-2002.02070:v1:p22:5875-6360"],
     "should_abstain": false
   },
   {
     "query_id": "d53299fac8c94bd0179968eb868506124af407d1",
-    "expected_anchor_ids": [
-      "man-qasper-2002.02070:v1:p28:8152-8460"
-    ],
+    "expected_anchor_ids": ["man-qasper-2002.02070:v1:p28:8152-8460"],
     "should_abstain": false
   },
   {
@@ -2398,16 +2114,12 @@
   },
   {
     "query_id": "6bf93968110c6e3e3640360440607744007a5228",
-    "expected_anchor_ids": [
-      "man-qasper-2002.02070:v1:p14:3198-3539"
-    ],
+    "expected_anchor_ids": ["man-qasper-2002.02070:v1:p14:3198-3539"],
     "should_abstain": false
   },
   {
     "query_id": "37a79be0148e1751ffb2daabe4c8ec6680036106",
-    "expected_anchor_ids": [
-      "man-qasper-1611.03599:v1:p18:13113-14711"
-    ],
+    "expected_anchor_ids": ["man-qasper-1611.03599:v1:p18:13113-14711"],
     "should_abstain": false
   },
   {
@@ -2421,9 +2133,7 @@
   },
   {
     "query_id": "e44a6bf67ce3fde0c6608b150030e44d87eb25e3",
-    "expected_anchor_ids": [
-      "man-qasper-1611.03599:v1:p20:15651-16343"
-    ],
+    "expected_anchor_ids": ["man-qasper-1611.03599:v1:p20:15651-16343"],
     "should_abstain": false
   },
   {
@@ -2444,9 +2154,7 @@
   },
   {
     "query_id": "d3093062aebff475b4deab90815004051e802aa6",
-    "expected_anchor_ids": [
-      "man-qasper-1611.03599:v1:p26:18575-19985"
-    ],
+    "expected_anchor_ids": ["man-qasper-1611.03599:v1:p26:18575-19985"],
     "should_abstain": false
   },
   {
@@ -2467,16 +2175,12 @@
   },
   {
     "query_id": "a29c071065d26e5ee3c3bcd877e7f215c59d1d33",
-    "expected_anchor_ids": [
-      "man-qasper-1908.10084:v1:p23:10371-11068"
-    ],
+    "expected_anchor_ids": ["man-qasper-1908.10084:v1:p23:10371-11068"],
     "should_abstain": false
   },
   {
     "query_id": "7f207549c75f5c4388efc15ed28822672b845663",
-    "expected_anchor_ids": [
-      "man-qasper-1908.10084:v1:p12:6909-7301"
-    ],
+    "expected_anchor_ids": ["man-qasper-1908.10084:v1:p12:6909-7301"],
     "should_abstain": false
   },
   {
@@ -2529,9 +2233,7 @@
   },
   {
     "query_id": "955de9f7412ba98a0c91998919fa048d339b1d48",
-    "expected_anchor_ids": [
-      "man-qasper-1707.06806:v1:p23:12135-12391"
-    ],
+    "expected_anchor_ids": ["man-qasper-1707.06806:v1:p23:12135-12391"],
     "should_abstain": false
   },
   {
@@ -2552,16 +2254,12 @@
   },
   {
     "query_id": "e79a5b6b6680bd2f63e9f4adbaae1d7795d81e38",
-    "expected_anchor_ids": [
-      "man-qasper-1806.04511:v1:p26:15117-16051"
-    ],
+    "expected_anchor_ids": ["man-qasper-1806.04511:v1:p26:15117-16051"],
     "should_abstain": false
   },
   {
     "query_id": "c7486d039304ca9d50d0571236429f4f6fbcfcf7",
-    "expected_anchor_ids": [
-      "man-qasper-1806.04511:v1:p26:15117-16051"
-    ],
+    "expected_anchor_ids": ["man-qasper-1806.04511:v1:p26:15117-16051"],
     "should_abstain": false
   },
   {
@@ -2590,58 +2288,42 @@
   },
   {
     "query_id": "fbaf060004f196a286fef67593d2d76826f0304e",
-    "expected_anchor_ids": [
-      "man-qasper-1806.04511:v1:p15:9752-10398"
-    ],
+    "expected_anchor_ids": ["man-qasper-1806.04511:v1:p15:9752-10398"],
     "should_abstain": false
   },
   {
     "query_id": "7ae38f51243cb80b16a1df14872b72a1f8a2048f",
-    "expected_anchor_ids": [
-      "man-qasper-1904.04358:v1:p15:13252-13737"
-    ],
+    "expected_anchor_ids": ["man-qasper-1904.04358:v1:p15:13252-13737"],
     "should_abstain": false
   },
   {
     "query_id": "deb89bca0925657e0f91ab5daca78b9e548de2bd",
-    "expected_anchor_ids": [
-      "man-qasper-1904.04358:v1:p10:9126-10086"
-    ],
+    "expected_anchor_ids": ["man-qasper-1904.04358:v1:p10:9126-10086"],
     "should_abstain": false
   },
   {
     "query_id": "9c33b340aefbc1f15b6eb6fb3e23ee615ce5b570",
-    "expected_anchor_ids": [
-      "man-qasper-1904.04358:v1:p6:6689-7521"
-    ],
+    "expected_anchor_ids": ["man-qasper-1904.04358:v1:p6:6689-7521"],
     "should_abstain": false
   },
   {
     "query_id": "e6583c60b13b87fc37af75ffc975e7e316d4f4e0",
-    "expected_anchor_ids": [
-      "man-qasper-1904.04358:v1:p10:9126-10086"
-    ],
+    "expected_anchor_ids": ["man-qasper-1904.04358:v1:p10:9126-10086"],
     "should_abstain": false
   },
   {
     "query_id": "c7b6e6cb997de1660fd24d31759fe6bb21c7863f",
-    "expected_anchor_ids": [
-      "man-qasper-1904.04358:v1:p11:10087-10658"
-    ],
+    "expected_anchor_ids": ["man-qasper-1904.04358:v1:p11:10087-10658"],
     "should_abstain": false
   },
   {
     "query_id": "f9f59c171531c452bd2767dc332dc74cadee5120",
-    "expected_anchor_ids": [
-      "man-qasper-1904.04358:v1:p10:9126-10086"
-    ],
+    "expected_anchor_ids": ["man-qasper-1904.04358:v1:p10:9126-10086"],
     "should_abstain": false
   },
   {
     "query_id": "4ac2c3c259024d7cd8e449600b499f93332dab60",
-    "expected_anchor_ids": [
-      "man-qasper-1912.00667:v1:p47:17897-19129"
-    ],
+    "expected_anchor_ids": ["man-qasper-1912.00667:v1:p47:17897-19129"],
     "should_abstain": false
   },
   {
@@ -2654,16 +2336,12 @@
   },
   {
     "query_id": "3941401a182a3d6234894a5c8a75d48c6116c45c",
-    "expected_anchor_ids": [
-      "man-qasper-1912.00667:v1:p47:17897-19129"
-    ],
+    "expected_anchor_ids": ["man-qasper-1912.00667:v1:p47:17897-19129"],
     "should_abstain": false
   },
   {
     "query_id": "67e9e147b2cab5ba43572ce8a17fc863690172f0",
-    "expected_anchor_ids": [
-      "man-qasper-1912.00667:v1:p59:28046-29086"
-    ],
+    "expected_anchor_ids": ["man-qasper-1912.00667:v1:p59:28046-29086"],
     "should_abstain": false
   },
   {
@@ -2676,9 +2354,7 @@
   },
   {
     "query_id": "43f074bacabd0a355b4e0f91a1afd538c0a6244f",
-    "expected_anchor_ids": [
-      "man-qasper-1912.00667:v1:p24:11006-11841"
-    ],
+    "expected_anchor_ids": ["man-qasper-1912.00667:v1:p24:11006-11841"],
     "should_abstain": false
   },
   {
@@ -2694,9 +2370,7 @@
   },
   {
     "query_id": "375b281e7441547ba284068326dd834216e55c07",
-    "expected_anchor_ids": [
-      "man-qasper-1912.08904:v1:p11:5135-5810"
-    ],
+    "expected_anchor_ids": ["man-qasper-1912.08904:v1:p11:5135-5810"],
     "should_abstain": false
   },
   {
@@ -2713,9 +2387,7 @@
   },
   {
     "query_id": "6ecb69360449bb9915ac73c0a816c8ac479cbbfc",
-    "expected_anchor_ids": [
-      "man-qasper-1912.08904:v1:p3:2643-3302"
-    ],
+    "expected_anchor_ids": ["man-qasper-1912.08904:v1:p3:2643-3302"],
     "should_abstain": false
   },
   {
@@ -2758,9 +2430,7 @@
   },
   {
     "query_id": "61a9ea36ddc37c60d1a51dabcfff9445a2225725",
-    "expected_anchor_ids": [
-      "man-qasper-1703.10344:v1:p6:5624-6104"
-    ],
+    "expected_anchor_ids": ["man-qasper-1703.10344:v1:p6:5624-6104"],
     "should_abstain": false
   },
   {
@@ -2800,9 +2470,7 @@
   },
   {
     "query_id": "2916bbdb95ef31ab26527ba67961cf5ec94d6afe",
-    "expected_anchor_ids": [
-      "man-qasper-2003.13032:v1:p17:5805-6174"
-    ],
+    "expected_anchor_ids": ["man-qasper-2003.13032:v1:p17:5805-6174"],
     "should_abstain": false
   },
   {
@@ -2815,9 +2483,7 @@
   },
   {
     "query_id": "9b76f428b7c8c9fc930aa88ee585a03478bff9b3",
-    "expected_anchor_ids": [
-      "man-qasper-2003.13032:v1:p17:5805-6174"
-    ],
+    "expected_anchor_ids": ["man-qasper-2003.13032:v1:p17:5805-6174"],
     "should_abstain": false
   },
   {
@@ -2832,16 +2498,12 @@
   },
   {
     "query_id": "e35c2fa99d5c84d8cb5d83fca2b434dcd83f3851",
-    "expected_anchor_ids": [
-      "man-qasper-1910.06592:v1:p17:7086-8033"
-    ],
+    "expected_anchor_ids": ["man-qasper-1910.06592:v1:p17:7086-8033"],
     "should_abstain": false
   },
   {
     "query_id": "c00ce1e3be14610fb4e1f0614005911bb5ff0302",
-    "expected_anchor_ids": [
-      "man-qasper-1910.06592:v1:p26:9697-10544"
-    ],
+    "expected_anchor_ids": ["man-qasper-1910.06592:v1:p26:9697-10544"],
     "should_abstain": false
   },
   {
@@ -2887,23 +2549,17 @@
   },
   {
     "query_id": "483a699563efcb8804e1861b18809279f21c7610",
-    "expected_anchor_ids": [
-      "man-qasper-1910.06592:v1:p6:3085-3902"
-    ],
+    "expected_anchor_ids": ["man-qasper-1910.06592:v1:p6:3085-3902"],
     "should_abstain": false
   },
   {
     "query_id": "d3ff2986ca8cb85a9a5cec039c266df756947b43",
-    "expected_anchor_ids": [
-      "man-qasper-1910.06592:v1:p27:10545-12273"
-    ],
+    "expected_anchor_ids": ["man-qasper-1910.06592:v1:p27:10545-12273"],
     "should_abstain": false
   },
   {
     "query_id": "3e1829e96c968cbd8ad8e9ce850e3a92a76b26e4",
-    "expected_anchor_ids": [
-      "man-qasper-1910.06592:v1:p17:7086-8033"
-    ],
+    "expected_anchor_ids": ["man-qasper-1910.06592:v1:p17:7086-8033"],
     "should_abstain": false
   },
   {
@@ -2936,16 +2592,12 @@
   },
   {
     "query_id": "e8f969ffd637b82d04d3be28c51f0f3ca6b3883e",
-    "expected_anchor_ids": [
-      "man-qasper-1706.01678:v1:p29:13966-14710"
-    ],
+    "expected_anchor_ids": ["man-qasper-1706.01678:v1:p29:13966-14710"],
     "should_abstain": false
   },
   {
     "query_id": "46227b4265f1d300a5ed71bf40822829de662bc2",
-    "expected_anchor_ids": [
-      "man-qasper-1706.01678:v1:p11:5461-5959"
-    ],
+    "expected_anchor_ids": ["man-qasper-1706.01678:v1:p11:5461-5959"],
     "should_abstain": false
   },
   {
@@ -2967,30 +2619,22 @@
   },
   {
     "query_id": "8c852fc29bda014d28c3ee5b5a7e449ab9152d35",
-    "expected_anchor_ids": [
-      "man-qasper-1902.09666:v1:p23:9722-10744"
-    ],
+    "expected_anchor_ids": ["man-qasper-1902.09666:v1:p23:9722-10744"],
     "should_abstain": false
   },
   {
     "query_id": "682e26262abba473412f68cbeb5f69aa3b9968d7",
-    "expected_anchor_ids": [
-      "man-qasper-1902.09666:v1:p1:950-1704"
-    ],
+    "expected_anchor_ids": ["man-qasper-1902.09666:v1:p1:950-1704"],
     "should_abstain": false
   },
   {
     "query_id": "5daeb8d4d6f3b8543ec6309a7a35523e160437eb",
-    "expected_anchor_ids": [
-      "man-qasper-1902.09666:v1:p3:1818-1966"
-    ],
+    "expected_anchor_ids": ["man-qasper-1902.09666:v1:p3:1818-1966"],
     "should_abstain": false
   },
   {
     "query_id": "74fb77a624ea9f1821f58935a52cca3086bb0981",
-    "expected_anchor_ids": [
-      "man-qasper-1902.09666:v1:p22:6650-9721"
-    ],
+    "expected_anchor_ids": ["man-qasper-1902.09666:v1:p22:6650-9721"],
     "should_abstain": false
   },
   {
@@ -3018,16 +2662,12 @@
   },
   {
     "query_id": "521280a87c43fcdf9f577da235e7072a23f0673e",
-    "expected_anchor_ids": [
-      "man-qasper-1902.09666:v1:p22:6650-9721"
-    ],
+    "expected_anchor_ids": ["man-qasper-1902.09666:v1:p22:6650-9721"],
     "should_abstain": false
   },
   {
     "query_id": "5a8cc8f80509ea77d8213ed28c5ead501c68c725",
-    "expected_anchor_ids": [
-      "man-qasper-1902.09666:v1:p0:0-949"
-    ],
+    "expected_anchor_ids": ["man-qasper-1902.09666:v1:p0:0-949"],
     "should_abstain": false
   },
   {
@@ -3042,9 +2682,7 @@
   },
   {
     "query_id": "1b72aa2ec3ce02131e60626639f0cf2056ec23ca",
-    "expected_anchor_ids": [
-      "man-qasper-1902.09666:v1:p22:6650-9721"
-    ],
+    "expected_anchor_ids": ["man-qasper-1902.09666:v1:p22:6650-9721"],
     "should_abstain": false
   },
   {
@@ -3058,9 +2696,7 @@
   },
   {
     "query_id": "3f856097be2246bde8244add838e83a2c793bd17",
-    "expected_anchor_ids": [
-      "man-qasper-1604.00400:v1:p15:6741-8397"
-    ],
+    "expected_anchor_ids": ["man-qasper-1604.00400:v1:p15:6741-8397"],
     "should_abstain": false
   },
   {
@@ -3082,37 +2718,27 @@
   },
   {
     "query_id": "184b0082e10ce191940c1d24785b631828a9f714",
-    "expected_anchor_ids": [
-      "man-qasper-1604.00400:v1:p6:3145-4448"
-    ],
+    "expected_anchor_ids": ["man-qasper-1604.00400:v1:p6:3145-4448"],
     "should_abstain": false
   },
   {
     "query_id": "c59078efa7249acfb9043717237c96ae762c0a8c",
-    "expected_anchor_ids": [
-      "man-qasper-1905.12801:v1:p29:9705-10522"
-    ],
+    "expected_anchor_ids": ["man-qasper-1905.12801:v1:p29:9705-10522"],
     "should_abstain": false
   },
   {
     "query_id": "73bddaaf601a4f944a3182ca0f4de85a19cdc1d2",
-    "expected_anchor_ids": [
-      "man-qasper-1905.12801:v1:p5:2245-2609"
-    ],
+    "expected_anchor_ids": ["man-qasper-1905.12801:v1:p5:2245-2609"],
     "should_abstain": false
   },
   {
     "query_id": "d4e5e3f37679ff68914b55334e822ea18e60a6cf",
-    "expected_anchor_ids": [
-      "man-qasper-1905.12801:v1:p2:564-1273"
-    ],
+    "expected_anchor_ids": ["man-qasper-1905.12801:v1:p2:564-1273"],
     "should_abstain": false
   },
   {
     "query_id": "5f60defb546f35d25a094ff34781cddd4119e400",
-    "expected_anchor_ids": [
-      "man-qasper-1905.12801:v1:p30:10523-11538"
-    ],
+    "expected_anchor_ids": ["man-qasper-1905.12801:v1:p30:10523-11538"],
     "should_abstain": false
   },
   {
@@ -3132,9 +2758,7 @@
   },
   {
     "query_id": "b962cc817a4baf6c56150f0d97097f18ad6cd9ed",
-    "expected_anchor_ids": [
-      "man-qasper-1810.12196:v1:p17:12247-12958"
-    ],
+    "expected_anchor_ids": ["man-qasper-1810.12196:v1:p17:12247-12958"],
     "should_abstain": false
   },
   {
@@ -3158,23 +2782,17 @@
   },
   {
     "query_id": "2236386729105f5cf42f73cc055ce3acdea2d452",
-    "expected_anchor_ids": [
-      "man-qasper-1810.12196:v1:p21:15647-16704"
-    ],
+    "expected_anchor_ids": ["man-qasper-1810.12196:v1:p21:15647-16704"],
     "should_abstain": false
   },
   {
     "query_id": "18942ab8c365955da3fd8fc901dfb1a3b65c1be1",
-    "expected_anchor_ids": [
-      "man-qasper-1810.12196:v1:p3:3167-4168"
-    ],
+    "expected_anchor_ids": ["man-qasper-1810.12196:v1:p3:3167-4168"],
     "should_abstain": false
   },
   {
     "query_id": "7b4992e2d26577246a16ac0d1efc995ab4695d24",
-    "expected_anchor_ids": [
-      "man-qasper-1707.05236:v1:p16:9115-9740"
-    ],
+    "expected_anchor_ids": ["man-qasper-1707.05236:v1:p16:9115-9740"],
     "should_abstain": false
   },
   {
@@ -3206,16 +2824,12 @@
   },
   {
     "query_id": "cd32a38e0f33b137ab590e1677e8fb073724df7f",
-    "expected_anchor_ids": [
-      "man-qasper-1707.05236:v1:p14:7866-8581"
-    ],
+    "expected_anchor_ids": ["man-qasper-1707.05236:v1:p14:7866-8581"],
     "should_abstain": false
   },
   {
     "query_id": "2c6b50877133a499502feb79a682f4023ddab63e",
-    "expected_anchor_ids": [
-      "man-qasper-1810.04428:v1:p6:6212-6949"
-    ],
+    "expected_anchor_ids": ["man-qasper-1810.04428:v1:p6:6212-6949"],
     "should_abstain": false
   },
   {
@@ -3244,9 +2858,7 @@
   },
   {
     "query_id": "ebf0d9f9260ed61cbfd79b962df3899d05f9ebfb",
-    "expected_anchor_ids": [
-      "man-qasper-1810.04428:v1:p18:9291-9878"
-    ],
+    "expected_anchor_ids": ["man-qasper-1810.04428:v1:p18:9291-9878"],
     "should_abstain": false
   },
   {
@@ -3274,23 +2886,17 @@
   },
   {
     "query_id": "8dda1ef371933811e2a25a286529c31623cca0c6",
-    "expected_anchor_ids": [
-      "man-qasper-2004.02192:v1:p10:9614-10240"
-    ],
+    "expected_anchor_ids": ["man-qasper-2004.02192:v1:p10:9614-10240"],
     "should_abstain": false
   },
   {
     "query_id": "b3de9357c569fb1454be8f2ac5fcecaea295b967",
-    "expected_anchor_ids": [
-      "man-qasper-2004.02192:v1:p0:0-2213"
-    ],
+    "expected_anchor_ids": ["man-qasper-2004.02192:v1:p0:0-2213"],
     "should_abstain": false
   },
   {
     "query_id": "59e58c6fc63cf5b54b632462465bfbd85b1bf3dd",
-    "expected_anchor_ids": [
-      "man-qasper-2004.02192:v1:p0:0-2213"
-    ],
+    "expected_anchor_ids": ["man-qasper-2004.02192:v1:p0:0-2213"],
     "should_abstain": false
   },
   {
@@ -3305,16 +2911,12 @@
   },
   {
     "query_id": "3f0ae9b772eeddfbfd239b7e3196dc6dfa21365f",
-    "expected_anchor_ids": [
-      "man-qasper-1909.06200:v1:p22:14742-15022"
-    ],
+    "expected_anchor_ids": ["man-qasper-1909.06200:v1:p22:14742-15022"],
     "should_abstain": false
   },
   {
     "query_id": "14b8ae5656e7d4ee02237288372d9e682b24fdb8",
-    "expected_anchor_ids": [
-      "man-qasper-1909.06200:v1:p1:345-2439"
-    ],
+    "expected_anchor_ids": ["man-qasper-1909.06200:v1:p1:345-2439"],
     "should_abstain": false
   },
   {
@@ -3344,44 +2946,32 @@
   },
   {
     "query_id": "05887a8466e0a2f0df4d6a5ffc5815acd7d9066a",
-    "expected_anchor_ids": [
-      "man-qasper-1706.06894:v1:p14:9144-11020"
-    ],
+    "expected_anchor_ids": ["man-qasper-1706.06894:v1:p14:9144-11020"],
     "should_abstain": false
   },
   {
     "query_id": "c87fcc98625e82fdb494ff0f5309319620d69040",
-    "expected_anchor_ids": [
-      "man-qasper-1706.06894:v1:p16:11733-12060"
-    ],
+    "expected_anchor_ids": ["man-qasper-1706.06894:v1:p16:11733-12060"],
     "should_abstain": false
   },
   {
     "query_id": "500a8ec1c56502529d6e59ba6424331f797f31f0",
-    "expected_anchor_ids": [
-      "man-qasper-1706.06894:v1:p10:6829-7586"
-    ],
+    "expected_anchor_ids": ["man-qasper-1706.06894:v1:p10:6829-7586"],
     "should_abstain": false
   },
   {
     "query_id": "ff6c9af28f0e2bb4fb6a69f124665f8ceb966fbc",
-    "expected_anchor_ids": [
-      "man-qasper-1706.06894:v1:p7:5038-5608"
-    ],
+    "expected_anchor_ids": ["man-qasper-1706.06894:v1:p7:5038-5608"],
     "should_abstain": false
   },
   {
     "query_id": "f2155dc4aeab86bf31a838c8ff388c85440fce6e",
-    "expected_anchor_ids": [
-      "man-qasper-1908.11047:v1:p22:10633-11407"
-    ],
+    "expected_anchor_ids": ["man-qasper-1908.11047:v1:p22:10633-11407"],
     "should_abstain": false
   },
   {
     "query_id": "ed6a15f0f7fa4594e51d5bde21cc0c6c1bedbfdc",
-    "expected_anchor_ids": [
-      "man-qasper-1908.11047:v1:p25:12303-12777"
-    ],
+    "expected_anchor_ids": ["man-qasper-1908.11047:v1:p25:12303-12777"],
     "should_abstain": false
   },
   {
@@ -3402,9 +2992,7 @@
   },
   {
     "query_id": "9132d56e26844dc13b3355448d0f14b95bd2178a",
-    "expected_anchor_ids": [
-      "man-qasper-1908.11047:v1:p15:7157-7773"
-    ],
+    "expected_anchor_ids": ["man-qasper-1908.11047:v1:p15:7157-7773"],
     "should_abstain": false
   },
   {
@@ -3425,16 +3013,12 @@
   },
   {
     "query_id": "56b034c303983b2e276ed6518d6b080f7b8abe6a",
-    "expected_anchor_ids": [
-      "man-qasper-1908.09246:v1:p39:18629-18866"
-    ],
+    "expected_anchor_ids": ["man-qasper-1908.09246:v1:p39:18629-18866"],
     "should_abstain": false
   },
   {
     "query_id": "15e481e668114e4afe0c78eefb716ffe1646b494",
-    "expected_anchor_ids": [
-      "man-qasper-1908.09246:v1:p11:6490-7587"
-    ],
+    "expected_anchor_ids": ["man-qasper-1908.09246:v1:p11:6490-7587"],
     "should_abstain": false
   },
   {
@@ -3455,30 +3039,22 @@
   },
   {
     "query_id": "935d6a6187e6a0c9c0da8e53a42697f853f5c248",
-    "expected_anchor_ids": [
-      "man-qasper-1612.08205:v1:p1:784-1482"
-    ],
+    "expected_anchor_ids": ["man-qasper-1612.08205:v1:p1:784-1482"],
     "should_abstain": false
   },
   {
     "query_id": "3b77b4defc8a139992bd0b07b5cf718382cb1a5f",
-    "expected_anchor_ids": [
-      "man-qasper-1612.08205:v1:p22:11890-12310"
-    ],
+    "expected_anchor_ids": ["man-qasper-1612.08205:v1:p22:11890-12310"],
     "should_abstain": false
   },
   {
     "query_id": "01a41c0a4a7365cd37d28690735114f2ff5229f2",
-    "expected_anchor_ids": [
-      "man-qasper-1612.08205:v1:p13:7798-8019"
-    ],
+    "expected_anchor_ids": ["man-qasper-1612.08205:v1:p13:7798-8019"],
     "should_abstain": false
   },
   {
     "query_id": "6b6d498546f856ac20958f666fc3fd55811347e2",
-    "expected_anchor_ids": [
-      "man-qasper-1907.09369:v1:p18:10817-12306"
-    ],
+    "expected_anchor_ids": ["man-qasper-1907.09369:v1:p18:10817-12306"],
     "should_abstain": false
   },
   {
@@ -3502,9 +3078,7 @@
   },
   {
     "query_id": "1d9aeeaa6efa1367c22be0718f5a5635a73844bd",
-    "expected_anchor_ids": [
-      "man-qasper-1907.09369:v1:p15:8446-9040"
-    ],
+    "expected_anchor_ids": ["man-qasper-1907.09369:v1:p15:8446-9040"],
     "should_abstain": false
   },
   {
@@ -3518,16 +3092,12 @@
   },
   {
     "query_id": "c598028815066089cc1e131b96d6966d2610467a",
-    "expected_anchor_ids": [
-      "man-qasper-1911.07555:v1:p16:7083-7586"
-    ],
+    "expected_anchor_ids": ["man-qasper-1911.07555:v1:p16:7083-7586"],
     "should_abstain": false
   },
   {
     "query_id": "ca4daafdc23f4e23d933ebabe682e1fe0d4b95ed",
-    "expected_anchor_ids": [
-      "man-qasper-1911.07555:v1:p16:7083-7586"
-    ],
+    "expected_anchor_ids": ["man-qasper-1911.07555:v1:p16:7083-7586"],
     "should_abstain": false
   },
   {
@@ -3540,9 +3110,7 @@
   },
   {
     "query_id": "92dfacbbfa732ecea006e251be415a6f89fb4ec6",
-    "expected_anchor_ids": [
-      "man-qasper-1911.07555:v1:p3:1017-1463"
-    ],
+    "expected_anchor_ids": ["man-qasper-1911.07555:v1:p3:1017-1463"],
     "should_abstain": false
   },
   {
@@ -3557,9 +3125,7 @@
   },
   {
     "query_id": "307e8ab37b67202fe22aedd9a98d9d06aaa169c5",
-    "expected_anchor_ids": [
-      "man-qasper-1911.07555:v1:p20:9008-9272"
-    ],
+    "expected_anchor_ids": ["man-qasper-1911.07555:v1:p20:9008-9272"],
     "should_abstain": false
   },
   {
@@ -3569,9 +3135,7 @@
   },
   {
     "query_id": "e5c8e9e54e77960c8c26e8e238168a603fcdfcc6",
-    "expected_anchor_ids": [
-      "man-qasper-1911.07555:v1:p20:9008-9272"
-    ],
+    "expected_anchor_ids": ["man-qasper-1911.07555:v1:p20:9008-9272"],
     "should_abstain": false
   },
   {
@@ -3585,9 +3149,7 @@
   },
   {
     "query_id": "6becff2967fe7c5256fe0b00231765be5b9db9f1",
-    "expected_anchor_ids": [
-      "man-qasper-1503.00841:v1:p5:2623-3193"
-    ],
+    "expected_anchor_ids": ["man-qasper-1503.00841:v1:p5:2623-3193"],
     "should_abstain": false
   },
   {
@@ -3612,9 +3174,7 @@
   },
   {
     "query_id": "7793805982354947ea9fc742411bec314a6998f6",
-    "expected_anchor_ids": [
-      "man-qasper-1804.11346:v1:p15:8491-9113"
-    ],
+    "expected_anchor_ids": ["man-qasper-1804.11346:v1:p15:8491-9113"],
     "should_abstain": false
   },
   {
@@ -3624,9 +3184,7 @@
   },
   {
     "query_id": "72ed5fed07ace5e3ffe9de6c313625705bc8f0c7",
-    "expected_anchor_ids": [
-      "man-qasper-1804.11346:v1:p12:6701-7344"
-    ],
+    "expected_anchor_ids": ["man-qasper-1804.11346:v1:p12:6701-7344"],
     "should_abstain": false
   },
   {
@@ -3646,23 +3204,17 @@
   },
   {
     "query_id": "932b39fd6c47c6a880621a62e6a978491d881d60",
-    "expected_anchor_ids": [
-      "man-qasper-1611.08661:v1:p52:15135-15447"
-    ],
+    "expected_anchor_ids": ["man-qasper-1611.08661:v1:p52:15135-15447"],
     "should_abstain": false
   },
   {
     "query_id": "b36f867fcda5ad62c46d23513369337352aa01d2",
-    "expected_anchor_ids": [
-      "man-qasper-1611.08661:v1:p46:12704-12996"
-    ],
+    "expected_anchor_ids": ["man-qasper-1611.08661:v1:p46:12704-12996"],
     "should_abstain": false
   },
   {
     "query_id": "c6a0b9b5dabcefda0233320dd1548518a0ae758e",
-    "expected_anchor_ids": [
-      "man-qasper-1910.07601:v1:p30:19053-19903"
-    ],
+    "expected_anchor_ids": ["man-qasper-1910.07601:v1:p30:19053-19903"],
     "should_abstain": false
   },
   {
@@ -3689,9 +3241,7 @@
   },
   {
     "query_id": "f56d07f73b31a9c72ea737b40103d7004ef6a079",
-    "expected_anchor_ids": [
-      "man-qasper-1909.00175:v1:p22:8615-9107"
-    ],
+    "expected_anchor_ids": ["man-qasper-1909.00175:v1:p22:8615-9107"],
     "should_abstain": false
   },
   {
@@ -3715,16 +3265,12 @@
   },
   {
     "query_id": "92294820ac0d9421f086139e816354970f066d8a",
-    "expected_anchor_ids": [
-      "man-qasper-1910.06036:v1:p40:16199-17050"
-    ],
+    "expected_anchor_ids": ["man-qasper-1910.06036:v1:p40:16199-17050"],
     "should_abstain": false
   },
   {
     "query_id": "477d9d3376af4d938bb01280fe48d9ae7c9cf7f7",
-    "expected_anchor_ids": [
-      "man-qasper-1910.06036:v1:p28:13978-14226"
-    ],
+    "expected_anchor_ids": ["man-qasper-1910.06036:v1:p28:13978-14226"],
     "should_abstain": false
   },
   {
@@ -3737,30 +3283,22 @@
   },
   {
     "query_id": "ff338921e34c15baf1eae0074938bf79ee65fdd2",
-    "expected_anchor_ids": [
-      "man-qasper-2002.01984:v1:p58:22632-23297"
-    ],
+    "expected_anchor_ids": ["man-qasper-2002.01984:v1:p58:22632-23297"],
     "should_abstain": false
   },
   {
     "query_id": "e807d347742b2799bc347c0eff19b4c270449fee",
-    "expected_anchor_ids": [
-      "man-qasper-2002.01984:v1:p2:1582-2357"
-    ],
+    "expected_anchor_ids": ["man-qasper-2002.01984:v1:p2:1582-2357"],
     "should_abstain": false
   },
   {
     "query_id": "31b92c03d5b9be96abcc1d588d10651703aff716",
-    "expected_anchor_ids": [
-      "man-qasper-2002.01984:v1:p59:23298-23863"
-    ],
+    "expected_anchor_ids": ["man-qasper-2002.01984:v1:p59:23298-23863"],
     "should_abstain": false
   },
   {
     "query_id": "9ec1f88ceec84a10dc070ba70e90a792fba8ce71",
-    "expected_anchor_ids": [
-      "man-qasper-2002.01984:v1:p3:2358-3567"
-    ],
+    "expected_anchor_ids": ["man-qasper-2002.01984:v1:p3:2358-3567"],
     "should_abstain": false
   },
   {
@@ -3782,16 +3320,12 @@
   },
   {
     "query_id": "6c91d44d5334a4ac80100eead4e105d34e99a284",
-    "expected_anchor_ids": [
-      "man-qasper-1909.00326:v1:p25:11036-11537"
-    ],
+    "expected_anchor_ids": ["man-qasper-1909.00326:v1:p25:11036-11537"],
     "should_abstain": false
   },
   {
     "query_id": "b3d01ac226ee979e188a4141877a6d2a5482de98",
-    "expected_anchor_ids": [
-      "man-qasper-1910.14599:v1:p2:1025-1612"
-    ],
+    "expected_anchor_ids": ["man-qasper-1910.14599:v1:p2:1025-1612"],
     "should_abstain": false
   },
   {
@@ -3805,16 +3339,12 @@
   },
   {
     "query_id": "ee2c9bc24d70daa0c87e38e0558e09ab97feb4f2",
-    "expected_anchor_ids": [
-      "man-qasper-1910.14599:v1:p8:4501-5100"
-    ],
+    "expected_anchor_ids": ["man-qasper-1910.14599:v1:p8:4501-5100"],
     "should_abstain": false
   },
   {
     "query_id": "b249b60a8c94d0e40d65f1ffdfcac527dab57516",
-    "expected_anchor_ids": [
-      "man-qasper-1906.00790:v1:p26:13887-14377"
-    ],
+    "expected_anchor_ids": ["man-qasper-1906.00790:v1:p26:13887-14377"],
     "should_abstain": false
   },
   {
@@ -3827,16 +3357,12 @@
   },
   {
     "query_id": "4aa9b60c0ccd379c6fb089c84a6c7b872ee9ec4f",
-    "expected_anchor_ids": [
-      "man-qasper-1906.00790:v1:p8:4962-5398"
-    ],
+    "expected_anchor_ids": ["man-qasper-1906.00790:v1:p8:4962-5398"],
     "should_abstain": false
   },
   {
     "query_id": "60ce4868af45753c9e124e64e518c32376f12694",
-    "expected_anchor_ids": [
-      "man-qasper-1906.00790:v1:p26:13887-14377"
-    ],
+    "expected_anchor_ids": ["man-qasper-1906.00790:v1:p26:13887-14377"],
     "should_abstain": false
   },
   {
@@ -3865,9 +3391,7 @@
   },
   {
     "query_id": "dd53baf26dad3d74872f2d8956c9119a27269bd5",
-    "expected_anchor_ids": [
-      "man-qasper-1903.03530:v1:p38:18250-18885"
-    ],
+    "expected_anchor_ids": ["man-qasper-1903.03530:v1:p38:18250-18885"],
     "should_abstain": false
   },
   {
@@ -3944,9 +3468,7 @@
   },
   {
     "query_id": "955cbea7e5ead36fb89cd6229a97ccb3febcf8bc",
-    "expected_anchor_ids": [
-      "man-qasper-1806.05513:v1:p29:15088-15806"
-    ],
+    "expected_anchor_ids": ["man-qasper-1806.05513:v1:p29:15088-15806"],
     "should_abstain": false
   },
   {
@@ -3959,16 +3481,12 @@
   },
   {
     "query_id": "15cdd9ea4bae8891c1652da2ed34c87bbbd0edb8",
-    "expected_anchor_ids": [
-      "man-qasper-1806.05513:v1:p4:4044-4537"
-    ],
+    "expected_anchor_ids": ["man-qasper-1806.05513:v1:p4:4044-4537"],
     "should_abstain": false
   },
   {
     "query_id": "ab0fd94dfc291cf3e54e9b7a7f78b852ddc1a797",
-    "expected_anchor_ids": [
-      "man-qasper-1903.09722:v1:p19:11063-11693"
-    ],
+    "expected_anchor_ids": ["man-qasper-1903.09722:v1:p19:11063-11693"],
     "should_abstain": false
   },
   {
@@ -3983,16 +3501,12 @@
   },
   {
     "query_id": "4fa6fbb9df1a4c32583d4ef70d2b29ece4b3d802",
-    "expected_anchor_ids": [
-      "man-qasper-1903.09722:v1:p19:11063-11693"
-    ],
+    "expected_anchor_ids": ["man-qasper-1903.09722:v1:p19:11063-11693"],
     "should_abstain": false
   },
   {
     "query_id": "4d47bef19afd70c10bbceafd1846516546641a2f",
-    "expected_anchor_ids": [
-      "man-qasper-1903.09722:v1:p11:5776-7401"
-    ],
+    "expected_anchor_ids": ["man-qasper-1903.09722:v1:p11:5776-7401"],
     "should_abstain": false
   },
   {
@@ -4014,16 +3528,12 @@
   },
   {
     "query_id": "ee7e9a948ee6888aa5830b1a3d0d148ff656d864",
-    "expected_anchor_ids": [
-      "man-qasper-1806.11432:v1:p7:4173-5151"
-    ],
+    "expected_anchor_ids": ["man-qasper-1806.11432:v1:p7:4173-5151"],
     "should_abstain": false
   },
   {
     "query_id": "5fda8539a97828e188ba26aad5cda1b9dd642bc8",
-    "expected_anchor_ids": [
-      "man-qasper-1910.14537:v1:p44:17452-17833"
-    ],
+    "expected_anchor_ids": ["man-qasper-1910.14537:v1:p44:17452-17833"],
     "should_abstain": false
   },
   {
@@ -4036,16 +3546,12 @@
   },
   {
     "query_id": "186b7978ee33b563a37139adff1da7d51a60f581",
-    "expected_anchor_ids": [
-      "man-qasper-1910.14537:v1:p5:2914-3561"
-    ],
+    "expected_anchor_ids": ["man-qasper-1910.14537:v1:p5:2914-3561"],
     "should_abstain": false
   },
   {
     "query_id": "fabcd71644bb63559d34b38d78f6ef87c256d475",
-    "expected_anchor_ids": [
-      "man-qasper-1910.14537:v1:p43:17014-17451"
-    ],
+    "expected_anchor_ids": ["man-qasper-1910.14537:v1:p43:17014-17451"],
     "should_abstain": false
   },
   {
@@ -4091,37 +3597,27 @@
   },
   {
     "query_id": "4907096cf16d506937e592c50ae63b642da49052",
-    "expected_anchor_ids": [
-      "man-qasper-1808.10245:v1:p2:745-1202"
-    ],
+    "expected_anchor_ids": ["man-qasper-1808.10245:v1:p2:745-1202"],
     "should_abstain": false
   },
   {
     "query_id": "8748e8f64af57560d124c7b518b853bf2711c13e",
-    "expected_anchor_ids": [
-      "man-qasper-1910.12574:v1:p17:15776-17036"
-    ],
+    "expected_anchor_ids": ["man-qasper-1910.12574:v1:p17:15776-17036"],
     "should_abstain": false
   },
   {
     "query_id": "893ec40b678a72760b6802f6abf73b8f487ae639",
-    "expected_anchor_ids": [
-      "man-qasper-1910.12574:v1:p24:23310-25538"
-    ],
+    "expected_anchor_ids": ["man-qasper-1910.12574:v1:p24:23310-25538"],
     "should_abstain": false
   },
   {
     "query_id": "c81f215d457bdb913a5bade2b4283f19c4ee826c",
-    "expected_anchor_ids": [
-      "man-qasper-1910.12574:v1:p17:15776-17036"
-    ],
+    "expected_anchor_ids": ["man-qasper-1910.12574:v1:p17:15776-17036"],
     "should_abstain": false
   },
   {
     "query_id": "e101e38efaa4b931f7dd75757caacdc945bb32b4",
-    "expected_anchor_ids": [
-      "man-qasper-1910.12574:v1:p21:19197-21248"
-    ],
+    "expected_anchor_ids": ["man-qasper-1910.12574:v1:p21:19197-21248"],
     "should_abstain": false
   },
   {
@@ -4145,37 +3641,27 @@
   },
   {
     "query_id": "96a4091f681872e6d98d0efee777d9e820cb8dae",
-    "expected_anchor_ids": [
-      "man-qasper-1910.12574:v1:p24:23310-25538"
-    ],
+    "expected_anchor_ids": ["man-qasper-1910.12574:v1:p24:23310-25538"],
     "should_abstain": false
   },
   {
     "query_id": "81a35b9572c9d574a30cc2164f47750716157fc8",
-    "expected_anchor_ids": [
-      "man-qasper-1910.12574:v1:p21:19197-21248"
-    ],
+    "expected_anchor_ids": ["man-qasper-1910.12574:v1:p21:19197-21248"],
     "should_abstain": false
   },
   {
     "query_id": "f4496316ddd35ee2f0ccc6475d73a66abf87b611",
-    "expected_anchor_ids": [
-      "man-qasper-1702.03342:v1:p39:18765-19222"
-    ],
+    "expected_anchor_ids": ["man-qasper-1702.03342:v1:p39:18765-19222"],
     "should_abstain": false
   },
   {
     "query_id": "e8a32460fba149003566969f92ab5dd94a8754a4",
-    "expected_anchor_ids": [
-      "man-qasper-1702.03342:v1:p8:4383-5247"
-    ],
+    "expected_anchor_ids": ["man-qasper-1702.03342:v1:p8:4383-5247"],
     "should_abstain": false
   },
   {
     "query_id": "2a6003a74d051d0ebbe62e8883533a5f5e55078b",
-    "expected_anchor_ids": [
-      "man-qasper-1702.03342:v1:p49:22683-23454"
-    ],
+    "expected_anchor_ids": ["man-qasper-1702.03342:v1:p49:22683-23454"],
     "should_abstain": false
   },
   {
@@ -4196,9 +3682,7 @@
   },
   {
     "query_id": "f7ed3b9ed469ed34f46acde86b8a066c52ecf430",
-    "expected_anchor_ids": [
-      "man-qasper-1805.03710:v1:p12:3294-3677"
-    ],
+    "expected_anchor_ids": ["man-qasper-1805.03710:v1:p12:3294-3677"],
     "should_abstain": false
   },
   {
@@ -4211,23 +3695,17 @@
   },
   {
     "query_id": "17a1eff7993c47c54eddc7344e7454fbe64191cd",
-    "expected_anchor_ids": [
-      "man-qasper-1807.07279:v1:p25:28185-29073"
-    ],
+    "expected_anchor_ids": ["man-qasper-1807.07279:v1:p25:28185-29073"],
     "should_abstain": false
   },
   {
     "query_id": "a5e5cda1f6195ab1336855f1e39a609d61326d62",
-    "expected_anchor_ids": [
-      "man-qasper-1807.07279:v1:p4:3824-5996"
-    ],
+    "expected_anchor_ids": ["man-qasper-1807.07279:v1:p4:3824-5996"],
     "should_abstain": false
   },
   {
     "query_id": "32d99dcd8d46e2cda04a9a9fa0e6693d2349a7a9",
-    "expected_anchor_ids": [
-      "man-qasper-1807.07279:v1:p4:3824-5996"
-    ],
+    "expected_anchor_ids": ["man-qasper-1807.07279:v1:p4:3824-5996"],
     "should_abstain": false
   },
   {
@@ -4261,16 +3739,12 @@
   },
   {
     "query_id": "fe2666ace293b4bfac3182db6d0c6f03ea799277",
-    "expected_anchor_ids": [
-      "man-qasper-1906.07662:v1:p41:20456-21748"
-    ],
+    "expected_anchor_ids": ["man-qasper-1906.07662:v1:p41:20456-21748"],
     "should_abstain": false
   },
   {
     "query_id": "70a1b0f9f26f1b82c14783f1b76dfb5400444aa4",
-    "expected_anchor_ids": [
-      "man-qasper-1906.07662:v1:p3:2534-3186"
-    ],
+    "expected_anchor_ids": ["man-qasper-1906.07662:v1:p3:2534-3186"],
     "should_abstain": false
   },
   {
@@ -4329,9 +3803,7 @@
   },
   {
     "query_id": "a3bb9a936f61bafb509fa12ac0a61f91abcc5106",
-    "expected_anchor_ids": [
-      "man-qasper-1908.05441:v1:p16:11986-12607"
-    ],
+    "expected_anchor_ids": ["man-qasper-1908.05441:v1:p16:11986-12607"],
     "should_abstain": false
   },
   {
@@ -4344,23 +3816,17 @@
   },
   {
     "query_id": "3321d8d0e190d25958e5bfe0f3438b5c2ba80fd1",
-    "expected_anchor_ids": [
-      "man-qasper-1908.05441:v1:p6:5469-5841"
-    ],
+    "expected_anchor_ids": ["man-qasper-1908.05441:v1:p6:5469-5841"],
     "should_abstain": false
   },
   {
     "query_id": "bb3267c3f0a12d8014d51105de5d81686afe5f1b",
-    "expected_anchor_ids": [
-      "man-qasper-1811.08603:v1:p52:19708-20593"
-    ],
+    "expected_anchor_ids": ["man-qasper-1811.08603:v1:p52:19708-20593"],
     "should_abstain": false
   },
   {
     "query_id": "114934e1a1e818630ff33ac5c4cd4be6c6f75bb2",
-    "expected_anchor_ids": [
-      "man-qasper-1811.08603:v1:p8:4652-5243"
-    ],
+    "expected_anchor_ids": ["man-qasper-1811.08603:v1:p8:4652-5243"],
     "should_abstain": false
   },
   {
@@ -4382,9 +3848,7 @@
   },
   {
     "query_id": "5aa12b4063d6182a71870c98e4e1815ff3dc8a72",
-    "expected_anchor_ids": [
-      "man-qasper-1909.03135:v1:p60:15131-15800"
-    ],
+    "expected_anchor_ids": ["man-qasper-1909.03135:v1:p60:15131-15800"],
     "should_abstain": false
   },
   {
@@ -4398,30 +3862,22 @@
   },
   {
     "query_id": "220d11a03897d85af91ec88a9b502815c7d2b6f3",
-    "expected_anchor_ids": [
-      "man-qasper-1909.03135:v1:p1:227-893"
-    ],
+    "expected_anchor_ids": ["man-qasper-1909.03135:v1:p1:227-893"],
     "should_abstain": false
   },
   {
     "query_id": "d509081673f5667060400eb325a8050fa5db7cc8",
-    "expected_anchor_ids": [
-      "man-qasper-1909.03135:v1:p10:3785-4393"
-    ],
+    "expected_anchor_ids": ["man-qasper-1909.03135:v1:p10:3785-4393"],
     "should_abstain": false
   },
   {
     "query_id": "c2e475adeddcdc4d637ef0d4f5065b6a9b299827",
-    "expected_anchor_ids": [
-      "man-qasper-1804.07789:v1:p31:18809-19466"
-    ],
+    "expected_anchor_ids": ["man-qasper-1804.07789:v1:p31:18809-19466"],
     "should_abstain": false
   },
   {
     "query_id": "cb6a8c642575d3577d1840ca2f4cd2cc2c3397c5",
-    "expected_anchor_ids": [
-      "man-qasper-1804.07789:v1:p29:17945-18761"
-    ],
+    "expected_anchor_ids": ["man-qasper-1804.07789:v1:p29:17945-18761"],
     "should_abstain": false
   },
   {
@@ -4468,9 +3924,7 @@
   },
   {
     "query_id": "bc01853512eb3c11528e33003ceb233d7c1d7038",
-    "expected_anchor_ids": [
-      "man-qasper-1905.11268:v1:p1:520-1039"
-    ],
+    "expected_anchor_ids": ["man-qasper-1905.11268:v1:p1:520-1039"],
     "should_abstain": false
   },
   {
@@ -4490,9 +3944,7 @@
   },
   {
     "query_id": "6bf5620f295b5243230bc97b340fae6e92304595",
-    "expected_anchor_ids": [
-      "man-qasper-1603.01514:v1:p30:10671-11077"
-    ],
+    "expected_anchor_ids": ["man-qasper-1603.01514:v1:p30:10671-11077"],
     "should_abstain": false
   },
   {
@@ -4505,65 +3957,47 @@
   },
   {
     "query_id": "747b847d687f703cc20a87877c5b138f26ff137d",
-    "expected_anchor_ids": [
-      "man-qasper-1603.01514:v1:p33:12639-14329"
-    ],
+    "expected_anchor_ids": ["man-qasper-1603.01514:v1:p33:12639-14329"],
     "should_abstain": false
   },
   {
     "query_id": "111afb77cfbf4c98e0458606378fa63a0e965e36",
-    "expected_anchor_ids": [
-      "man-qasper-1603.01514:v1:p50:22110-23460"
-    ],
+    "expected_anchor_ids": ["man-qasper-1603.01514:v1:p50:22110-23460"],
     "should_abstain": false
   },
   {
     "query_id": "6568a31241167f618ef5ede939053feaa2fb0d7e",
-    "expected_anchor_ids": [
-      "man-qasper-1603.01514:v1:p14:4467-5220"
-    ],
+    "expected_anchor_ids": ["man-qasper-1603.01514:v1:p14:4467-5220"],
     "should_abstain": false
   },
   {
     "query_id": "50cc6c5f2dcf5fb87b56007f6a825fa7c90b64ed",
-    "expected_anchor_ids": [
-      "man-qasper-1603.01514:v1:p10:2556-2828"
-    ],
+    "expected_anchor_ids": ["man-qasper-1603.01514:v1:p10:2556-2828"],
     "should_abstain": false
   },
   {
     "query_id": "0fc2b5bc2ead08a6fe0280fb3a47477c6df1587c",
-    "expected_anchor_ids": [
-      "man-qasper-1603.01514:v1:p35:14617-15357"
-    ],
+    "expected_anchor_ids": ["man-qasper-1603.01514:v1:p35:14617-15357"],
     "should_abstain": false
   },
   {
     "query_id": "4dc268e3d482e504ca80d2ab514e68fd9b1c3af1",
-    "expected_anchor_ids": [
-      "man-qasper-1908.04042:v1:p9:3989-4516"
-    ],
+    "expected_anchor_ids": ["man-qasper-1908.04042:v1:p9:3989-4516"],
     "should_abstain": false
   },
   {
     "query_id": "ab54cd2dc83141bad3cb3628b3f0feee9169a556",
-    "expected_anchor_ids": [
-      "man-qasper-1908.04042:v1:p34:15908-16956"
-    ],
+    "expected_anchor_ids": ["man-qasper-1908.04042:v1:p34:15908-16956"],
     "should_abstain": false
   },
   {
     "query_id": "249c805ee6f2ebe4dbc972126b3d82fb09fa3556",
-    "expected_anchor_ids": [
-      "man-qasper-1908.04042:v1:p27:12953-13370"
-    ],
+    "expected_anchor_ids": ["man-qasper-1908.04042:v1:p27:12953-13370"],
     "should_abstain": false
   },
   {
     "query_id": "b4f881331b975e6e4cab1868267211ed729d782d",
-    "expected_anchor_ids": [
-      "man-qasper-1908.04042:v1:p12:5215-6068"
-    ],
+    "expected_anchor_ids": ["man-qasper-1908.04042:v1:p12:5215-6068"],
     "should_abstain": false
   },
   {
@@ -4577,16 +4011,12 @@
   },
   {
     "query_id": "29c014baf99fb9f40b5171aab3e2c7f12a748f79",
-    "expected_anchor_ids": [
-      "man-qasper-1908.04042:v1:p5:2528-3319"
-    ],
+    "expected_anchor_ids": ["man-qasper-1908.04042:v1:p5:2528-3319"],
     "should_abstain": false
   },
   {
     "query_id": "09c86ef78e567033b725fc56b85c5d2602c1a7c3",
-    "expected_anchor_ids": [
-      "man-qasper-1610.00956:v1:p67:24939-25101"
-    ],
+    "expected_anchor_ids": ["man-qasper-1610.00956:v1:p67:24939-25101"],
     "should_abstain": false
   },
   {
@@ -4599,30 +4029,22 @@
   },
   {
     "query_id": "e5bc73974c79d96eee2b688e578a9de1d0eb38fd",
-    "expected_anchor_ids": [
-      "man-qasper-1610.00956:v1:p54:20842-21806"
-    ],
+    "expected_anchor_ids": ["man-qasper-1610.00956:v1:p54:20842-21806"],
     "should_abstain": false
   },
   {
     "query_id": "2cd37743bcc7ea3bd405ce6d91e79e5339d7642e",
-    "expected_anchor_ids": [
-      "man-qasper-1601.02403:v1:p62:31626-32770"
-    ],
+    "expected_anchor_ids": ["man-qasper-1601.02403:v1:p62:31626-32770"],
     "should_abstain": false
   },
   {
     "query_id": "eac9dae3492e17bc49c842fb566f464ff18c049b",
-    "expected_anchor_ids": [
-      "man-qasper-1601.02403:v1:p87:47495-48212"
-    ],
+    "expected_anchor_ids": ["man-qasper-1601.02403:v1:p87:47495-48212"],
     "should_abstain": false
   },
   {
     "query_id": "7697baf8d8d582c1f664a614f6332121061f87db",
-    "expected_anchor_ids": [
-      "man-qasper-1601.02403:v1:p154:81707-81890"
-    ],
+    "expected_anchor_ids": ["man-qasper-1601.02403:v1:p154:81707-81890"],
     "should_abstain": false
   },
   {
@@ -4640,9 +4062,7 @@
   },
   {
     "query_id": "d6401cece55a14d2a35ba797a0878dfe2deabedc",
-    "expected_anchor_ids": [
-      "man-qasper-1601.02403:v1:p62:31626-32770"
-    ],
+    "expected_anchor_ids": ["man-qasper-1601.02403:v1:p62:31626-32770"],
     "should_abstain": false
   },
   {
@@ -4652,9 +4072,7 @@
   },
   {
     "query_id": "fde700d5134a9ae8f7579bea1f1b75f34d7c1c4c",
-    "expected_anchor_ids": [
-      "man-qasper-1912.03627:v1:p4:3115-3650"
-    ],
+    "expected_anchor_ids": ["man-qasper-1912.03627:v1:p4:3115-3650"],
     "should_abstain": false
   },
   {
@@ -4680,16 +4098,12 @@
   },
   {
     "query_id": "30af1926559079f59b0df055da76a3a34df8336f",
-    "expected_anchor_ids": [
-      "man-qasper-1912.03627:v1:p4:3115-3650"
-    ],
+    "expected_anchor_ids": ["man-qasper-1912.03627:v1:p4:3115-3650"],
     "should_abstain": false
   },
   {
     "query_id": "ceb767e33fde4b927e730f893db5ece947ffb0d8",
-    "expected_anchor_ids": [
-      "man-qasper-1810.12085:v1:p12:9331-10202"
-    ],
+    "expected_anchor_ids": ["man-qasper-1810.12085:v1:p12:9331-10202"],
     "should_abstain": false
   },
   {
@@ -4703,9 +4117,7 @@
   },
   {
     "query_id": "c571deefe93f0a41b60f9886db119947648e967c",
-    "expected_anchor_ids": [
-      "man-qasper-1810.12085:v1:p5:4863-5512"
-    ],
+    "expected_anchor_ids": ["man-qasper-1810.12085:v1:p5:4863-5512"],
     "should_abstain": false
   },
   {
@@ -4719,16 +4131,12 @@
   },
   {
     "query_id": "e54257585cc75564341eb02bdc63ff8111992f82",
-    "expected_anchor_ids": [
-      "man-qasper-1610.07809:v1:p5:3386-3561"
-    ],
+    "expected_anchor_ids": ["man-qasper-1610.07809:v1:p5:3386-3561"],
     "should_abstain": false
   },
   {
     "query_id": "2a3e36c220e7b47c1b652511a4fdd7238a74a68f",
-    "expected_anchor_ids": [
-      "man-qasper-1610.07809:v1:p3:1934-2696"
-    ],
+    "expected_anchor_ids": ["man-qasper-1610.07809:v1:p3:1934-2696"],
     "should_abstain": false
   },
   {
@@ -4741,16 +4149,12 @@
   },
   {
     "query_id": "46c9e5f335b2927db995a55a18b7c7621fd3d051",
-    "expected_anchor_ids": [
-      "man-qasper-2003.03044:v1:p5:3371-3750"
-    ],
+    "expected_anchor_ids": ["man-qasper-2003.03044:v1:p5:3371-3750"],
     "should_abstain": false
   },
   {
     "query_id": "ce0e2a8675055a5468c4c54dbb099cfd743df8a7",
-    "expected_anchor_ids": [
-      "man-qasper-2003.03044:v1:p8:4584-4874"
-    ],
+    "expected_anchor_ids": ["man-qasper-2003.03044:v1:p8:4584-4874"],
     "should_abstain": false
   },
   {
@@ -4773,9 +4177,7 @@
   },
   {
     "query_id": "1beb4a590fa6127a138f4ed1dd13d5d51cc96809",
-    "expected_anchor_ids": [
-      "man-qasper-1610.08815:v1:p28:18070-18800"
-    ],
+    "expected_anchor_ids": ["man-qasper-1610.08815:v1:p28:18070-18800"],
     "should_abstain": false
   },
   {
@@ -4794,9 +4196,7 @@
   },
   {
     "query_id": "f8c1b17d265a61502347c9a937269b38fc3fcab1",
-    "expected_anchor_ids": [
-      "man-qasper-1909.00015:v1:p46:12804-13225"
-    ],
+    "expected_anchor_ids": ["man-qasper-1909.00015:v1:p46:12804-13225"],
     "should_abstain": false
   },
   {
@@ -4810,9 +4210,7 @@
   },
   {
     "query_id": "81d193672090295e687bc4f4ac1b7a9c76ea35df",
-    "expected_anchor_ids": [
-      "man-qasper-2001.01269:v1:p9:4134-4537"
-    ],
+    "expected_anchor_ids": ["man-qasper-2001.01269:v1:p9:4134-4537"],
     "should_abstain": false
   },
   {
@@ -4825,9 +4223,7 @@
   },
   {
     "query_id": "2a564b092916f2fabbfe893cf13de169945ef2e1",
-    "expected_anchor_ids": [
-      "man-qasper-2001.01269:v1:p31:14637-15263"
-    ],
+    "expected_anchor_ids": ["man-qasper-2001.01269:v1:p31:14637-15263"],
     "should_abstain": false
   },
   {
@@ -4848,16 +4244,12 @@
   },
   {
     "query_id": "3355918bbdccac644afe441f085d0ffbbad565d7",
-    "expected_anchor_ids": [
-      "man-qasper-2001.01269:v1:p23:10313-11763"
-    ],
+    "expected_anchor_ids": ["man-qasper-2001.01269:v1:p23:10313-11763"],
     "should_abstain": false
   },
   {
     "query_id": "e48e750743aef36529fbea4328b8253dbe928b4d",
-    "expected_anchor_ids": [
-      "man-qasper-1708.06185:v1:p21:11358-11506"
-    ],
+    "expected_anchor_ids": ["man-qasper-1708.06185:v1:p21:11358-11506"],
     "should_abstain": false
   },
   {
@@ -4873,16 +4265,12 @@
   },
   {
     "query_id": "8756b7b9ff5e87e4efdf6c2f73a0512f05b5ae3f",
-    "expected_anchor_ids": [
-      "man-qasper-1708.06185:v1:p10:4234-4907"
-    ],
+    "expected_anchor_ids": ["man-qasper-1708.06185:v1:p10:4234-4907"],
     "should_abstain": false
   },
   {
     "query_id": "cc608df2884e1e82679f663ed9d9d67a4b6c03f3",
-    "expected_anchor_ids": [
-      "man-qasper-1705.01214:v1:p243:73000-73981"
-    ],
+    "expected_anchor_ids": ["man-qasper-1705.01214:v1:p243:73000-73981"],
     "should_abstain": false
   },
   {
@@ -4939,16 +4327,12 @@
   },
   {
     "query_id": "e2b0cd30cf56a4b13f96426489367024310c3a05",
-    "expected_anchor_ids": [
-      "man-qasper-2001.07786:v1:p6:3799-4106"
-    ],
+    "expected_anchor_ids": ["man-qasper-2001.07786:v1:p6:3799-4106"],
     "should_abstain": false
   },
   {
     "query_id": "e831041d50f3922265330fcbee5a980d0e2586dd",
-    "expected_anchor_ids": [
-      "man-qasper-1912.00903:v1:p17:9531-10134"
-    ],
+    "expected_anchor_ids": ["man-qasper-1912.00903:v1:p17:9531-10134"],
     "should_abstain": false
   },
   {
@@ -4997,23 +4381,17 @@
   },
   {
     "query_id": "b6f7fadaa1bb828530c2d6780289f12740229d84",
-    "expected_anchor_ids": [
-      "man-qasper-1903.11437:v1:p4:2683-3589"
-    ],
+    "expected_anchor_ids": ["man-qasper-1903.11437:v1:p4:2683-3589"],
     "should_abstain": false
   },
   {
     "query_id": "7b9ca0e67e394f1674f0bcf1c53dfc2d474f8613",
-    "expected_anchor_ids": [
-      "man-qasper-1903.11437:v1:p4:2683-3589"
-    ],
+    "expected_anchor_ids": ["man-qasper-1903.11437:v1:p4:2683-3589"],
     "should_abstain": false
   },
   {
     "query_id": "4e1a67f8dc68b55a5ce18e6cd385ae9ab90d891f",
-    "expected_anchor_ids": [
-      "man-qasper-1703.04001:v1:p3:3600-4371"
-    ],
+    "expected_anchor_ids": ["man-qasper-1703.04001:v1:p3:3600-4371"],
     "should_abstain": false
   },
   {
@@ -5023,9 +4401,7 @@
   },
   {
     "query_id": "e374169ee10f835f660ab8403a5701114586f167",
-    "expected_anchor_ids": [
-      "man-qasper-1909.10012:v1:p25:10604-11429"
-    ],
+    "expected_anchor_ids": ["man-qasper-1909.10012:v1:p25:10604-11429"],
     "should_abstain": false
   },
   {
@@ -5049,9 +4425,7 @@
   },
   {
     "query_id": "53dfcd5d7d2a81855ec1728f0d8e6e24c5638f1e",
-    "expected_anchor_ids": [
-      "man-qasper-1907.06292:v1:p18:9685-10082"
-    ],
+    "expected_anchor_ids": ["man-qasper-1907.06292:v1:p18:9685-10082"],
     "should_abstain": false
   },
   {
@@ -5064,9 +4438,7 @@
   },
   {
     "query_id": "c497e8701060583d91bb64b9f9202d40047effc4",
-    "expected_anchor_ids": [
-      "man-qasper-1907.06292:v1:p6:3339-4523"
-    ],
+    "expected_anchor_ids": ["man-qasper-1907.06292:v1:p6:3339-4523"],
     "should_abstain": false
   },
   {
@@ -5079,9 +4451,7 @@
   },
   {
     "query_id": "c0af8b7bf52dc15e0b33704822c4a34077e09cd1",
-    "expected_anchor_ids": [
-      "man-qasper-1703.07090:v1:p25:14074-14509"
-    ],
+    "expected_anchor_ids": ["man-qasper-1703.07090:v1:p25:14074-14509"],
     "should_abstain": false
   },
   {
@@ -5094,16 +4464,12 @@
   },
   {
     "query_id": "e0122fc7b0143d5cbcda2120be87a012fb987627",
-    "expected_anchor_ids": [
-      "man-qasper-1810.04635:v1:p23:15758-17112"
-    ],
+    "expected_anchor_ids": ["man-qasper-1810.04635:v1:p23:15758-17112"],
     "should_abstain": false
   },
   {
     "query_id": "5da26954fbcd3cf6a7dba9f8b3c9a4b0391f67d4",
-    "expected_anchor_ids": [
-      "man-qasper-1810.04635:v1:p28:19195-19991"
-    ],
+    "expected_anchor_ids": ["man-qasper-1810.04635:v1:p28:19195-19991"],
     "should_abstain": false
   },
   {
@@ -5127,9 +4493,7 @@
   },
   {
     "query_id": "876700622bd6811d903e65314ac75971bbe23dcc",
-    "expected_anchor_ids": [
-      "man-qasper-1707.03569:v1:p9:8432-9160"
-    ],
+    "expected_anchor_ids": ["man-qasper-1707.03569:v1:p9:8432-9160"],
     "should_abstain": false
   },
   {
@@ -5149,9 +4513,7 @@
   },
   {
     "query_id": "d915b401bb96c9f104a0353bef9254672e6f5a47",
-    "expected_anchor_ids": [
-      "man-qasper-1912.10011:v1:p68:29280-30216"
-    ],
+    "expected_anchor_ids": ["man-qasper-1912.10011:v1:p68:29280-30216"],
     "should_abstain": false
   },
   {
@@ -5167,9 +4529,7 @@
   },
   {
     "query_id": "664db503509b8236bc4d3dc39cebb74498365750",
-    "expected_anchor_ids": [
-      "man-qasper-1912.10011:v1:p59:22876-23488"
-    ],
+    "expected_anchor_ids": ["man-qasper-1912.10011:v1:p59:22876-23488"],
     "should_abstain": false
   },
   {
@@ -5192,23 +4552,17 @@
   },
   {
     "query_id": "72ce05546c81ada05885026470f4c8c218805055",
-    "expected_anchor_ids": [
-      "man-qasper-2003.11563:v1:p23:9674-10446"
-    ],
+    "expected_anchor_ids": ["man-qasper-2003.11563:v1:p23:9674-10446"],
     "should_abstain": false
   },
   {
     "query_id": "f20a389ace2267aa61eddcc235535452ccdae0e6",
-    "expected_anchor_ids": [
-      "man-qasper-1909.09534:v1:p3:3957-5107"
-    ],
+    "expected_anchor_ids": ["man-qasper-1909.09534:v1:p3:3957-5107"],
     "should_abstain": false
   },
   {
     "query_id": "6411622cc8b2fbedbfa468859d453596d3bd2f03",
-    "expected_anchor_ids": [
-      "man-qasper-1909.09534:v1:p4:5108-6318"
-    ],
+    "expected_anchor_ids": ["man-qasper-1909.09534:v1:p4:5108-6318"],
     "should_abstain": false
   },
   {
@@ -5232,9 +4586,7 @@
   },
   {
     "query_id": "3cf1edfa6d53a236cf4258afd87c87c0a477e243",
-    "expected_anchor_ids": [
-      "man-qasper-1909.00105:v1:p30:11884-12390"
-    ],
+    "expected_anchor_ids": ["man-qasper-1909.00105:v1:p30:11884-12390"],
     "should_abstain": false
   },
   {
@@ -5247,44 +4599,32 @@
   },
   {
     "query_id": "34dc0838632d643f33c8dbfe7bd4b656586582a2",
-    "expected_anchor_ids": [
-      "man-qasper-1909.00105:v1:p28:10313-11447"
-    ],
+    "expected_anchor_ids": ["man-qasper-1909.00105:v1:p28:10313-11447"],
     "should_abstain": false
   },
   {
     "query_id": "c77359fb9d3ef96965a9af0396b101f82a0a9de6",
-    "expected_anchor_ids": [
-      "man-qasper-1909.00105:v1:p23:8147-8494"
-    ],
+    "expected_anchor_ids": ["man-qasper-1909.00105:v1:p23:8147-8494"],
     "should_abstain": false
   },
   {
     "query_id": "1bdc990c7e948724ab04e70867675a334fdd3051",
-    "expected_anchor_ids": [
-      "man-qasper-1909.00105:v1:p23:8147-8494"
-    ],
+    "expected_anchor_ids": ["man-qasper-1909.00105:v1:p23:8147-8494"],
     "should_abstain": false
   },
   {
     "query_id": "78536da059b884d6ad04680baeb894895458055c",
-    "expected_anchor_ids": [
-      "man-qasper-2001.02885:v1:p5:1687-2737"
-    ],
+    "expected_anchor_ids": ["man-qasper-2001.02885:v1:p5:1687-2737"],
     "should_abstain": false
   },
   {
     "query_id": "511517efc96edcd3e91e7783821c9d6d5a6562af",
-    "expected_anchor_ids": [
-      "man-qasper-2001.02885:v1:p50:11327-11930"
-    ],
+    "expected_anchor_ids": ["man-qasper-2001.02885:v1:p50:11327-11930"],
     "should_abstain": false
   },
   {
     "query_id": "9122de265577e8f6b5160cd7d28be9e22da752b2",
-    "expected_anchor_ids": [
-      "man-qasper-2001.02885:v1:p5:1687-2737"
-    ],
+    "expected_anchor_ids": ["man-qasper-2001.02885:v1:p5:1687-2737"],
     "should_abstain": false
   },
   {
@@ -5299,9 +4639,7 @@
   },
   {
     "query_id": "74b4779de437c697fe702e51f23e2b0538b0f631",
-    "expected_anchor_ids": [
-      "man-qasper-1801.10293:v1:p30:16661-17076"
-    ],
+    "expected_anchor_ids": ["man-qasper-1801.10293:v1:p30:16661-17076"],
     "should_abstain": false
   },
   {
@@ -5323,16 +4661,12 @@
   },
   {
     "query_id": "d9412dda3279729e95fcb35cbed09e61577a896e",
-    "expected_anchor_ids": [
-      "man-qasper-1809.06537:v1:p54:17934-18790"
-    ],
+    "expected_anchor_ids": ["man-qasper-1809.06537:v1:p54:17934-18790"],
     "should_abstain": false
   },
   {
     "query_id": "41b70699514703820435b00efbc3aac4dd67560a",
-    "expected_anchor_ids": [
-      "man-qasper-1809.06537:v1:p48:14928-15324"
-    ],
+    "expected_anchor_ids": ["man-qasper-1809.06537:v1:p48:14928-15324"],
     "should_abstain": false
   },
   {
@@ -5356,23 +4690,17 @@
   },
   {
     "query_id": "d650101712e36594bd77b45930a990402a455222",
-    "expected_anchor_ids": [
-      "man-qasper-1809.06537:v1:p49:15325-16225"
-    ],
+    "expected_anchor_ids": ["man-qasper-1809.06537:v1:p49:15325-16225"],
     "should_abstain": false
   },
   {
     "query_id": "cb384dc5366b693f28680374d31ff45356af0461",
-    "expected_anchor_ids": [
-      "man-qasper-2003.03014:v1:p27:19151-20216"
-    ],
+    "expected_anchor_ids": ["man-qasper-2003.03014:v1:p27:19151-20216"],
     "should_abstain": false
   },
   {
     "query_id": "d41e20ec716b5904a272938e5a8f5f3f15a7779e",
-    "expected_anchor_ids": [
-      "man-qasper-2003.03014:v1:p42:29485-30092"
-    ],
+    "expected_anchor_ids": ["man-qasper-2003.03014:v1:p42:29485-30092"],
     "should_abstain": false
   },
   {
@@ -5401,37 +4729,27 @@
   },
   {
     "query_id": "53014cfb506f6fffb22577bf580ae6f4d5317ce5",
-    "expected_anchor_ids": [
-      "man-qasper-1908.08345:v1:p25:14526-15143"
-    ],
+    "expected_anchor_ids": ["man-qasper-1908.08345:v1:p25:14526-15143"],
     "should_abstain": false
   },
   {
     "query_id": "fa30a938b58fc05131c3854f12efe376cbad887f",
-    "expected_anchor_ids": [
-      "man-qasper-1611.02988:v1:p30:17078-17259"
-    ],
+    "expected_anchor_ids": ["man-qasper-1611.02988:v1:p30:17078-17259"],
     "should_abstain": false
   },
   {
     "query_id": "f875337f2ecd686cd7789e111174d0f14972638d",
-    "expected_anchor_ids": [
-      "man-qasper-1611.02988:v1:p10:6060-6867"
-    ],
+    "expected_anchor_ids": ["man-qasper-1611.02988:v1:p10:6060-6867"],
     "should_abstain": false
   },
   {
     "query_id": "de53af4eddbc30c808d90b8a11a29217d377569e",
-    "expected_anchor_ids": [
-      "man-qasper-1611.02988:v1:p6:3924-4926"
-    ],
+    "expected_anchor_ids": ["man-qasper-1611.02988:v1:p6:3924-4926"],
     "should_abstain": false
   },
   {
     "query_id": "dac087e1328e65ca08f66d8b5307d6624bf3943f",
-    "expected_anchor_ids": [
-      "man-qasper-1604.08504:v1:p28:11807-12432"
-    ],
+    "expected_anchor_ids": ["man-qasper-1604.08504:v1:p28:11807-12432"],
     "should_abstain": false
   },
   {
@@ -5455,9 +4773,7 @@
   },
   {
     "query_id": "f03112b868b658c954db62fc64430bebbaa7d9e0",
-    "expected_anchor_ids": [
-      "man-qasper-1802.08636:v1:p4:3410-4186"
-    ],
+    "expected_anchor_ids": ["man-qasper-1802.08636:v1:p4:3410-4186"],
     "should_abstain": false
   },
   {
@@ -5467,44 +4783,32 @@
   },
   {
     "query_id": "a6d3e57de796172c236e33a6ceb4cca793dc2315",
-    "expected_anchor_ids": [
-      "man-qasper-1802.08636:v1:p20:14264-14572"
-    ],
+    "expected_anchor_ids": ["man-qasper-1802.08636:v1:p20:14264-14572"],
     "should_abstain": false
   },
   {
     "query_id": "395b61d368e8766014aa960fde0192e4196bcb85",
-    "expected_anchor_ids": [
-      "man-qasper-2001.07820:v1:p27:11712-13189"
-    ],
+    "expected_anchor_ids": ["man-qasper-2001.07820:v1:p27:11712-13189"],
     "should_abstain": false
   },
   {
     "query_id": "92bb41cf7bd1f7886784796a8220ed5aa07bc49b",
-    "expected_anchor_ids": [
-      "man-qasper-2001.07820:v1:p9:2550-3154"
-    ],
+    "expected_anchor_ids": ["man-qasper-2001.07820:v1:p9:2550-3154"],
     "should_abstain": false
   },
   {
     "query_id": "4ef11518b40cc55d86c485f14e24732123b0d907",
-    "expected_anchor_ids": [
-      "man-qasper-2001.07820:v1:p16:7230-7355"
-    ],
+    "expected_anchor_ids": ["man-qasper-2001.07820:v1:p16:7230-7355"],
     "should_abstain": false
   },
   {
     "query_id": "6a219d7c58451842aa5d6819a7cdf51c55e9fc0f",
-    "expected_anchor_ids": [
-      "man-qasper-2002.01320:v1:p2:2870-3213"
-    ],
+    "expected_anchor_ids": ["man-qasper-2002.01320:v1:p2:2870-3213"],
     "should_abstain": false
   },
   {
     "query_id": "cee8cfaf26e49d98e7d34fa1b414f8f31d6502ad",
-    "expected_anchor_ids": [
-      "man-qasper-2002.01320:v1:p14:10245-10718"
-    ],
+    "expected_anchor_ids": ["man-qasper-2002.01320:v1:p14:10245-10718"],
     "should_abstain": false
   },
   {
@@ -5536,9 +4840,7 @@
   },
   {
     "query_id": "8dc707a0daf7bff61a97d9d854283e65c0c85064",
-    "expected_anchor_ids": [
-      "man-qasper-2002.01320:v1:p3:3214-3680"
-    ],
+    "expected_anchor_ids": ["man-qasper-2002.01320:v1:p3:3214-3680"],
     "should_abstain": false
   },
   {
@@ -5548,30 +4850,22 @@
   },
   {
     "query_id": "6cd8bad8a031ce6d802ded90f9754088e0c8d653",
-    "expected_anchor_ids": [
-      "man-qasper-1605.07333:v1:p32:13872-14156"
-    ],
+    "expected_anchor_ids": ["man-qasper-1605.07333:v1:p32:13872-14156"],
     "should_abstain": false
   },
   {
     "query_id": "30eacb4595014c9c0e5ee9669103d003cfdfe1e5",
-    "expected_anchor_ids": [
-      "man-qasper-1605.07333:v1:p22:9287-9738"
-    ],
+    "expected_anchor_ids": ["man-qasper-1605.07333:v1:p22:9287-9738"],
     "should_abstain": false
   },
   {
     "query_id": "0f7867f888109b9e000ef68965df4dde2511a55f",
-    "expected_anchor_ids": [
-      "man-qasper-1605.07333:v1:p31:13197-13871"
-    ],
+    "expected_anchor_ids": ["man-qasper-1605.07333:v1:p31:13197-13871"],
     "should_abstain": false
   },
   {
     "query_id": "e2e977d7222654ee8d983fd8ba63b930e9a5a691",
-    "expected_anchor_ids": [
-      "man-qasper-1605.07333:v1:p27:11909-12111"
-    ],
+    "expected_anchor_ids": ["man-qasper-1605.07333:v1:p27:11909-12111"],
     "should_abstain": false
   },
   {
@@ -5584,23 +4878,17 @@
   },
   {
     "query_id": "612c3675b6c55b60ae6d24265ed8e20f62cb117e",
-    "expected_anchor_ids": [
-      "man-qasper-2003.08385:v1:p59:15694-16122"
-    ],
+    "expected_anchor_ids": ["man-qasper-2003.08385:v1:p59:15694-16122"],
     "should_abstain": false
   },
   {
     "query_id": "bd40f33452da7711b65faaa248aca359b27fddb6",
-    "expected_anchor_ids": [
-      "man-qasper-2003.08385:v1:p74:19347-19663"
-    ],
+    "expected_anchor_ids": ["man-qasper-2003.08385:v1:p74:19347-19663"],
     "should_abstain": false
   },
   {
     "query_id": "787c4d4628eac00dbceb1c96020bff0090edca46",
-    "expected_anchor_ids": [
-      "man-qasper-2003.08385:v1:p18:5978-6307"
-    ],
+    "expected_anchor_ids": ["man-qasper-2003.08385:v1:p18:5978-6307"],
     "should_abstain": false
   },
   {
@@ -5613,9 +4901,7 @@
   },
   {
     "query_id": "68cd8433a75eee7d100dbbfedebbf53873a21720",
-    "expected_anchor_ids": [
-      "man-qasper-1901.10133:v1:p12:6192-6501"
-    ],
+    "expected_anchor_ids": ["man-qasper-1901.10133:v1:p12:6192-6501"],
     "should_abstain": false
   },
   {
@@ -5625,16 +4911,12 @@
   },
   {
     "query_id": "3c3807f226ba72fc41f59f0338f12a49a0c35605",
-    "expected_anchor_ids": [
-      "man-qasper-1911.00841:v1:p4:2749-3745"
-    ],
+    "expected_anchor_ids": ["man-qasper-1911.00841:v1:p4:2749-3745"],
     "should_abstain": false
   },
   {
     "query_id": "c70bafc35e27be9d1efae60596bc0dd390c124c0",
-    "expected_anchor_ids": [
-      "man-qasper-1911.00841:v1:p10:7328-8228"
-    ],
+    "expected_anchor_ids": ["man-qasper-1911.00841:v1:p10:7328-8228"],
     "should_abstain": false
   },
   {
@@ -5666,37 +4948,27 @@
   },
   {
     "query_id": "b85fc420eb2f77f6f14f375cc1fcc5155eb5c0a8",
-    "expected_anchor_ids": [
-      "man-qasper-1605.03481:v1:p2:1656-2720"
-    ],
+    "expected_anchor_ids": ["man-qasper-1605.03481:v1:p2:1656-2720"],
     "should_abstain": false
   },
   {
     "query_id": "792f6d76d2befba2af07198584aac1b189583ae4",
-    "expected_anchor_ids": [
-      "man-qasper-1605.03481:v1:p9:5957-6344"
-    ],
+    "expected_anchor_ids": ["man-qasper-1605.03481:v1:p9:5957-6344"],
     "should_abstain": false
   },
   {
     "query_id": "127d5ddfabec5c58832e5865cbd8ed0978c25a13",
-    "expected_anchor_ids": [
-      "man-qasper-1605.03481:v1:p20:9175-9744"
-    ],
+    "expected_anchor_ids": ["man-qasper-1605.03481:v1:p20:9175-9744"],
     "should_abstain": false
   },
   {
     "query_id": "b91671715ad4fad56c67c28ce6f29e180fe08595",
-    "expected_anchor_ids": [
-      "man-qasper-1605.03481:v1:p23:11790-12138"
-    ],
+    "expected_anchor_ids": ["man-qasper-1605.03481:v1:p23:11790-12138"],
     "should_abstain": false
   },
   {
     "query_id": "a6d37b5975050da0b1959232ae756fc09e5f87e8",
-    "expected_anchor_ids": [
-      "man-qasper-1605.03481:v1:p20:9175-9744"
-    ],
+    "expected_anchor_ids": ["man-qasper-1605.03481:v1:p20:9175-9744"],
     "should_abstain": false
   },
   {
@@ -5709,23 +4981,17 @@
   },
   {
     "query_id": "00050f7365e317dc0487e282a4c33804b58b1fb3",
-    "expected_anchor_ids": [
-      "man-qasper-1908.07245:v1:p21:6889-7085"
-    ],
+    "expected_anchor_ids": ["man-qasper-1908.07245:v1:p21:6889-7085"],
     "should_abstain": false
   },
   {
     "query_id": "c5b0ed5db65051eebd858beaf303809aa815e8e5",
-    "expected_anchor_ids": [
-      "man-qasper-1908.07245:v1:p24:7711-8325"
-    ],
+    "expected_anchor_ids": ["man-qasper-1908.07245:v1:p24:7711-8325"],
     "should_abstain": false
   },
   {
     "query_id": "10fb7dc031075946153baf0a0599e126de29e3a4",
-    "expected_anchor_ids": [
-      "man-qasper-1908.07245:v1:p29:9168-9718"
-    ],
+    "expected_anchor_ids": ["man-qasper-1908.07245:v1:p29:9168-9718"],
     "should_abstain": false
   },
   {
@@ -5744,16 +5010,12 @@
   },
   {
     "query_id": "1097768b89f8bd28d6ef6443c94feb04c1a1318e",
-    "expected_anchor_ids": [
-      "man-qasper-1901.01010:v1:p39:25500-26478"
-    ],
+    "expected_anchor_ids": ["man-qasper-1901.01010:v1:p39:25500-26478"],
     "should_abstain": false
   },
   {
     "query_id": "23e2971c962bb6486bc0a66ff04242170dd22a1d",
-    "expected_anchor_ids": [
-      "man-qasper-1901.01010:v1:p39:25500-26478"
-    ],
+    "expected_anchor_ids": ["man-qasper-1901.01010:v1:p39:25500-26478"],
     "should_abstain": false
   },
   {
@@ -5800,9 +5062,7 @@
   },
   {
     "query_id": "f7d0fa52017a642a9f70091a252857fccca31f12",
-    "expected_anchor_ids": [
-      "man-qasper-1809.02279:v1:p45:18012-18483"
-    ],
+    "expected_anchor_ids": ["man-qasper-1809.02279:v1:p45:18012-18483"],
     "should_abstain": false
   },
   {
@@ -5833,16 +5093,12 @@
   },
   {
     "query_id": "48bd71477d5f89333fa7ce5c4556e4d950fb16ed",
-    "expected_anchor_ids": [
-      "man-qasper-2002.01207:v1:p17:14587-15537"
-    ],
+    "expected_anchor_ids": ["man-qasper-2002.01207:v1:p17:14587-15537"],
     "should_abstain": false
   },
   {
     "query_id": "76ed74788e3eb3321e646c48ae8bf6cdfe46dca1",
-    "expected_anchor_ids": [
-      "man-qasper-2002.01207:v1:p17:14587-15537"
-    ],
+    "expected_anchor_ids": ["man-qasper-2002.01207:v1:p17:14587-15537"],
     "should_abstain": false
   },
   {
@@ -5856,23 +5112,17 @@
   },
   {
     "query_id": "2eb9280d72cde9de3aabbed993009a98a5fe0990",
-    "expected_anchor_ids": [
-      "man-qasper-1803.05223:v1:p25:13504-14032"
-    ],
+    "expected_anchor_ids": ["man-qasper-1803.05223:v1:p25:13504-14032"],
     "should_abstain": false
   },
   {
     "query_id": "154a721ccc1d425688942e22e75af711b423e086",
-    "expected_anchor_ids": [
-      "man-qasper-1803.05223:v1:p5:3192-3823"
-    ],
+    "expected_anchor_ids": ["man-qasper-1803.05223:v1:p5:3192-3823"],
     "should_abstain": false
   },
   {
     "query_id": "84bad9a821917cb96584cf5383c6d2a035358d7c",
-    "expected_anchor_ids": [
-      "man-qasper-1803.05223:v1:p5:3192-3823"
-    ],
+    "expected_anchor_ids": ["man-qasper-1803.05223:v1:p5:3192-3823"],
     "should_abstain": false
   },
   {
@@ -5911,30 +5161,22 @@
   },
   {
     "query_id": "49eb52b3ec0647e165a5e41488088c80a20cc78f",
-    "expected_anchor_ids": [
-      "man-qasper-1905.10851:v1:p35:18770-19667"
-    ],
+    "expected_anchor_ids": ["man-qasper-1905.10851:v1:p35:18770-19667"],
     "should_abstain": false
   },
   {
     "query_id": "9bb7ae50bff91571a945c1af025ed2e67714a788",
-    "expected_anchor_ids": [
-      "man-qasper-1905.10851:v1:p30:15852-16720"
-    ],
+    "expected_anchor_ids": ["man-qasper-1905.10851:v1:p30:15852-16720"],
     "should_abstain": false
   },
   {
     "query_id": "81dbe9a9ddaa5d02b02e01a306d898015a56ffb6",
-    "expected_anchor_ids": [
-      "man-qasper-1905.10851:v1:p2:1143-2205"
-    ],
+    "expected_anchor_ids": ["man-qasper-1905.10851:v1:p2:1143-2205"],
     "should_abstain": false
   },
   {
     "query_id": "348886b4762db063711ef8b7a10952375fbdcb57",
-    "expected_anchor_ids": [
-      "man-qasper-1906.07701:v1:p0:0-635"
-    ],
+    "expected_anchor_ids": ["man-qasper-1906.07701:v1:p0:0-635"],
     "should_abstain": false
   },
   {
@@ -5947,30 +5189,22 @@
   },
   {
     "query_id": "f9aa055bf73185ba939dfb03454384810eb17ad1",
-    "expected_anchor_ids": [
-      "man-qasper-2002.07306:v1:p2:1480-2361"
-    ],
+    "expected_anchor_ids": ["man-qasper-2002.07306:v1:p2:1480-2361"],
     "should_abstain": false
   },
   {
     "query_id": "d571e0b0f402a3d36fb30d70cdcd2911df883bc7",
-    "expected_anchor_ids": [
-      "man-qasper-2002.07306:v1:p19:9222-9871"
-    ],
+    "expected_anchor_ids": ["man-qasper-2002.07306:v1:p19:9222-9871"],
     "should_abstain": false
   },
   {
     "query_id": "ce2b921e4442a21555d65d8ce4ef7e3bde931dfc",
-    "expected_anchor_ids": [
-      "man-qasper-2002.07306:v1:p19:9222-9871"
-    ],
+    "expected_anchor_ids": ["man-qasper-2002.07306:v1:p19:9222-9871"],
     "should_abstain": false
   },
   {
     "query_id": "2275b0e195cd9cb25f50c5c570da97a4cce5dca8",
-    "expected_anchor_ids": [
-      "man-qasper-2002.07306:v1:p2:1480-2361"
-    ],
+    "expected_anchor_ids": ["man-qasper-2002.07306:v1:p2:1480-2361"],
     "should_abstain": false
   },
   {
@@ -5984,16 +5218,12 @@
   },
   {
     "query_id": "d01c51155e4719bf587d114bcd403b273c77246f",
-    "expected_anchor_ids": [
-      "man-qasper-2002.07306:v1:p20:9872-10868"
-    ],
+    "expected_anchor_ids": ["man-qasper-2002.07306:v1:p20:9872-10868"],
     "should_abstain": false
   },
   {
     "query_id": "9b4dc790e4ff49562992aae4fad3a38621fadd8b",
-    "expected_anchor_ids": [
-      "man-qasper-1810.12091:v1:p39:25732-26884"
-    ],
+    "expected_anchor_ids": ["man-qasper-1810.12091:v1:p39:25732-26884"],
     "should_abstain": false
   },
   {
@@ -6037,9 +5267,7 @@
   },
   {
     "query_id": "19b7312cfdddb02c3d4eaa40301a67143a72a35a",
-    "expected_anchor_ids": [
-      "man-qasper-1810.05241:v1:p58:25633-26438"
-    ],
+    "expected_anchor_ids": ["man-qasper-1810.05241:v1:p58:25633-26438"],
     "should_abstain": false
   },
   {
@@ -6052,37 +5280,27 @@
   },
   {
     "query_id": "dcea88698949da4a1bd00277c06df06c33f6a5ff",
-    "expected_anchor_ids": [
-      "man-qasper-1805.01445:v1:p4:2908-3385"
-    ],
+    "expected_anchor_ids": ["man-qasper-1805.01445:v1:p4:2908-3385"],
     "should_abstain": false
   },
   {
     "query_id": "d7b60abb0091246e29d1a9c28467de598e090c20",
-    "expected_anchor_ids": [
-      "man-qasper-1706.01875:v1:p19:10655-11427"
-    ],
+    "expected_anchor_ids": ["man-qasper-1706.01875:v1:p19:10655-11427"],
     "should_abstain": false
   },
   {
     "query_id": "bdf93053b1b9b0a21f77ed370cf4d5a10df70e3e",
-    "expected_anchor_ids": [
-      "man-qasper-1706.01875:v1:p20:11428-11873"
-    ],
+    "expected_anchor_ids": ["man-qasper-1706.01875:v1:p20:11428-11873"],
     "should_abstain": false
   },
   {
     "query_id": "5a6926de13a8cc25ce687c22741ba97a6e63d4ee",
-    "expected_anchor_ids": [
-      "man-qasper-1706.01875:v1:p27:14014-14919"
-    ],
+    "expected_anchor_ids": ["man-qasper-1706.01875:v1:p27:14014-14919"],
     "should_abstain": false
   },
   {
     "query_id": "dcc1115aeaf87118736e86f3e3eb85bf5541281c",
-    "expected_anchor_ids": [
-      "man-qasper-1706.01875:v1:p12:6671-6882"
-    ],
+    "expected_anchor_ids": ["man-qasper-1706.01875:v1:p12:6671-6882"],
     "should_abstain": false
   },
   {
@@ -6104,9 +5322,7 @@
   },
   {
     "query_id": "45f7c03a686b68179cadb1413c5f3c1d373328bd",
-    "expected_anchor_ids": [
-      "man-qasper-2004.01862:v1:p1:1184-2531"
-    ],
+    "expected_anchor_ids": ["man-qasper-2004.01862:v1:p1:1184-2531"],
     "should_abstain": false
   },
   {
@@ -6163,44 +5379,32 @@
   },
   {
     "query_id": "7e4ef0a4debc048b244b61b4f7dc2518b5b466c0",
-    "expected_anchor_ids": [
-      "man-qasper-1909.01383:v1:p4:1698-2211"
-    ],
+    "expected_anchor_ids": ["man-qasper-1909.01383:v1:p4:1698-2211"],
     "should_abstain": false
   },
   {
     "query_id": "b68f72aed961d5ba152e9dc50345e1e832196a76",
-    "expected_anchor_ids": [
-      "man-qasper-1909.01383:v1:p34:11162-11749"
-    ],
+    "expected_anchor_ids": ["man-qasper-1909.01383:v1:p34:11162-11749"],
     "should_abstain": false
   },
   {
     "query_id": "cf874cd9023d901e10aa8664b813d32501e7e4d2",
-    "expected_anchor_ids": [
-      "man-qasper-1705.05437:v1:p4:1594-1962"
-    ],
+    "expected_anchor_ids": ["man-qasper-1705.05437:v1:p4:1594-1962"],
     "should_abstain": false
   },
   {
     "query_id": "42084c41343e5a6ae58a22e5bfc5ce987b5173de",
-    "expected_anchor_ids": [
-      "man-qasper-1705.05437:v1:p6:2289-3142"
-    ],
+    "expected_anchor_ids": ["man-qasper-1705.05437:v1:p6:2289-3142"],
     "should_abstain": false
   },
   {
     "query_id": "b637d6393ef3af7462917b81861531022b291933",
-    "expected_anchor_ids": [
-      "man-qasper-2003.02249:v1:p11:3322-3498"
-    ],
+    "expected_anchor_ids": ["man-qasper-2003.02249:v1:p11:3322-3498"],
     "should_abstain": false
   },
   {
     "query_id": "8b9c12df9f89040f1485b3847a29f11b5c9262e0",
-    "expected_anchor_ids": [
-      "man-qasper-2003.02249:v1:p27:6518-7040"
-    ],
+    "expected_anchor_ids": ["man-qasper-2003.02249:v1:p27:6518-7040"],
     "should_abstain": false
   },
   {
@@ -6220,9 +5424,7 @@
   },
   {
     "query_id": "58ee0cbf1d8e3711c617b1cd3d7aca8620e26187",
-    "expected_anchor_ids": [
-      "man-qasper-1910.03634:v1:p15:8858-9270"
-    ],
+    "expected_anchor_ids": ["man-qasper-1910.03634:v1:p15:8858-9270"],
     "should_abstain": false
   },
   {
@@ -6240,9 +5442,7 @@
   },
   {
     "query_id": "54e945ea4b014e11ed4e1e61abc2aa9e68fea310",
-    "expected_anchor_ids": [
-      "man-qasper-1910.03634:v1:p10:6682-7241"
-    ],
+    "expected_anchor_ids": ["man-qasper-1910.03634:v1:p10:6682-7241"],
     "should_abstain": false
   },
   {
@@ -6257,9 +5457,7 @@
   },
   {
     "query_id": "568fb7989a133564d84911e7cb58e4d8748243ef",
-    "expected_anchor_ids": [
-      "man-qasper-2001.08868:v1:p5:5580-6845"
-    ],
+    "expected_anchor_ids": ["man-qasper-2001.08868:v1:p5:5580-6845"],
     "should_abstain": false
   },
   {
@@ -6272,9 +5470,7 @@
   },
   {
     "query_id": "c01784b995f6594fdb23d7b62f20a35ae73eaa77",
-    "expected_anchor_ids": [
-      "man-qasper-2001.08868:v1:p33:24442-25761"
-    ],
+    "expected_anchor_ids": ["man-qasper-2001.08868:v1:p33:24442-25761"],
     "should_abstain": false
   },
   {
@@ -6287,30 +5483,22 @@
   },
   {
     "query_id": "223dc2b9ea34addc0f502003c2e1c1141f6b36a7",
-    "expected_anchor_ids": [
-      "man-qasper-1910.12795:v1:p2:1442-2316"
-    ],
+    "expected_anchor_ids": ["man-qasper-1910.12795:v1:p2:1442-2316"],
     "should_abstain": false
   },
   {
     "query_id": "e1ab11885f72b4658263a60751d956ba661c1d61",
-    "expected_anchor_ids": [
-      "man-qasper-1805.10824:v1:p2:1365-1882"
-    ],
+    "expected_anchor_ids": ["man-qasper-1805.10824:v1:p2:1365-1882"],
     "should_abstain": false
   },
   {
     "query_id": "c85b6f9bafc4c64fc538108ab40a0590a2f5768e",
-    "expected_anchor_ids": [
-      "man-qasper-1805.10824:v1:p19:11551-12123"
-    ],
+    "expected_anchor_ids": ["man-qasper-1805.10824:v1:p19:11551-12123"],
     "should_abstain": false
   },
   {
     "query_id": "8e52637026bee9061f9558178eaec08279bf7ac6",
-    "expected_anchor_ids": [
-      "man-qasper-1805.10824:v1:p5:3289-3528"
-    ],
+    "expected_anchor_ids": ["man-qasper-1805.10824:v1:p5:3289-3528"],
     "should_abstain": false
   },
   {
@@ -6332,9 +5520,7 @@
   },
   {
     "query_id": "d00bbeda2a45495e6261548710afa6b21ea32870",
-    "expected_anchor_ids": [
-      "man-qasper-1805.10824:v1:p13:7161-7789"
-    ],
+    "expected_anchor_ids": ["man-qasper-1805.10824:v1:p13:7161-7789"],
     "should_abstain": false
   },
   {
@@ -6350,58 +5536,42 @@
   },
   {
     "query_id": "a616a3f0d244368ec588f04dfbc37d77fda01b4c",
-    "expected_anchor_ids": [
-      "man-qasper-2003.04866:v1:p38:29174-30088"
-    ],
+    "expected_anchor_ids": ["man-qasper-2003.04866:v1:p38:29174-30088"],
     "should_abstain": false
   },
   {
     "query_id": "8e44c02c2d9fa56fb74ace35ee70a5add50b52ae",
-    "expected_anchor_ids": [
-      "man-qasper-1704.04452:v1:p3:2181-2718"
-    ],
+    "expected_anchor_ids": ["man-qasper-1704.04452:v1:p3:2181-2718"],
     "should_abstain": false
   },
   {
     "query_id": "1522ccedbb1f668958f24cca070f640274bc2549",
-    "expected_anchor_ids": [
-      "man-qasper-1704.04452:v1:p58:25971-26112"
-    ],
+    "expected_anchor_ids": ["man-qasper-1704.04452:v1:p58:25971-26112"],
     "should_abstain": false
   },
   {
     "query_id": "97466a37525536086ed5d6e5ed143df085682318",
-    "expected_anchor_ids": [
-      "man-qasper-1704.04452:v1:p58:25971-26112"
-    ],
+    "expected_anchor_ids": ["man-qasper-1704.04452:v1:p58:25971-26112"],
     "should_abstain": false
   },
   {
     "query_id": "e9cfbfdf30e48cffdeca58d4ac6fdd66a8b27d7a",
-    "expected_anchor_ids": [
-      "man-qasper-1704.04452:v1:p16:8476-9064"
-    ],
+    "expected_anchor_ids": ["man-qasper-1704.04452:v1:p16:8476-9064"],
     "should_abstain": false
   },
   {
     "query_id": "d6191c4643201262a770947fc95a613f57bedb6b",
-    "expected_anchor_ids": [
-      "man-qasper-1704.04452:v1:p28:14067-14439"
-    ],
+    "expected_anchor_ids": ["man-qasper-1704.04452:v1:p28:14067-14439"],
     "should_abstain": false
   },
   {
     "query_id": "ffeb67a61ecd09542b1c53c3e4c3abd4da0496a8",
-    "expected_anchor_ids": [
-      "man-qasper-1704.04452:v1:p1:749-1657"
-    ],
+    "expected_anchor_ids": ["man-qasper-1704.04452:v1:p1:749-1657"],
     "should_abstain": false
   },
   {
     "query_id": "fc4ae12576ea3a85ea6d150b46938890d63a7d18",
-    "expected_anchor_ids": [
-      "man-qasper-2003.11562:v1:p13:4259-5303"
-    ],
+    "expected_anchor_ids": ["man-qasper-2003.11562:v1:p13:4259-5303"],
     "should_abstain": false
   },
   {
@@ -6424,23 +5594,17 @@
   },
   {
     "query_id": "f85ca6135b101736f5c16c5b5d40895280016023",
-    "expected_anchor_ids": [
-      "man-qasper-1906.06849:v1:p13:8858-9403"
-    ],
+    "expected_anchor_ids": ["man-qasper-1906.06849:v1:p13:8858-9403"],
     "should_abstain": false
   },
   {
     "query_id": "d98847340e46ffe381992f1a594e75d3fb8d385e",
-    "expected_anchor_ids": [
-      "man-qasper-1901.08079:v1:p25:12969-13443"
-    ],
+    "expected_anchor_ids": ["man-qasper-1901.08079:v1:p25:12969-13443"],
     "should_abstain": false
   },
   {
     "query_id": "7006c66a15477b917656f435d66f63760d33a304",
-    "expected_anchor_ids": [
-      "man-qasper-1805.06966:v1:p36:25616-26432"
-    ],
+    "expected_anchor_ids": ["man-qasper-1805.06966:v1:p36:25616-26432"],
     "should_abstain": false
   },
   {
@@ -6453,23 +5617,17 @@
   },
   {
     "query_id": "440faf8d0af8291d324977ad0f68c8d661fe365e",
-    "expected_anchor_ids": [
-      "man-qasper-1806.03125:v1:p89:21287-21803"
-    ],
+    "expected_anchor_ids": ["man-qasper-1806.03125:v1:p89:21287-21803"],
     "should_abstain": false
   },
   {
     "query_id": "0ec56e15005a627d0b478a67fd627a9d85c3920e",
-    "expected_anchor_ids": [
-      "man-qasper-1806.03125:v1:p5:2485-3186"
-    ],
+    "expected_anchor_ids": ["man-qasper-1806.03125:v1:p5:2485-3186"],
     "should_abstain": false
   },
   {
     "query_id": "a712718e6596ba946f29a99838d82f95b9ebb1ce",
-    "expected_anchor_ids": [
-      "man-qasper-1910.14076:v1:p14:10244-11257"
-    ],
+    "expected_anchor_ids": ["man-qasper-1910.14076:v1:p14:10244-11257"],
     "should_abstain": false
   },
   {
@@ -6482,16 +5640,12 @@
   },
   {
     "query_id": "dfca00be3284cc555a6a4eac4831471fb1f5875b",
-    "expected_anchor_ids": [
-      "man-qasper-1910.14076:v1:p20:14334-16560"
-    ],
+    "expected_anchor_ids": ["man-qasper-1910.14076:v1:p20:14334-16560"],
     "should_abstain": false
   },
   {
     "query_id": "a9a532399237b514c1227f2d6be8601474e669be",
-    "expected_anchor_ids": [
-      "man-qasper-1910.14076:v1:p3:3382-4379"
-    ],
+    "expected_anchor_ids": ["man-qasper-1910.14076:v1:p3:3382-4379"],
     "should_abstain": false
   },
   {
@@ -6505,16 +5659,12 @@
   },
   {
     "query_id": "660284b0a21fe3801e64dc9e0e51da5400223fe3",
-    "expected_anchor_ids": [
-      "man-qasper-1911.06118:v1:p24:11376-11592"
-    ],
+    "expected_anchor_ids": ["man-qasper-1911.06118:v1:p24:11376-11592"],
     "should_abstain": false
   },
   {
     "query_id": "c22394a3fb0dbf2fc7d3a70ad6435803f5a16ebd",
-    "expected_anchor_ids": [
-      "man-qasper-1908.08717:v1:p2:1565-2025"
-    ],
+    "expected_anchor_ids": ["man-qasper-1908.08717:v1:p2:1565-2025"],
     "should_abstain": false
   },
   {
@@ -6527,9 +5677,7 @@
   },
   {
     "query_id": "a253749e3b4c4f340778235f640ce694642a4555",
-    "expected_anchor_ids": [
-      "man-qasper-1908.08717:v1:p10:8119-8945"
-    ],
+    "expected_anchor_ids": ["man-qasper-1908.08717:v1:p10:8119-8945"],
     "should_abstain": false
   },
   {
@@ -6543,16 +5691,12 @@
   },
   {
     "query_id": "777bb3dcdbc32e925df0f7ec3adb96f15dd3dc47",
-    "expected_anchor_ids": [
-      "man-qasper-1908.08717:v1:p19:14311-14658"
-    ],
+    "expected_anchor_ids": ["man-qasper-1908.08717:v1:p19:14311-14658"],
     "should_abstain": false
   },
   {
     "query_id": "2da4c3679111dd92a1d0869dae353ebe5989dfd2",
-    "expected_anchor_ids": [
-      "man-qasper-1908.08717:v1:p4:2855-3837"
-    ],
+    "expected_anchor_ids": ["man-qasper-1908.08717:v1:p4:2855-3837"],
     "should_abstain": false
   },
   {
@@ -6562,30 +5706,22 @@
   },
   {
     "query_id": "a5505e25ee9ae84090e1442034ddbb3cedabcf04",
-    "expected_anchor_ids": [
-      "man-qasper-1907.03187:v1:p43:8477-9171"
-    ],
+    "expected_anchor_ids": ["man-qasper-1907.03187:v1:p43:8477-9171"],
     "should_abstain": false
   },
   {
     "query_id": "1dc2da5078a7e5ea82ccd1c90d81999a922bc9bf",
-    "expected_anchor_ids": [
-      "man-qasper-1608.01884:v1:p17:6955-7851"
-    ],
+    "expected_anchor_ids": ["man-qasper-1608.01884:v1:p17:6955-7851"],
     "should_abstain": false
   },
   {
     "query_id": "7fa3c2c0cf7f559d43e84076a9113a390c5ba03a",
-    "expected_anchor_ids": [
-      "man-qasper-1608.01884:v1:p12:3651-4386"
-    ],
+    "expected_anchor_ids": ["man-qasper-1608.01884:v1:p12:3651-4386"],
     "should_abstain": false
   },
   {
     "query_id": "9a7ba5ed1779c664d2cac92494a43517d3e87c96",
-    "expected_anchor_ids": [
-      "man-qasper-1608.01884:v1:p14:5301-5827"
-    ],
+    "expected_anchor_ids": ["man-qasper-1608.01884:v1:p14:5301-5827"],
     "should_abstain": false
   },
   {
@@ -6602,9 +5738,7 @@
   },
   {
     "query_id": "92d1a6df3041667dc662376938bc65527a5a1c3c",
-    "expected_anchor_ids": [
-      "man-qasper-1705.01265:v1:p6:4346-4792"
-    ],
+    "expected_anchor_ids": ["man-qasper-1705.01265:v1:p6:4346-4792"],
     "should_abstain": false
   },
   {
@@ -6618,23 +5752,17 @@
   },
   {
     "query_id": "a4a1fcef760b133e9aa876ac28145ad98a609927",
-    "expected_anchor_ids": [
-      "man-qasper-1705.01265:v1:p2:1301-1886"
-    ],
+    "expected_anchor_ids": ["man-qasper-1705.01265:v1:p2:1301-1886"],
     "should_abstain": false
   },
   {
     "query_id": "63bb2040fa107c5296351c2b5f0312336dad2863",
-    "expected_anchor_ids": [
-      "man-qasper-1705.01265:v1:p7:4793-5191"
-    ],
+    "expected_anchor_ids": ["man-qasper-1705.01265:v1:p7:4793-5191"],
     "should_abstain": false
   },
   {
     "query_id": "01f4a0a19467947a8f3bdd7ec9fac75b5222d710",
-    "expected_anchor_ids": [
-      "man-qasper-1906.10225:v1:p25:7332-7950"
-    ],
+    "expected_anchor_ids": ["man-qasper-1906.10225:v1:p25:7332-7950"],
     "should_abstain": false
   },
   {
@@ -6644,9 +5772,7 @@
   },
   {
     "query_id": "907b3af3cfaf68fe188de9467ed1260e52ec6cf1",
-    "expected_anchor_ids": [
-      "man-qasper-1712.05999:v1:p29:11361-11678"
-    ],
+    "expected_anchor_ids": ["man-qasper-1712.05999:v1:p29:11361-11678"],
     "should_abstain": false
   },
   {
@@ -6680,16 +5806,12 @@
   },
   {
     "query_id": "a8f51b4e334a917702422782329d97304a2fe139",
-    "expected_anchor_ids": [
-      "man-qasper-1712.05999:v1:p23:8523-9255"
-    ],
+    "expected_anchor_ids": ["man-qasper-1712.05999:v1:p23:8523-9255"],
     "should_abstain": false
   },
   {
     "query_id": "dca86fbe1d57b44986055b282a03c15ef7882e51",
-    "expected_anchor_ids": [
-      "man-qasper-1712.05999:v1:p28:10725-11360"
-    ],
+    "expected_anchor_ids": ["man-qasper-1712.05999:v1:p28:10725-11360"],
     "should_abstain": false
   },
   {
@@ -6718,30 +5840,22 @@
   },
   {
     "query_id": "b9d07757e2d2c4be41823dd1ea3b9c7f115b5f72",
-    "expected_anchor_ids": [
-      "man-qasper-1808.03738:v1:p17:8669-9150"
-    ],
+    "expected_anchor_ids": ["man-qasper-1808.03738:v1:p17:8669-9150"],
     "should_abstain": false
   },
   {
     "query_id": "808f0ad46ca4eb4ea5492f9e14ca043fe1e206cc",
-    "expected_anchor_ids": [
-      "man-qasper-1910.08293:v1:p7:6150-6843"
-    ],
+    "expected_anchor_ids": ["man-qasper-1910.08293:v1:p7:6150-6843"],
     "should_abstain": false
   },
   {
     "query_id": "36ae003c7cb2a1bbfa90b89c671bc286bd3b3dfd",
-    "expected_anchor_ids": [
-      "man-qasper-1910.08293:v1:p6:5467-6149"
-    ],
+    "expected_anchor_ids": ["man-qasper-1910.08293:v1:p6:5467-6149"],
     "should_abstain": false
   },
   {
     "query_id": "f0b1d8c0a44dbe8d444a5dbe2d9c3d51e048a6f6",
-    "expected_anchor_ids": [
-      "man-qasper-1910.08293:v1:p49:24910-25435"
-    ],
+    "expected_anchor_ids": ["man-qasper-1910.08293:v1:p49:24910-25435"],
     "should_abstain": false
   },
   {
@@ -6754,9 +5868,7 @@
   },
   {
     "query_id": "ad08b215dca538930ef1f50b4e49cd25527028ad",
-    "expected_anchor_ids": [
-      "man-qasper-1909.01296:v1:p28:16879-17381"
-    ],
+    "expected_anchor_ids": ["man-qasper-1909.01296:v1:p28:16879-17381"],
     "should_abstain": false
   },
   {
@@ -6774,23 +5886,17 @@
   },
   {
     "query_id": "6263b2cba18207474786b303852d2f0d7068d4b6",
-    "expected_anchor_ids": [
-      "man-qasper-1909.01296:v1:p25:14474-15458"
-    ],
+    "expected_anchor_ids": ["man-qasper-1909.01296:v1:p25:14474-15458"],
     "should_abstain": false
   },
   {
     "query_id": "c1c44fd96c3fa6e16949ae8fa453e511c6435c68",
-    "expected_anchor_ids": [
-      "man-qasper-1902.09243:v1:p45:13676-13918"
-    ],
+    "expected_anchor_ids": ["man-qasper-1902.09243:v1:p45:13676-13918"],
     "should_abstain": false
   },
   {
     "query_id": "d28d86524292506d4b24ae2d486725a6d57a3db3",
-    "expected_anchor_ids": [
-      "man-qasper-1902.09243:v1:p7:2798-3097"
-    ],
+    "expected_anchor_ids": ["man-qasper-1902.09243:v1:p7:2798-3097"],
     "should_abstain": false
   },
   {
@@ -6815,16 +5921,12 @@
   },
   {
     "query_id": "a9337636b52de375c852682a2561af2c1db5ec63",
-    "expected_anchor_ids": [
-      "man-qasper-1801.02073:v1:p14:8196-8964"
-    ],
+    "expected_anchor_ids": ["man-qasper-1801.02073:v1:p14:8196-8964"],
     "should_abstain": false
   },
   {
     "query_id": "45a5961a4e1d1c22874c4918e5c98bd3c0a670b3",
-    "expected_anchor_ids": [
-      "man-qasper-1801.02073:v1:p10:6368-6661"
-    ],
+    "expected_anchor_ids": ["man-qasper-1801.02073:v1:p10:6368-6661"],
     "should_abstain": false
   },
   {
@@ -6837,9 +5939,7 @@
   },
   {
     "query_id": "5c6fa86757410aee6f5a0762328637de03a569e9",
-    "expected_anchor_ids": [
-      "man-qasper-1801.06482:v1:p24:19618-20148"
-    ],
+    "expected_anchor_ids": ["man-qasper-1801.06482:v1:p24:19618-20148"],
     "should_abstain": false
   },
   {
@@ -6861,23 +5961,17 @@
   },
   {
     "query_id": "03ebb29c08375afc42a957c7b2dc1a42bed7b713",
-    "expected_anchor_ids": [
-      "man-qasper-1909.05359:v1:p34:9709-9847"
-    ],
+    "expected_anchor_ids": ["man-qasper-1909.05359:v1:p34:9709-9847"],
     "should_abstain": false
   },
   {
     "query_id": "9cf070d6671ee4a6353f79a165aa648309e01295",
-    "expected_anchor_ids": [
-      "man-qasper-1603.08594:v1:p32:10845-11566"
-    ],
+    "expected_anchor_ids": ["man-qasper-1603.08594:v1:p32:10845-11566"],
     "should_abstain": false
   },
   {
     "query_id": "87bc6f83f7f90df3c6c37659139b92657c3f7a38",
-    "expected_anchor_ids": [
-      "man-qasper-1603.08594:v1:p17:5327-6467"
-    ],
+    "expected_anchor_ids": ["man-qasper-1603.08594:v1:p17:5327-6467"],
     "should_abstain": false
   },
   {
@@ -6891,9 +5985,7 @@
   },
   {
     "query_id": "021bfb7e180d67112b74f05ecb3fa13acc036c86",
-    "expected_anchor_ids": [
-      "man-qasper-1703.07476:v1:p5:4937-5362"
-    ],
+    "expected_anchor_ids": ["man-qasper-1703.07476:v1:p5:4937-5362"],
     "should_abstain": false
   },
   {
@@ -6909,23 +6001,17 @@
   },
   {
     "query_id": "c4628d965983934d7a2a9797a2de6a411629d5bc",
-    "expected_anchor_ids": [
-      "man-qasper-1906.00346:v1:p62:22755-23575"
-    ],
+    "expected_anchor_ids": ["man-qasper-1906.00346:v1:p62:22755-23575"],
     "should_abstain": false
   },
   {
     "query_id": "bd419f4094186a5ce74ba6ac1622b24e29e553f4",
-    "expected_anchor_ids": [
-      "man-qasper-1909.08970:v1:p21:11479-11889"
-    ],
+    "expected_anchor_ids": ["man-qasper-1909.08970:v1:p21:11479-11889"],
     "should_abstain": false
   },
   {
     "query_id": "11e8bd4abf5f8bdabad3e8f0691e6d0ad6c326af",
-    "expected_anchor_ids": [
-      "man-qasper-1909.08970:v1:p20:11070-11478"
-    ],
+    "expected_anchor_ids": ["man-qasper-1909.08970:v1:p20:11070-11478"],
     "should_abstain": false
   },
   {
@@ -6947,16 +6033,12 @@
   },
   {
     "query_id": "b9ea841b817ba23281c95c7a769873b840dee8d5",
-    "expected_anchor_ids": [
-      "man-qasper-1805.07133:v1:p31:19485-19749"
-    ],
+    "expected_anchor_ids": ["man-qasper-1805.07133:v1:p31:19485-19749"],
     "should_abstain": false
   },
   {
     "query_id": "219af68afeaecabdfd279f439f10ba7c231736e4",
-    "expected_anchor_ids": [
-      "man-qasper-1805.07133:v1:p31:19485-19749"
-    ],
+    "expected_anchor_ids": ["man-qasper-1805.07133:v1:p31:19485-19749"],
     "should_abstain": false
   },
   {
@@ -6996,30 +6078,22 @@
   },
   {
     "query_id": "50cb50657572e315fd452a89f3e0be465094b66f",
-    "expected_anchor_ids": [
-      "man-qasper-1709.05036:v1:p26:10969-11564"
-    ],
+    "expected_anchor_ids": ["man-qasper-1709.05036:v1:p26:10969-11564"],
     "should_abstain": false
   },
   {
     "query_id": "981fd79dd69581659cb1d4e2b29178e82681eb4d",
-    "expected_anchor_ids": [
-      "man-qasper-1706.00139:v1:p3:1657-2799"
-    ],
+    "expected_anchor_ids": ["man-qasper-1706.00139:v1:p3:1657-2799"],
     "should_abstain": false
   },
   {
     "query_id": "03e9ac1a2d90152cd041342a11293a1ebd33bcc3",
-    "expected_anchor_ids": [
-      "man-qasper-1706.00139:v1:p50:16000-16571"
-    ],
+    "expected_anchor_ids": ["man-qasper-1706.00139:v1:p50:16000-16571"],
     "should_abstain": false
   },
   {
     "query_id": "ef396a34436072cb3c40b0c9bc9179fee4a168ae",
-    "expected_anchor_ids": [
-      "man-qasper-1705.04153:v1:p5:3899-4289"
-    ],
+    "expected_anchor_ids": ["man-qasper-1705.04153:v1:p5:3899-4289"],
     "should_abstain": false
   },
   {
@@ -7044,16 +6118,12 @@
   },
   {
     "query_id": "7bd6a6ec230e1efb27d691762cc0674237dc7967",
-    "expected_anchor_ids": [
-      "man-qasper-1808.09029:v1:p24:9310-9554"
-    ],
+    "expected_anchor_ids": ["man-qasper-1808.09029:v1:p24:9310-9554"],
     "should_abstain": false
   },
   {
     "query_id": "6aaf12505add25dd133c7b0dafe8f4fe966d1f1d",
-    "expected_anchor_ids": [
-      "man-qasper-1808.09029:v1:p27:11032-11190"
-    ],
+    "expected_anchor_ids": ["man-qasper-1808.09029:v1:p27:11032-11190"],
     "should_abstain": false
   },
   {
@@ -7075,51 +6145,37 @@
   },
   {
     "query_id": "88bf368491f9613767f696f84b4bb1f5a7d7cb48",
-    "expected_anchor_ids": [
-      "man-qasper-2004.04721:v1:p34:24112-24839"
-    ],
+    "expected_anchor_ids": ["man-qasper-2004.04721:v1:p34:24112-24839"],
     "should_abstain": false
   },
   {
     "query_id": "0737954caf66f2b4c898b356d2a3c43748b9706b",
-    "expected_anchor_ids": [
-      "man-qasper-2004.04721:v1:p22:16316-16982"
-    ],
+    "expected_anchor_ids": ["man-qasper-2004.04721:v1:p22:16316-16982"],
     "should_abstain": false
   },
   {
     "query_id": "664b3eadc12c8dde309e8bbd59e9af961a433cde",
-    "expected_anchor_ids": [
-      "man-qasper-2004.04721:v1:p34:24112-24839"
-    ],
+    "expected_anchor_ids": ["man-qasper-2004.04721:v1:p34:24112-24839"],
     "should_abstain": false
   },
   {
     "query_id": "b3307d5b68c57a074c483636affee41054be06d1",
-    "expected_anchor_ids": [
-      "man-qasper-2004.04721:v1:p6:4558-5448"
-    ],
+    "expected_anchor_ids": ["man-qasper-2004.04721:v1:p6:4558-5448"],
     "should_abstain": false
   },
   {
     "query_id": "bfc1de5fa4da2f0e301fd22aea19cf01e2bb5b31",
-    "expected_anchor_ids": [
-      "man-qasper-2004.04721:v1:p10:7537-8138"
-    ],
+    "expected_anchor_ids": ["man-qasper-2004.04721:v1:p10:7537-8138"],
     "should_abstain": false
   },
   {
     "query_id": "12d7055baf5bffb6e9e95e977c000ef2e77a4362",
-    "expected_anchor_ids": [
-      "man-qasper-1905.07791:v1:p47:23842-25180"
-    ],
+    "expected_anchor_ids": ["man-qasper-1905.07791:v1:p47:23842-25180"],
     "should_abstain": false
   },
   {
     "query_id": "498c0229f831c82a5eb494cdb3547452112a66a0",
-    "expected_anchor_ids": [
-      "man-qasper-1905.07791:v1:p45:22812-23316"
-    ],
+    "expected_anchor_ids": ["man-qasper-1905.07791:v1:p45:22812-23316"],
     "should_abstain": false
   },
   {
@@ -7137,16 +6193,12 @@
   },
   {
     "query_id": "06b5272774ec43ee5facfa7111033386f06cf448",
-    "expected_anchor_ids": [
-      "man-qasper-1905.07791:v1:p10:6479-6919"
-    ],
+    "expected_anchor_ids": ["man-qasper-1905.07791:v1:p10:6479-6919"],
     "should_abstain": false
   },
   {
     "query_id": "08b57deb237f15061e4029b6718f1393fa26acce",
-    "expected_anchor_ids": [
-      "man-qasper-2002.04181:v1:p6:3562-4112"
-    ],
+    "expected_anchor_ids": ["man-qasper-2002.04181:v1:p6:3562-4112"],
     "should_abstain": false
   },
   {
@@ -7159,23 +6211,17 @@
   },
   {
     "query_id": "cd06d775f491b4a17c9d616a8729fd45aa2e79bf",
-    "expected_anchor_ids": [
-      "man-qasper-2002.04181:v1:p13:7403-8179"
-    ],
+    "expected_anchor_ids": ["man-qasper-2002.04181:v1:p13:7403-8179"],
     "should_abstain": false
   },
   {
     "query_id": "1329280df5ee9e902b2742bde4a97bc3e6573ff3",
-    "expected_anchor_ids": [
-      "man-qasper-2002.04181:v1:p12:6891-7402"
-    ],
+    "expected_anchor_ids": ["man-qasper-2002.04181:v1:p12:6891-7402"],
     "should_abstain": false
   },
   {
     "query_id": "58c6737070ef559e9220a8d08adc481fdcd53a24",
-    "expected_anchor_ids": [
-      "man-qasper-2002.04181:v1:p10:5490-6147"
-    ],
+    "expected_anchor_ids": ["man-qasper-2002.04181:v1:p10:5490-6147"],
     "should_abstain": false
   },
   {
@@ -7188,23 +6234,17 @@
   },
   {
     "query_id": "78a4ec72d76f0a736a4a01369a42b092922203b6",
-    "expected_anchor_ids": [
-      "man-qasper-1908.06264:v1:p3:1939-2680"
-    ],
+    "expected_anchor_ids": ["man-qasper-1908.06264:v1:p3:1939-2680"],
     "should_abstain": false
   },
   {
     "query_id": "81588e0e207303c2867c896f3911a54a1ef7c874",
-    "expected_anchor_ids": [
-      "man-qasper-1908.06264:v1:p3:1939-2680"
-    ],
+    "expected_anchor_ids": ["man-qasper-1908.06264:v1:p3:1939-2680"],
     "should_abstain": false
   },
   {
     "query_id": "dd09db5eb321083dba16c2550676e60682f9a0cd",
-    "expected_anchor_ids": [
-      "man-qasper-1908.06264:v1:p3:1939-2680"
-    ],
+    "expected_anchor_ids": ["man-qasper-1908.06264:v1:p3:1939-2680"],
     "should_abstain": false
   },
   {
@@ -7232,9 +6272,7 @@
   },
   {
     "query_id": "2dbf6fe095cd879a9bf40f110b7b72c8bdde9475",
-    "expected_anchor_ids": [
-      "man-qasper-1709.10367:v1:p4:2700-3196"
-    ],
+    "expected_anchor_ids": ["man-qasper-1709.10367:v1:p4:2700-3196"],
     "should_abstain": false
   },
   {
@@ -7244,23 +6282,17 @@
   },
   {
     "query_id": "de830c534c23f103288c198eb19174c76bfd38a1",
-    "expected_anchor_ids": [
-      "man-qasper-1709.10367:v1:p2:1517-2115"
-    ],
+    "expected_anchor_ids": ["man-qasper-1709.10367:v1:p2:1517-2115"],
     "should_abstain": false
   },
   {
     "query_id": "b0d66760829f111b8fad0bd81ca331ddd943ef41",
-    "expected_anchor_ids": [
-      "man-qasper-1909.03582:v1:p53:25960-26823"
-    ],
+    "expected_anchor_ids": ["man-qasper-1909.03582:v1:p53:25960-26823"],
     "should_abstain": false
   },
   {
     "query_id": "ae7c93646aa5f3206cd759904965b4d484d12f83",
-    "expected_anchor_ids": [
-      "man-qasper-1909.03582:v1:p44:19602-20867"
-    ],
+    "expected_anchor_ids": ["man-qasper-1909.03582:v1:p44:19602-20867"],
     "should_abstain": false
   },
   {
@@ -7286,9 +6318,7 @@
   },
   {
     "query_id": "3bf0306e9bd044f723e38170c13455877b2aeec3",
-    "expected_anchor_ids": [
-      "man-qasper-1909.03582:v1:p4:3692-5342"
-    ],
+    "expected_anchor_ids": ["man-qasper-1909.03582:v1:p4:3692-5342"],
     "should_abstain": false
   },
   {
@@ -7356,9 +6386,7 @@
   },
   {
     "query_id": "49c32a2a64eb41381e5f12ccea4150cac9f3303d",
-    "expected_anchor_ids": [
-      "man-qasper-1701.05574:v1:p36:17437-17927"
-    ],
+    "expected_anchor_ids": ["man-qasper-1701.05574:v1:p36:17437-17927"],
     "should_abstain": false
   },
   {

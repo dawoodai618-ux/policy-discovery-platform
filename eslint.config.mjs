@@ -6,7 +6,19 @@ import jsxA11y from "eslint-plugin-jsx-a11y";
 import globals from "globals";
 
 export default tseslint.config(
-  { ignores: ["**/node_modules/**", "**/dist/**", "**/.venv/**", "**/.vite/**"] },
+  {
+    ignores: [
+      "**/node_modules/**",
+      "**/dist/**",
+      "**/.venv/**",
+      "**/.vite/**",
+      // Next.js build output and its generated ambient types. Both are machine-written and
+      // regenerated on every build, so linting them reports thousands of findings nobody can
+      // action and drowns the ones in our own source.
+      "**/.next/**",
+      "**/next-env.d.ts",
+    ],
+  },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
